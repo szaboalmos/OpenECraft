@@ -226,3 +226,49 @@ fn rittal_models_have_the_size_of_their_enclosure() {
         }
     }
 }
+
+/// The volume a closed mesh bounds (positive with outward normals).
+fn volume(mesh: &Mesh3d) -> f64 {
+    let p = |i: u32| mesh.vertices[i as usize].map(f64::from);
+    let det = |a: [f64; 3], b: [f64; 3], c: [f64; 3]| a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+    mesh.triangles.iter().map(|t| det(p(t[0]), p(t[1]), p(t[2]))).sum::<f64>() / 6.0
+}
+
+/// An elliptic cylinder (half axes 10 and 4 mm, 20 mm high) whose side is a
+/// `SURFACE_OF_LINEAR_EXTRUSION` of an `ELLIPSE` bounded by elliptic edges, as
+/// Pro/ENGINEER writes the elliptic cuts of Schneider Electric's TeSys VARIO switches
+/// (VCF4, `MCADPD0005307_3D-simplified.stp`). `cadmpeg` leaves the surface unclassified,
+/// which failed the whole file.
+#[test]
+fn surface_of_linear_extrusion_of_an_ellipse() {
+    let (mesh, warnings) = parse_step_with_warnings(include_bytes!("elliptic_extrusion.step")).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    // The side is trimmed by its edges, not the whole strip the surface is built over.
+    assert_size(&mesh, [20.0, 8.0, 20.0]);
+    let expected = std::f64::consts::PI * 10.0 * 4.0 * 20.0;
+    assert!((volume(&mesh) - expected).abs() < 0.01 * expected, "volume {}, expected {expected}", volume(&mesh));
+}
+
+/// A D-shaped prism whose curved side is the extrusion of an open B-spline arc
+/// (y up to 10 mm, area 2/3 · 20 · 10 mm²): a NURBS surface.
+#[test]
+fn surface_of_linear_extrusion_of_a_b_spline_curve() {
+    let (mesh, warnings) = parse_step_with_warnings(include_bytes!("spline_extrusion.step")).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    assert_size(&mesh, [20.0, 10.0, 20.0]);
+    let expected = 2.0 / 3.0 * 20.0 * 10.0 * 20.0;
+    assert!((volume(&mesh) - expected).abs() < 0.01 * expected, "volume {}, expected {expected}", volume(&mesh));
+}
+
+/// A face on a surface without a convertible form is left out with a warning
+/// instead of failing the file: here the side of the elliptic cylinder, made
+/// unclassified by pointing its sweep at a curve that is not one.
+#[test]
+fn unconvertible_faces_are_left_out_with_a_warning() {
+    let file = include_str!("elliptic_extrusion.step").replace("SURFACE_OF_LINEAR_EXTRUSION('', #24, #28)", "SURFACE_OF_LINEAR_EXTRUSION('', #23, #28)");
+    let (mesh, warnings) = parse_step_with_warnings(file.as_bytes()).unwrap();
+    assert_eq!(warnings, ["2 face(s) on an unsupported surface (unclassified) left out of the model"]);
+    // The two caps are left.
+    assert_size(&mesh, [20.0, 8.0, 20.0]);
+    assert!(parse_step(file.as_bytes()).is_ok());
+}

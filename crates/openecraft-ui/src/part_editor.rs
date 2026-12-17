@@ -60,16 +60,23 @@ impl FileKind for ModelKind {
 
 /// Reads a 3D model by file name extension.
 pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
+    read_model_3d(file, bytes).map(|(mesh, _)| mesh)
+}
+
+/// Like [`parse_model_3d`], with the warnings of the import: what of the model was
+/// left out (faces of a STEP file on surfaces that cannot be converted).
+pub fn read_model_3d(file: &str, bytes: &[u8]) -> Result<(Mesh3d, Vec<String>), String> {
     let lower = file.to_lowercase();
     let ext = lower.rsplit('.').next().unwrap_or_default();
-    match ext {
-        "step" | "stp" => openecraft_step::parse_step(bytes),
+    let mesh = match ext {
+        "step" | "stp" => return openecraft_step::parse_step_with_warnings(bytes),
         "igs" | "iges" => openecraft_step::parse_iges(bytes),
         "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid(bytes),
         "jt" => openecraft_jt::parse_jt(bytes),
         "sc" => openecraft_step::parse_solidcraft(bytes),
         _ => parse_mesh(file, bytes),
-    }
+    };
+    mesh.map(|mesh| (mesh, Vec::new()))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1153,11 +1160,12 @@ pub fn apply_model(part: &mut Part, kind: ModelKind, name: &str, bytes: &[u8]) -
     Ok(assign_model(part, name, read_model(kind, name, bytes)?))
 }
 
-/// A model read from a file: a 2D front view, a 3D model or that of a mounting plate.
+/// A model read from a file: a 2D front view, a 3D model or that of a mounting plate
+/// (with the warnings of its import, see [`read_model_3d`]).
 pub enum Model {
     Front2d(Model2d),
-    Mesh3d(Mesh3d),
-    MountingPlate(Mesh3d),
+    Mesh3d(Mesh3d, Vec<String>),
+    MountingPlate(Mesh3d, Vec<String>),
 }
 
 /// Parses the model file `name` (STEP, IGES and Parasolid files are tessellated, which
@@ -1165,13 +1173,26 @@ pub enum Model {
 pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, String> {
     match kind {
         ModelKind::Front2d => Ok(Model::Front2d(parse_svg(&String::from_utf8_lossy(bytes))?)),
-        ModelKind::Mesh3d => Ok(Model::Mesh3d(parse_model_3d(short_name(name), bytes)?)),
-        ModelKind::MountingPlate => Ok(Model::MountingPlate(parse_model_3d(short_name(name), bytes)?)),
+        ModelKind::Mesh3d => read_model_3d(short_name(name), bytes).map(|(m, warnings)| Model::Mesh3d(m, warnings)),
+        ModelKind::MountingPlate => read_model_3d(short_name(name), bytes).map(|(m, warnings)| Model::MountingPlate(m, warnings)),
     }
 }
 
-/// Assigns a model read from the file `name` to the part. Returns a status message.
+/// Assigns a model read from the file `name` to the part. Returns a status message,
+/// with the warnings of the import.
 pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
+    let warnings = match &model {
+        Model::Front2d(_) => Vec::new(),
+        Model::Mesh3d(_, warnings) | Model::MountingPlate(_, warnings) => warnings.clone(),
+    };
+    let msg = assign(part, name, model);
+    if warnings.is_empty() {
+        return msg;
+    }
+    format!("{msg}. {}: {}", tr("Warning"), warnings.join("; "))
+}
+
+fn assign(part: &mut Part, name: &str, model: Model) -> String {
     let file = short_name(name);
     let number = &part.number;
     match model {
@@ -1180,7 +1201,7 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             part.model_2d = Some(m.into());
             msg
         }
-        Model::Mesh3d(m) => {
+        Model::Mesh3d(m, _) => {
             let s = m.size();
             let msg = tr_fmt!("{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}", file, m.triangles.len(), format!("{:.1}", s[0]), format!("{:.1}", s[1]), format!("{:.1}", s[2]), number);
             // Parts without mounting data take the model size.
@@ -1192,7 +1213,7 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             part.model_3d = Some(m.into());
             msg
         }
-        Model::MountingPlate(m) => {
+        Model::MountingPlate(m, _) => {
             let (s, number) = (m.size(), part.number.clone());
             match openecraft_parts::set_mounting_plate(part, s) {
                 Some([w, h]) => tr_fmt!("{}: mounting plate of {} × {} mm for {}", file, w, h, number),

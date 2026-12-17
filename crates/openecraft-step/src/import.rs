@@ -148,7 +148,7 @@ fn representation_links(entities: &Entities) -> HashMap<u64, Vec<u64>> {
 /// in the assembly structure; bodies of no product where they are. Uses of a product
 /// whose name `skip` accepts are left out with everything below them. `links` gives a
 /// product the solids the decoder left without one ([`representation_links`]).
-fn placed_shells(ir: &CadIr, links: &HashMap<u64, Vec<u64>>, skip: &dyn Fn(&str) -> bool) -> Result<Vec<(ImportedSheet, Matrix4)>, String> {
+fn placed_shells(ir: &CadIr, links: &HashMap<u64, Vec<u64>>, skip: &dyn Fn(&str) -> bool, warnings: &mut Vec<String>) -> Result<Vec<(ImportedSheet, Matrix4)>, String> {
     let mut uses: HashMap<_, Vec<Matrix4>> = HashMap::new();
     let mut left_out = HashSet::new();
     let owned: HashSet<_> = ir.model.product_definitions.iter().flat_map(|p| &p.bodies).collect();
@@ -195,7 +195,7 @@ fn placed_shells(ir: &CadIr, links: &HashMap<u64, Vec<u64>>, skip: &dyn Fn(&str)
         }
     }
     let mut out = Vec::new();
-    for (body, imported) in convert(ir, &|b| uses.contains_key(&b.id) || !left_out.contains(&b.id))? {
+    for (body, imported) in convert(ir, &|b| uses.contains_key(&b.id) || !left_out.contains(&b.id), warnings)? {
         let placements = uses.get(&body.id).cloned().unwrap_or_else(|| vec![Matrix4::identity()]);
         for shell in body_shells(imported) {
             out.extend(placements.iter().map(|&m| (shell.clone(), m)));
@@ -206,8 +206,8 @@ fn placed_shells(ir: &CadIr, links: &HashMap<u64, Vec<u64>>, skip: &dyn Fn(&str)
 
 /// Converts the bodies `keep` accepts. A body `cadmpeg` cannot convert (e.g. a
 /// circular edge without parameter range) fails the conversion of all, so they are
-/// then converted one by one and those that fail are left out.
-fn convert<'a>(ir: &'a CadIr, keep: &dyn Fn(&Body) -> bool) -> Result<Vec<(&'a Body, ImportedBody)>, String> {
+/// then converted one by one and those that fail are left out (with a warning).
+fn convert<'a>(ir: &'a CadIr, keep: &dyn Fn(&Body) -> bool, warnings: &mut Vec<String>) -> Result<Vec<(&'a Body, ImportedBody)>, String> {
     let bodies: Vec<&Body> = ir.model.bodies.iter().filter(|b| keep(b)).collect();
     let mut part = None;
     let all = if bodies.len() == ir.model.bodies.len() {
@@ -222,6 +222,7 @@ fn convert<'a>(ir: &'a CadIr, keep: &dyn Fn(&Body) -> bool) -> Result<Vec<(&'a B
         Err(e) => format!("STEP file: {e}"),
     };
     let one = part.get_or_insert_with(|| ir.clone());
+    let total = bodies.len();
     let mut out = Vec::new();
     for body in bodies {
         one.model.bodies = vec![body.clone()];
@@ -232,13 +233,16 @@ fn convert<'a>(ir: &'a CadIr, keep: &dyn Fn(&Body) -> bool) -> Result<Vec<(&'a B
     if out.is_empty() {
         return Err(error);
     }
+    if out.len() < total {
+        warnings.push(format!("{} of {total} bodies left out of the model ({error})", total - out.len()));
+    }
     Ok(out)
 }
 
-/// STEP gives the arc of a circular edge by its vertices only, which `cadmpeg` does
-/// not convert. Its edges run along their curve (it swaps the vertices of edges against
-/// the sense of the curve), so the arc runs counter-clockwise about the axis from the
-/// start to the end vertex; a closed edge goes once round.
+/// STEP gives the arc of a circular (or elliptic) edge by its vertices only, which
+/// `cadmpeg` does not convert. Its edges run along their curve (it swaps the vertices of
+/// edges against the sense of the curve), so the arc runs counter-clockwise about the
+/// axis from the start to the end vertex; a closed edge goes once round.
 fn fill_arc_ranges(ir: &mut CadIr) {
     let dot = |a: IrVector, b: IrVector| a.x * b.x + a.y * b.y + a.z * b.z;
     let scale = |a: IrVector, k: f64| IrVector { x: a.x * k, y: a.y * k, z: a.z * k };
@@ -251,13 +255,16 @@ fn fill_arc_ranges(ir: &mut CadIr) {
         .curves
         .iter()
         .filter_map(|c| match &c.geometry {
-            CurveGeometry::Circle { center, axis, ref_direction, .. } => {
-                let z = unit(*axis);
-                let x = unit(minus(*ref_direction, scale(z, dot(*ref_direction, z))));
-                let y = IrVector { x: z.y * x.z - z.z * x.y, y: z.z * x.x - z.x * x.z, z: z.x * x.y - z.y * x.x };
-                Some((&c.id, (*center, x, y)))
-            }
+            CurveGeometry::Circle { center, axis, ref_direction, .. } => Some((&c.id, (*center, *axis, *ref_direction, 1.0, 1.0))),
+            CurveGeometry::Ellipse { center, axis, major_direction, major_radius, minor_radius } => Some((&c.id, (*center, *axis, *major_direction, *major_radius, *minor_radius))),
             _ => None,
+        })
+        .map(|(id, (center, axis, reference, a, b))| {
+            let z = unit(axis);
+            let x = unit(minus(reference, scale(z, dot(reference, z))));
+            let y = IrVector { x: z.y * x.z - z.z * x.y, y: z.z * x.x - z.x * x.z, z: z.x * x.y - z.y * x.x };
+            // The angle of a conic is that of the circle it is the affine image of.
+            (id, (center, scale(x, 1.0 / a), scale(y, 1.0 / b)))
         })
         .filter(|(_, (_, x, y))| [x.x, x.y, x.z, y.x, y.y, y.z].iter().all(|v| v.is_finite()))
         .collect();
@@ -277,6 +284,33 @@ fn fill_arc_ranges(ir: &mut CadIr) {
     }
     for (k, range) in ranges {
         ir.model.edges[k].param_range = Some(range);
+    }
+}
+
+/// `monstertruck` converts circles but not ellipses: an ellipse is the unit circle
+/// placed by an affine map that stretches it to its half axes, with the same parameter
+/// (the angle), so it is written as one.
+fn ellipses_as_circles(ir: &mut CadIr) {
+    let dot = |a: IrVector, b: IrVector| a.x * b.x + a.y * b.y + a.z * b.z;
+    let scale = |a: IrVector, k: f64| IrVector { x: a.x * k, y: a.y * k, z: a.z * k };
+    let unit = |a: IrVector| scale(a, 1.0 / dot(a, a).sqrt());
+    for curve in &mut ir.model.curves {
+        let CurveGeometry::Ellipse { center, axis, major_direction, major_radius, minor_radius } = curve.geometry else { continue };
+        let z = unit(axis);
+        let x = unit(IrVector { x: major_direction.x - z.x * dot(major_direction, z), y: major_direction.y - z.y * dot(major_direction, z), z: major_direction.z - z.z * dot(major_direction, z) });
+        let y = IrVector { x: z.y * x.z - z.z * x.y, y: z.z * x.x - z.x * x.z, z: z.x * x.y - z.y * x.x };
+        let (x, y) = (scale(x, major_radius), scale(y, minor_radius));
+        let rows = [[x.x, y.x, z.x, center.x], [x.y, y.y, z.y, center.y], [x.z, y.z, z.z, center.z], [0.0, 0.0, 0.0, 1.0]];
+        if !rows.iter().flatten().all(|v| v.is_finite()) {
+            continue;
+        }
+        let circle = CurveGeometry::Circle {
+            center: IrPoint { x: 0.0, y: 0.0, z: 0.0 },
+            axis: IrVector { x: 0.0, y: 0.0, z: 1.0 },
+            ref_direction: IrVector { x: 1.0, y: 0.0, z: 0.0 },
+            radius: 1.0,
+        };
+        curve.geometry = CurveGeometry::Transformed { basis: Box::new(circle), transform: Transform { rows } };
     }
 }
 
@@ -341,14 +375,25 @@ where
     Err(last)
 }
 
-/// Reads a STEP file into a mesh in mm. Curves (wire bodies) are left out.
+/// Reads a STEP file into a mesh in mm. Curves (wire bodies) are left out, and so are
+/// faces and bodies that cannot be converted ([`parse_step_with_warnings`] says which).
 pub fn parse_step(bytes: &[u8]) -> Result<Mesh3d, String> {
     parse_step_without(bytes, &|_| false)
+}
+
+/// Like [`parse_step`], with a warning for each kind of geometry that was left out
+/// of the mesh (faces on surfaces without a convertible form, bodies that failed).
+pub fn parse_step_with_warnings(bytes: &[u8]) -> Result<(Mesh3d, Vec<String>), String> {
+    read_step(bytes, &|_| false)
 }
 
 /// Reads a STEP file into a mesh in mm without the products whose name `skip` accepts
 /// (and everything they are assembled from), e.g. the keep-out bodies of an enclosure.
 pub fn parse_step_without(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, String> {
+    read_step(bytes, skip).map(|(mesh, _)| mesh)
+}
+
+fn read_step(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<(Mesh3d, Vec<String>), String> {
     let mut ir = monstertruck_io::cadmpeg::step::decode_to_ir(&mut std::io::Cursor::new(bytes))
         .map_err(|e| format!("not a readable STEP file: {e}"))?;
     ir.model.bodies.retain(|b| matches!(b.kind, BodyKind::Solid | BodyKind::Sheet));
@@ -356,6 +401,12 @@ pub fn parse_step_without(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<M
         return Err("the STEP file contains no solids or surface models".into());
     }
     fill_arc_ranges(&mut ir);
+    surfaces::resolve_swept_surfaces(&mut ir);
+    ellipses_as_circles(&mut ir);
+    let mut warnings = surfaces::drop_unconvertible_faces(&mut ir);
+    if ir.model.bodies.is_empty() {
+        return Err(format!("the STEP file has no faces that can be read: {}", warnings.join("; ")));
+    }
     let entities = entities(&String::from_utf8_lossy(bytes));
     // cadmpeg reads every placement from the first item to the second.
     let reversed = reversed_placements(&entities);
@@ -366,8 +417,11 @@ pub fn parse_step_without(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<M
     }
     // cadmpeg converts lengths to millimetres while decoding.
     let links = representation_links(&entities);
-    mesh_shells(&placed_shells(&ir, &links, skip)?, 1.0)
+    let mesh = mesh_shells(&placed_shells(&ir, &links, skip, &mut warnings)?, 1.0)?;
+    Ok((mesh, warnings))
 }
+
+mod surfaces;
 
 #[cfg(test)]
 mod tests;

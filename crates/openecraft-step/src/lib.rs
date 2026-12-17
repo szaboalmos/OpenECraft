@@ -12,6 +12,6 @@ mod parasolid;
 mod solidcraft;
 
 pub use iges::parse_iges;
-pub use import::{parse_step, parse_step_without};
+pub use import::{parse_step, parse_step_with_warnings, parse_step_without};
 pub use parasolid::parse_parasolid;
 pub use solidcraft::parse_solidcraft;

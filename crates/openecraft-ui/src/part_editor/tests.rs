@@ -181,3 +181,14 @@ fn the_preview_shows_the_front_cutouts() {
     assert_eq!(front.0, part.mounting_data.front_cutouts);
     assert_ne!(FRONT_CUTOUT, DOOR_CUTOUT);
 }
+
+#[test]
+fn import_warnings_are_part_of_the_message() {
+    let mut part = Part { number: "VCF4".into(), ..Default::default() };
+    let mesh = parse_model_3d("part.obj", b"v 0 0 0\nv 30 0 0\nv 30 20 0\nf 1 2 3\n").unwrap();
+    let warning = "12 face(s) on an unsupported surface (unclassified) left out of the model".to_string();
+    let msg = with_lang(Lang::En, || assign_model(&mut part, "vcf4.stp", Model::Mesh3d(mesh, vec![warning.clone()])));
+    assert!(msg.starts_with("vcf4.stp: 3D model with 1 triangles"), "{msg}");
+    assert!(msg.ends_with(&format!(". Warning: {warning}")), "{msg}");
+    assert!(part.model_3d.is_some());
+}
