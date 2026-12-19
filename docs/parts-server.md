@@ -99,7 +99,13 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   beside the server; without it nothing can be uploaded) and the rights of the user who
   uploaded it. `--master-data <folder>` gives the import a folder of EPLAN symbol
   library exports (.esl) for the symbols the macros only name; the server ships no
-  such data. `--max-upload-gb` changes the limit; a reverse proxy in front of the
+  such data.
+  The same page lists these libraries under *EPLAN symbol libraries*
+  (`GET /api/v1/master-data`): who may change the catalogs of the whole server uploads
+  further exports (`POST ?name=`, kept in the folder `<data>.master-data`), switches
+  each on or off for the imports (`PUT ?id=&enabled=`) and deletes uploaded ones
+  (`DELETE ?id=`); an uploaded library comes before one of the folder with the same name.
+  `--max-upload-gb` changes the limit; a reverse proxy in front of the
   server must let requests of this size through.
 - Users: readers keep favorites, manufacturers change the parts and catalogs of their
   own manufacturer, editors all parts, administrators also manage the users. The

@@ -25,3 +25,6 @@
   corrected.
 - The folder of EPLAN symbol library exports is a setting of the editor too
   (*Settings › General › EPLAN symbol libraries*); OpenECraft ships no such libraries.
+- The parts server's web page lists the EPLAN symbol libraries its imports use
+  (*Administration › Import parts › EPLAN symbol libraries*): further exports are
+  uploaded there, and each library is switched on or off or deleted.

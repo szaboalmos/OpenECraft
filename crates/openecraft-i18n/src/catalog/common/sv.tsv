@@ -84,6 +84,7 @@ Centre point	Centrum
 Centred	Centrerad
 Certificates	Certifikat
 Change	Ändring
+Changed	Ändrad
 Changing the data or the results afterwards takes the signature away.	Ändras data eller resultat i efterhand tas signaturen bort.
 Channel	Kanal
 Characteristic	Karakteristik
@@ -516,6 +517,7 @@ Operating pressure	Drifttryck
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
 Orientation	Orientering
+Origin	Ursprung
 Other	Övrigt
 Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
@@ -893,6 +895,7 @@ Update	Uppdatera
 Upload	Ladda upp
 Uploading {}…	Laddar upp {}…
 Use	Användning
+Used	Används
 User	Användare
 User name	Användarnamn
 Users	Användare

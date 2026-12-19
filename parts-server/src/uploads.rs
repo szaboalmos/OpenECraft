@@ -25,8 +25,6 @@ pub struct Config {
     pub dir: PathBuf,
     /// The command line program that imports them.
     pub importer: PathBuf,
-    /// Folder of EPLAN symbol library exports for the symbols the macros only name.
-    pub master_data: Option<PathBuf>,
     /// Largest upload in bytes.
     pub max_bytes: u64,
     /// Address the importer reaches this server at.
@@ -76,23 +74,30 @@ struct Task {
 /// The uploads of the server and the one worker that imports them in turn.
 pub struct Uploads {
     config: Config,
+    libraries: crate::master_data::Libraries,
     jobs: Mutex<Vec<Job>>,
     next: Mutex<u64>,
     queue: Mutex<Option<mpsc::Sender<Task>>>,
 }
 
 impl Uploads {
-    /// The uploads of `config`; files left in its folder by an earlier run are removed.
-    pub fn new(config: Config) -> std::io::Result<Arc<Uploads>> {
+    /// The uploads of `config`, imported with the symbol `libraries`; files left in its
+    /// folder by an earlier run are removed.
+    pub fn new(config: Config, libraries: crate::master_data::Libraries) -> std::io::Result<Arc<Uploads>> {
         std::fs::create_dir_all(&config.dir)?;
         for entry in std::fs::read_dir(&config.dir)?.flatten() {
             let _ = std::fs::remove_file(entry.path());
         }
-        Ok(Arc::new(Uploads { config, jobs: Mutex::default(), next: Mutex::new(1), queue: Mutex::default() }))
+        Ok(Arc::new(Uploads { config, libraries, jobs: Mutex::default(), next: Mutex::new(1), queue: Mutex::default() }))
     }
 
     pub fn config(&self) -> &Config {
         &self.config
+    }
+
+    /// The EPLAN symbol libraries the imports use.
+    pub fn libraries(&self) -> &crate::master_data::Libraries {
+        &self.libraries
     }
 
     /// Notes a new upload of `name` by `user` and gives it and the file to write it to.
@@ -204,7 +209,7 @@ impl Uploads {
     }
 
     fn run(&self, task: &Task) -> Result<Value, String> {
-        let mut child = command(&self.config, &task.path, &task.token)
+        let mut child = command(&self.config, &task.path, &task.token, &self.libraries.sources())
             .stdin(std::process::Stdio::null())
             .stdout(std::process::Stdio::piped())
             .stderr(std::process::Stdio::piped())
@@ -230,13 +235,15 @@ impl Uploads {
     }
 }
 
-/// The command that imports `path` into the server of `config` with `token`: the token in
-/// the environment, where other users of the machine do not see it.
-pub fn command(config: &Config, path: &Path, token: &str) -> std::process::Command {
+/// The command that imports `path` into the server of `config` with `token` and the symbol
+/// library exports `libraries`: the token in the environment, where other users of the
+/// machine do not see it.
+pub fn command(config: &Config, path: &Path, token: &str, libraries: &[PathBuf]) -> std::process::Command {
     let mut c = std::process::Command::new(&config.importer);
     c.env("OPENECRAFT_SERVER", &config.server).env("OPENECRAFT_TOKEN", token).arg("parts_import").arg("--path").arg(path);
-    if let Some(dir) = &config.master_data {
-        c.arg("--master_data").arg(dir);
+    if !libraries.is_empty() {
+        let list: Vec<String> = libraries.iter().map(|p| p.display().to_string()).collect();
+        c.arg("--master_data").arg(list.join(";"));
     }
     c
 }

@@ -94,6 +94,7 @@ Centre point	Zentrum	Centre	Centro
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
 Change	Änderung	Modification	Cambio
+Changed	Geändert	Modifié	Modificado
 Changing the data or the results afterwards takes the signature away.	Werden Daten oder Ergebnisse danach geändert, entfällt die Unterschrift.	Modifier ensuite les données ou les résultats retire la signature.	Cambiar después los datos o los resultados retira la firma.
 Channel	Kanal	Canal	Canal
 Characteristic	Charakteristik	Caractéristique	Característica
@@ -222,6 +223,7 @@ Drilling pattern	Bohrbild	Plan de perçage	Patrón de taladrado
 Drilling pattern {}	Bohrbild {}	Plan de perçage {}	Patrón de taladrado {}
 EMC clearance	EMV-Abstand	Distance CEM	Distancia CEM
 EPLAN macro	EPLAN-Makro	Macro EPLAN	Macro de EPLAN
+EPLAN symbol libraries	EPLAN-Symbolbibliotheken	Bibliothèques de symboles EPLAN	Bibliotecas de símbolos de EPLAN
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal und andere Namen sind Marken ihrer Inhaber. OpenECraft ist ein unabhängiges Projekt.	EPLAN, TIA Portal et les autres noms sont des marques de leurs propriétaires. OpenECraft est un projet indépendant.	EPLAN, TIA Portal y otros nombres son marcas de sus propietarios. OpenECraft es un proyecto independiente.
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
@@ -570,6 +572,7 @@ Operating pressure	Betriebsdruck	Pression de service	Presión de servicio
 Option {}: {} is not one of its choices	Option {}: {} ist keiner ihrer Auswahlwerte	Option {} : {} ne fait pas partie de ses choix	Opción {}: {} no es una de sus opciones
 Order number	Bestellnummer	Référence de commande	Número de pedido
 Orientation	Ausrichtung	Orientation	Orientación
+Origin	Herkunft	Origine	Origen
 Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
@@ -966,6 +969,7 @@ Update	Aktualisieren	Mettre à jour	Actualizar
 Upload	Hochladen	Envoyer	Subir
 Uploading {}…	{} wird hochgeladen…	Envoi de {}…	Subiendo {}…
 Use	Nutzung	Usage	Uso
+Used	Verwendet	Utilisé	Usado
 User	Benutzer	Utilisateur	Usuario
 User name	Benutzername	Nom d'utilisateur	Nombre de usuario
 Users	Benutzer	Utilisateurs	Usuarios

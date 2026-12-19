@@ -142,6 +142,7 @@ Delete group {}? The grants to it are removed.	Gruppe {} löschen? Die Zuweisung
 Delete part {} from the server? This cannot be undone.	Artikel {} vom Server löschen? Das kann nicht rückgängig gemacht werden.	Supprimer l'article {} du serveur ? Cette action est irréversible.	¿Eliminar el artículo {} del servidor? Esta acción no se puede deshacer.
 Delete part {}?	Artikel {} löschen?	Supprimer l'article {} ?	¿Eliminar el artículo {}?
 Delete parts	Artikel löschen	Supprimer des articles	Eliminar artículos
+Delete the symbol library {}?	Symbolbibliothek {} löschen?	Supprimer la bibliothèque de symboles {} ?	¿Eliminar la biblioteca de símbolos {}?
 Delete user {}? Their open projects are closed.	Benutzer {} löschen? Seine offenen Projekte werden geschlossen.	Supprimer l'utilisateur {} ? Ses projets ouverts sont fermés.	¿Eliminar el usuario {}? Sus proyectos abiertos se cierran.
 Delete user {}? Their sessions and favorites are removed.	Benutzer {} löschen? Seine Sitzungen und Favoriten werden entfernt.	Supprimer l'utilisateur {} ? Ses sessions et favoris seront supprimés.	¿Eliminar el usuario {}? Se eliminarán sus sesiones y favoritos.
 Deleted	Gelöscht	Supprimé	Eliminado
@@ -332,6 +333,7 @@ No open sessions	Keine offenen Sitzungen	Aucune session ouverte	No hay sesiones 
 No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
 No settings file for the level {}	Keine Einstellungsdatei für die Ebene {}	Aucun fichier de réglages pour le niveau {}	Ningún archivo de ajustes para el nivel {}
 No submissions	Keine Vorschläge	Aucune proposition	No hay propuestas
+No symbol libraries yet	Noch keine Symbolbibliotheken	Aucune bibliothèque de symboles pour l'instant	Todavía no hay bibliotecas de símbolos
 No uploads yet	Noch keine Uploads	Aucun téléversement pour l'instant	Todavía no hay subidas
 No users	Keine Benutzer	Aucun utilisateur	Ningún usuario
 Nobody works on a project	Niemand arbeitet an einem Projekt	Personne ne travaille sur un projet	Nadie trabaja en un proyecto
@@ -490,6 +492,7 @@ Sensor NC	Sensor Öffner	Capteur NF	Sensor NC
 Sensor, switch, and pushbutton	Sensorik, Schalter und Taster	Technologie des capteurs, interrupteur, bouton-poussoir	Sensores, conmutadores y pulsadores
 Sensors - pressure gauges	Signalaufnehmer-Manometer	Manomètres de capteur	Manómetros-captadores de señal
 Serial sub-plates	Reihenanschlussplatten	Sous-plaques de raccordement	Placas de conexión en serie
+Server folder	Ordner des Servers	Dossier du serveur	Carpeta del servidor
 Service account	Dienstkonto	Compte de service	Cuenta de servicio
 Sessions	Sitzungen	Sessions	Sesiones
 Set by the start options of the server (--dashboard or OPENECRAFT_DASHBOARD).	Durch die Startoptionen des Servers festgelegt (--dashboard oder OPENECRAFT_DASHBOARD).	Défini par les options de démarrage du serveur (--dashboard ou OPENECRAFT_DASHBOARD).	Fijado por las opciones de inicio del servidor (--dashboard u OPENECRAFT_DASHBOARD).
@@ -555,6 +558,7 @@ Switch NO	Schalter Schließer	Interrupteur NO	Interruptor NA
 Switching jumper	Schaltbrücke	Pont de commutation	Puente de conmutación
 Switching lock	Schaltsperre	Blocage commutation	Bloqueo de interruptor
 Swivel drives	Schwenkantriebe	Entraînements pivotants	Accionamientos giratorios
+Symbol library exports of EPLAN (.esl, Master data > Symbols > Export). The imports take the symbols their macros only name from the libraries switched on; an uploaded library comes before one of the server's folder with the same name.	Exporte von EPLAN-Symbolbibliotheken (.esl, Stammdaten > Symbole > Exportieren). Die Importe nehmen die Symbole, die ihre Makros nur nennen, aus den eingeschalteten Bibliotheken; eine hochgeladene Bibliothek kommt vor einer gleichnamigen aus dem Ordner des Servers.	Exports de bibliothèques de symboles EPLAN (.esl, Données de base > Symboles > Exporter). Les imports prennent les symboles que leurs macros ne font que nommer dans les bibliothèques activées ; une bibliothèque téléversée passe avant celle du même nom du dossier du serveur.	Exportaciones de bibliotecas de símbolos de EPLAN (.esl, Datos maestros > Símbolos > Exportar). Las importaciones toman los símbolos que sus macros solo nombran de las bibliotecas activadas; una biblioteca subida va antes que la del mismo nombre de la carpeta del servidor.
 Symbols the macros only name are taken from the EPLAN master data of the server.	Symbole, die die Makros nur nennen, werden aus den EPLAN-Stammdaten des Servers genommen.	Les symboles que les macros ne font que nommer sont pris dans les données de base EPLAN du serveur.	Los símbolos que las macros solo nombran se toman de los datos maestros de EPLAN del servidor.
 System monitoring	Systemüberwachung	Surveillance du système	Supervisión del sistema
 Temperature sensors	Temperatursensoren	Capteurs de température	Sensores de temperatura
@@ -646,6 +650,7 @@ Unknown conflict rule: {} (refuse or rename)	Unbekannte Konfliktregel: {} (refus
 Unknown format	Unbekanntes Format	Format inconnu	Formato desconocido
 Unknown workspace template: {} ({})	Unbekannte Vorlage für Arbeitsbereiche: {} ({})	Modèle d'espace de travail inconnu : {} ({})	Plantilla de espacio de trabajo desconocida: {} ({})
 Upload EDZ files	EDZ-Dateien hochladen	Téléverser des fichiers EDZ	Subir archivos EDZ
+Uploaded	Hochgeladen	Téléversée	Subida
 Uploaded: the import runs on the server	Hochgeladen: Der Import läuft auf dem Server	Téléversé : l'importation s'exécute sur le serveur	Subido: la importación se ejecuta en el servidor
 Uploading	Wird hochgeladen	Téléversement	Subiendo
 Uploading {} to Vault ({} %)…	{} wird in Vault hochgeladen ({} %)…	Envoi de {} vers Vault ({} %)…	Subiendo {} a Vault ({} %)…

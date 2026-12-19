@@ -414,7 +414,6 @@ Change project properties of the selected projects	Zmień właściwości projekt
 Change request	Wniosek o zmianę
 Change requests	Wnioski o zmianę
 Change requests (CSV, JSON)	Wnioski o zmianę (CSV, JSON)
-Changed	Zmieniono
 Changed against the frozen routes:	Zmienione w stosunku do zamrożonych tras:
 Changed by another user before you got the lock	Zmienione przez innego użytkownika, zanim uzyskano blokadę
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	W międzyczasie zmienione przez innego użytkownika: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
@@ -1982,7 +1981,6 @@ Options	Opcje
 Orbit direction	Kierunek obrotu
 Orbit the 3D view	Obracanie widoku 3D
 Ordinary cable	Zwykły kabel
-Origin	Pochodzenie
 Origin of the plant	Początek układu instalacji
 Origin x	Początek x
 Origin y	Początek y
@@ -3276,7 +3274,6 @@ Use as project default	Użyj jako domyślnej projektu
 Use for all pages	Użyj dla wszystkich stron
 Use key	Użyj klucza
 Use the title bar of the system	Używaj paska tytułu systemu
-Used	Użyte
 Used by {} pages	Używana przez strony: {}
 Used on {} of {} pages	Użyte na {} z {} stron
 User / group	Użytkownik / grupa

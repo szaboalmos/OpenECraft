@@ -205,6 +205,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/files/{id}"), get(file))
         .route(&api("/import"), post(import_parts))
         .route(&api("/uploads"), get(uploads).post(upload).layer(DefaultBodyLimit::disable()))
+        .route(&api("/master-data"), get(master_data).post(upload_master_data).put(switch_master_data).delete(delete_master_data).layer(DefaultBodyLimit::disable()))
         .route(&api("/export.csv"), get(export_csv))
         .route(&api("/export.json"), get(export_json))
         .route(&api("/backup"), get(backup))
@@ -704,7 +705,8 @@ async fn import_parts(State(state): State<AppState>, headers: HeaderMap, body: S
 /// [`openecraft_auth::announced_size`] for every request but uploads, which have their
 /// own limit ([`crate::uploads::Config::max_bytes`]).
 async fn announced_size(max: State<usize>, req: Request, next: Next) -> Response {
-    if req.uri().path().ends_with(&format!("{API_PREFIX}/uploads")) {
+    let path = req.uri().path();
+    if path.ends_with(&format!("{API_PREFIX}/uploads")) || path.ends_with(&format!("{API_PREFIX}/master-data")) {
         next.run(req).await
     } else {
         openecraft_auth::announced_size(max, req, next).await
@@ -739,14 +741,12 @@ struct UploadList {
 async fn uploads(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<UploadList>> {
     let (_, uploads) = uploads_of(&state, &headers)?;
     let c = uploads.config();
-    Ok(Json(UploadList { max_bytes: c.max_bytes, master_data: c.master_data.is_some(), jobs: uploads.list() }))
+    Ok(Json(UploadList { max_bytes: c.max_bytes, master_data: !uploads.libraries().sources().is_empty(), jobs: uploads.list() }))
 }
 
 /// Takes an EDZ archive (`?name=<file>`) of at most the configured size, written to disk
 /// as it arrives, and queues its import with the token of the request.
 async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<UploadQuery>, body: axum::body::Body) -> Result<Json<crate::uploads::Job>> {
-    use http_body_util::BodyExt;
-    use tokio::io::AsyncWriteExt;
     let (user, uploads) = uploads_of(&state, &headers)?;
     let token = presented(&headers).ok_or_else(|| bad("uploading needs a sign-in with a user name and password or the access token"))?.to_string();
     let name = crate::uploads::file_name(&q.name).map_err(bad)?;
@@ -757,28 +757,7 @@ async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Que
         return Err(too_large());
     }
     let (job, path) = uploads.begin(&name, &user.name);
-    let result: Result<u64> = async {
-        let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(&path).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?);
-        let mut body = body;
-        let mut written = 0u64;
-        let mut noted = 0u64;
-        while let Some(frame) = body.frame().await {
-            let frame = frame.map_err(|e| bad(format!("upload broken off: {e}")))?;
-            let Ok(data) = frame.into_data() else { continue };
-            written += data.len() as u64;
-            if written > max {
-                return Err(too_large());
-            }
-            file.write_all(&data).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-            if written - noted >= 16 << 20 {
-                uploads.received(job.id, written);
-                noted = written;
-            }
-        }
-        file.flush().await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-        Ok(written)
-    }
-    .await;
+    let result = receive(body, &path, max, |written| uploads.received(job.id, written)).await;
     match result {
         Ok(written) => {
             uploads.received(job.id, written);
@@ -792,6 +771,90 @@ async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Que
             Err(e)
         }
     }
+}
+
+/// Writes `body` to `path` as it arrives, at most `max` bytes, and tells `noted` the bytes
+/// written every 16 MB.
+async fn receive(body: axum::body::Body, path: &std::path::Path, max: u64, noted: impl Fn(u64)) -> Result<u64> {
+    use http_body_util::BodyExt;
+    use tokio::io::AsyncWriteExt;
+    let internal = |e: std::io::Error| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string());
+    let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(path).await.map_err(internal)?);
+    let mut body = body;
+    let (mut written, mut told) = (0u64, 0u64);
+    while let Some(frame) = body.frame().await {
+        let frame = frame.map_err(|e| bad(format!("upload broken off: {e}")))?;
+        let Ok(data) = frame.into_data() else { continue };
+        written += data.len() as u64;
+        if written > max {
+            return Err(AppError::new(StatusCode::PAYLOAD_TOO_LARGE, format!("a file has at most {} MB", max >> 20)));
+        }
+        file.write_all(&data).await.map_err(internal)?;
+        if written - told >= 16 << 20 {
+            noted(written);
+            told = written;
+        }
+    }
+    file.flush().await.map_err(internal)?;
+    Ok(written)
+}
+
+/// The EPLAN symbol libraries the imports of uploads use, for those who may import parts.
+async fn master_data(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<Vec<crate::master_data::Library>>> {
+    let (_, uploads) = uploads_of(&state, &headers)?;
+    Ok(Json(uploads.libraries().list()))
+}
+
+/// The libraries of the server, for those who may change the catalogs of the whole server.
+fn libraries_to_change(state: &AppState, headers: &HeaderMap) -> Result<(User, Arc<crate::uploads::Uploads>)> {
+    let (user, uploads) = uploads_of(state, headers)?;
+    with_right(state, headers, PartsRight::EditCatalogs, SERVER)?;
+    Ok((user, uploads))
+}
+
+/// Takes a symbol library export (`?name=<file>.esl`) of at most the size of uploads; it
+/// replaces an uploaded one of that name.
+async fn upload_master_data(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<UploadQuery>, body: axum::body::Body) -> Result<Json<crate::master_data::Library>> {
+    let (user, uploads) = libraries_to_change(&state, &headers)?;
+    let name = crate::master_data::file_name(&q.name).map_err(bad)?;
+    let max = uploads.config().max_bytes;
+    let announced = headers.get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok());
+    if announced.is_some_and(|n| n > max) {
+        return Err(AppError::new(StatusCode::PAYLOAD_TOO_LARGE, format!("a file has at most {} MB", max >> 20)));
+    }
+    let libraries = uploads.libraries();
+    let part = libraries.receiving(&name);
+    if let Err(e) = receive(body, &part, max, |_| {}).await {
+        let _ = tokio::fs::remove_file(&part).await;
+        return Err(e);
+    }
+    let library = libraries.received(&name, &part).map_err(bad)?;
+    log::info!("symbol library {name} uploaded ({})", user.name);
+    Ok(Json(library))
+}
+
+#[derive(Deserialize)]
+struct LibraryQuery {
+    id: String,
+    #[serde(default)]
+    enabled: Option<bool>,
+}
+
+/// Switches a library on or off for the imports (`?id=…&enabled=true|false`).
+async fn switch_master_data(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<LibraryQuery>) -> Result<Json<crate::master_data::Library>> {
+    let (user, uploads) = libraries_to_change(&state, &headers)?;
+    let enabled = q.enabled.ok_or_else(|| bad("enabled is missing"))?;
+    let library = uploads.libraries().set_enabled(&q.id, enabled).map_err(|e| AppError::new(StatusCode::NOT_FOUND, e))?;
+    log::info!("symbol library {} switched {} ({})", q.id, if enabled { "on" } else { "off" }, user.name);
+    Ok(Json(library))
+}
+
+/// Deletes an uploaded library (`?id=uploaded/<file>`).
+async fn delete_master_data(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<LibraryQuery>) -> Result<StatusCode> {
+    let (user, uploads) = libraries_to_change(&state, &headers)?;
+    uploads.libraries().delete(&q.id).map_err(bad)?;
+    log::info!("symbol library {} deleted ({})", q.id, user.name);
+    Ok(StatusCode::NO_CONTENT)
 }
 
 /// Who writes an export: this server, its version and the revision of the database.

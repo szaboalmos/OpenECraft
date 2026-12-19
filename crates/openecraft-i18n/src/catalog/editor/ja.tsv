@@ -406,7 +406,6 @@ Change project properties of the selected projects	選択したプロジェク�
 Change request	変更依頼
 Change requests	変更依頼
 Change requests (CSV, JSON)	変更依頼 (CSV、JSON)
-Changed	変更
 Changed against the frozen routes:	固定されたルートからの変更:
 Changed by another user before you got the lock	ロックを取得する前に別のユーザーが変更しました
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	その間に別のユーザーが変更しました: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
@@ -1937,7 +1936,6 @@ Options	オプション
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Ordinary cable	通常のケーブル
-Origin	発生元
 Origin of the plant	設備の原点
 Origin x	原点 x
 Origin y	原点 y
@@ -3192,7 +3190,6 @@ Use as project default	プロジェクトの既定値として使用
 Use for all pages	すべてのページに使用
 Use key	キーを使用
 Use the title bar of the system	システムのタイトル バーを使う
-Used	使用済み
 Used by {} pages	{} ページで使用
 Used on {} of {} pages	{} / {} ページで使用
 User / group	ユーザー / グループ

@@ -404,7 +404,6 @@ Change project properties of the selected projects	更改所选项目的项目�
 Change request	变更请求
 Change requests	变更请求
 Change requests (CSV, JSON)	变更请求（CSV、JSON）
-Changed	已更改
 Changed against the frozen routes:	相对于冻结布线的更改：
 Changed by another user before you got the lock	在你获得锁定之前已被其他用户更改
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	在此期间已被其他用户更改：{}。你的版本保留在项目服务器窗格中。
@@ -1932,7 +1931,6 @@ Options	选项
 Orbit direction	旋转方向
 Orbit the 3D view	旋转 3D 视图
 Ordinary cable	普通电缆
-Origin	来源
 Origin of the plant	设施原点
 Origin x	原点 x
 Origin y	原点 y
@@ -3186,7 +3184,6 @@ Use as project default	用作项目默认值
 Use for all pages	用于所有页
 Use key	使用密钥
 Use the title bar of the system	使用系统标题栏
-Used	已使用
 Used by {} pages	由 {} 个页使用
 Used on {} of {} pages	在 {} / {} 页上使用
 User / group	用户 / 组

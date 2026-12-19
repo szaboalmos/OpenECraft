@@ -81,6 +81,7 @@ Centre point	圆心
 Centred	居中
 Certificates	证书
 Change	更改
+Changed	已更改
 Changing the data or the results afterwards takes the signature away.	之后修改数据或结果会撤销签名。
 Channel	通道
 Characteristic	特性
@@ -510,6 +511,7 @@ Operating pressure	工作压力
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Orientation	方向
+Origin	来源
 Other	其他
 Other aspect	其他方面
 Outer diameter	外径
@@ -886,6 +888,7 @@ Update	更新
 Upload	上传
 Uploading {}…	正在上传 {}…
 Use	用途
+Used	已使用
 User	用户
 User name	用户名
 Users	用户

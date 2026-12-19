@@ -414,7 +414,6 @@ Change project properties of the selected projects	Ändra projektegenskaper för
 Change request	Ändringsbegäran
 Change requests	Ändringsbegäranden
 Change requests (CSV, JSON)	Ändringsbegäranden (CSV, JSON)
-Changed	Ändrad
 Changed against the frozen routes:	Ändrat jämfört med de frysta dragningarna:
 Changed by another user before you got the lock	Ändrad av en annan användare innan du fick låset
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Ändrad av en annan användare under tiden: {}. Din version sparas i fönstret Projektserver.
@@ -1981,7 +1980,6 @@ Options	Alternativ
 Orbit direction	Rotationsriktning
 Orbit the 3D view	Rotera 3D-vyn
 Ordinary cable	Vanlig kabel
-Origin	Ursprung
 Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
 Origin y	Ursprung y
@@ -3274,7 +3272,6 @@ Use as project default	Använd som projektstandard
 Use for all pages	Använd för alla sidor
 Use key	Använd nyckel
 Use the title bar of the system	Använd systemets namnlist
-Used	Används
 Used by {} pages	Används av {} sidor
 Used on {} of {} pages	Används på {} av {} sidor
 User / group	Användare / grupp

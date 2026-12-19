@@ -538,7 +538,6 @@ Change request	Änderungsantrag	Demande de modification	Solicitud de cambio
 Change requests	Änderungsanträge	Demandes de modification	Solicitudes de cambio
 Change requests (CSV, JSON)	Änderungsanträge (CSV, JSON)	Demandes de modification (CSV, JSON)	Solicitudes de cambio (CSV, JSON)
 Change user…	Benutzer wechseln…	Changer d'utilisateur…	Cambiar de usuario…
-Changed	Geändert	Modifié	Modificado
 Changed against the frozen routes:	Geändert gegenüber den eingefrorenen Verlegungen:	Modifié par rapport aux tracés figés :	Cambiado respecto a los recorridos congelados:
 Changed by another user before you got the lock	Von einem anderen Benutzer geändert, bevor Sie die Sperre erhielten	Modifié par un autre utilisateur avant que vous obteniez le verrou	Modificado por otro usuario antes de que obtuviera el bloqueo
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Inzwischen von einem anderen Benutzer geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Modifié entre-temps par un autre utilisateur : {}. Votre version est conservée dans le volet Serveur de projets.	Modificado mientras tanto por otro usuario: {}. Su versión se conserva en el panel Servidor de proyectos.
@@ -1212,7 +1211,6 @@ Duplicate	Duplizieren	Dupliquer	Duplicar
 Duplicate page	Seite duplizieren	Dupliquer la page	Duplicar página
 Dwelling units	Wohneinheiten	Logements	Viviendas
 EPLAN master data: {}	EPLAN-Stammdaten: {}	Données de base EPLAN : {}	Datos maestros de EPLAN: {}
-EPLAN symbol libraries	EPLAN-Symbolbibliotheken	Bibliothèques de symboles EPLAN	Bibliotecas de símbolos de EPLAN
 Each device tag of the column links to its device on a report page	Jedes Betriebsmittelkennzeichen der Spalte verweist auf einer Auswertungsseite auf sein Betriebsmittel	Chaque repère d'appareil de la colonne renvoie à son appareil sur une page de rapport	Cada identificador de dispositivo de la columna enlaza con su dispositivo en una página de informe
 Each example builds on the one before and shows more of the features.	Jedes Beispiel baut auf dem vorigen auf und zeigt mehr der Funktionen.	Chaque exemple s'appuie sur le précédent et montre davantage de fonctions.	Cada ejemplo se basa en el anterior y muestra más funciones.
 Each point-to-point connection can belong to a harness	Jede Punkt-zu-Punkt-Verbindung kann zu einem Kabelbaum gehören	Chaque liaison point à point peut appartenir à un faisceau	Cada conexión punto a punto puede pertenecer a un mazo
@@ -2494,7 +2492,6 @@ Orbit direction	Drehrichtung	Sens de rotation	Dirección de giro
 Orbit the 3D view	3D-Ansicht drehen	Faire pivoter la vue 3D	Orbitar la vista 3D
 Order follows the line start. Existing assignments stay in place.	Die Reihenfolge beginnt am Linienanfang. Vorhandene Zuordnungen bleiben bestehen.	L'ordre suit le début de la ligne. Les affectations existantes sont conservées.	El orden sigue el inicio de la línea. Las asignaciones existentes se conservan.
 Ordinary cable	Normales Kabel	Câble ordinaire	Cable normal
-Origin	Herkunft	Origine	Origen
 Origin of the building's floor plan in the plant; its rooms move with it	Ursprung des Gebäudegrundrisses in der Anlage; seine Räume bewegen sich mit	Origine du plan du bâtiment dans l'installation ; ses pièces le suivent	Origen de la planta del edificio en la instalación; sus salas se mueven con él
 Origin of the plant	Ursprung der Anlage	Origine de l'installation	Origen de la instalación
 Origin x	Ursprung x	Origine x	Origen x
@@ -4102,7 +4099,6 @@ Use key	Schlüssel verwenden	Utiliser la clé	Usar la clave
 Use plugin default	Plugin-Standard verwenden	Utiliser la valeur par défaut du plugin	Usar el valor predeterminado del plugin
 Use saved sign-in	Gespeicherte Anmeldung verwenden	Utiliser la connexion enregistrée	Usar la sesión guardada
 Use the title bar of the system	Titelleiste des Systems verwenden	Utiliser la barre de titre du système	Usar la barra de título del sistema
-Used	Verwendet	Utilisé	Usado
 Used by {} pages	Von {} Seiten verwendet	Utilisé par {} pages	Usado por {} páginas
 Used on {} of {} pages	Auf {} von {} Seiten verwendet	Utilisé sur {} pages sur {}	Usado en {} de {} páginas
 User / group	Benutzer / Gruppe	Utilisateur / groupe	Usuario / grupo

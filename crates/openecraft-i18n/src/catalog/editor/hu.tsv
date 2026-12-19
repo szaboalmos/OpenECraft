@@ -415,7 +415,6 @@ Change project properties of the selected projects	A kijelölt projektek projekt
 Change request	Módosítási kérelem
 Change requests	Módosítási kérelmek
 Change requests (CSV, JSON)	Módosítási kérelmek (CSV, JSON)
-Changed	Módosítva
 Changed against the frozen routes:	Módosult a rögzített nyomvonalakhoz képest:
 Changed by another user before you got the lock	Egy másik felhasználó módosította, mielőtt megkapta a zárolást
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Időközben egy másik felhasználó módosította: {}. Az Ön változata megmarad a Projektszerver panelen.
@@ -939,7 +938,6 @@ Duct fill	Csatornatöltöttség
 Duct fill limit	Csatornatöltöttség határértéke
 Duplicate	Kettőzés
 EPLAN master data: {}	EPLAN-törzsadatok: {}
-EPLAN symbol libraries	EPLAN szimbólumkönyvtárak
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
@@ -1986,7 +1984,6 @@ Options	Opciók
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Ordinary cable	Normál kábel
-Origin	Eredet
 Origin of the plant	A létesítmény origója
 Origin x	Eredet x
 Origin y	Eredet y
@@ -3279,7 +3276,6 @@ Use as project default	Használat projekt-alapértelmezésként
 Use for all pages	Használat az összes oldalhoz
 Use key	Kulcs használata
 Use the title bar of the system	A rendszer címsorának használata
-Used	Használatban
 Used by {} pages	{} oldal használja
 Used on {} of {} pages	{} / {} oldalon használatban
 User / group	Felhasználó / csoport

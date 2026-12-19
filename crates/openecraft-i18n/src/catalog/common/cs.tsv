@@ -84,6 +84,7 @@ Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
+Changed	Změněno
 Changing the data or the results afterwards takes the signature away.	Pozdější změna údajů nebo výsledků odstraní podpis.
 Channel	Kanál
 Characteristic	Charakteristika
@@ -516,6 +517,7 @@ Operating pressure	Provozní tlak
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Orientation	Orientace
+Origin	Původ
 Other	Ostatní
 Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
@@ -893,6 +895,7 @@ Update	Aktualizovat
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
 Use	Využití
+Used	Použito
 User	Uživatel
 User name	Uživatelské jméno
 Users	Uživatelé

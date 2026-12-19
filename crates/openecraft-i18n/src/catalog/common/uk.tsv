@@ -84,6 +84,7 @@ Centre point	Центр
 Centred	По центру
 Certificates	Сертифікати
 Change	Зміна
+Changed	Змінено
 Changing the data or the results afterwards takes the signature away.	Подальша зміна даних або результатів знімає підпис.
 Channel	Канал
 Characteristic	Характеристика
@@ -516,6 +517,7 @@ Operating pressure	Робочий тиск
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Orientation	Орієнтація
+Origin	Походження
 Other	Інше
 Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
@@ -893,6 +895,7 @@ Update	Оновити
 Upload	Вивантажити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
+Used	Використовується
 User	Користувач
 User name	Ім’я користувача
 Users	Користувачі

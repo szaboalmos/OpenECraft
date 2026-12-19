@@ -414,7 +414,6 @@ Change project properties of the selected projects	Projecteigenschappen van de g
 Change request	Wijzigingsverzoek
 Change requests	Wijzigingsverzoeken
 Change requests (CSV, JSON)	Wijzigingsverzoeken (CSV, JSON)
-Changed	Gewijzigd
 Changed against the frozen routes:	Gewijzigd ten opzichte van de bevroren routes:
 Changed by another user before you got the lock	Gewijzigd door een andere gebruiker voordat je de vergrendeling kreeg
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Ondertussen gewijzigd door een andere gebruiker: {}. Je versie blijft bewaard in het deelvenster Projectserver.
@@ -1981,7 +1980,6 @@ Options	Opties
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
 Ordinary cable	Gewone kabel
-Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
 Origin x	Oorsprong x
 Origin y	Oorsprong y
@@ -3274,7 +3272,6 @@ Use as project default	Als projectstandaard gebruiken
 Use for all pages	Voor alle pagina's gebruiken
 Use key	Sleutel gebruiken
 Use the title bar of the system	Titelbalk van het systeem gebruiken
-Used	Gebruikt
 Used by {} pages	Gebruikt door {} pagina's
 Used on {} of {} pages	Gebruikt op {} van {} pagina's
 User / group	Gebruiker / groep

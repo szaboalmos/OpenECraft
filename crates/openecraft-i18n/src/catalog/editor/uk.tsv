@@ -414,7 +414,6 @@ Change project properties of the selected projects	Змінити властив
 Change request	Запит на зміну
 Change requests	Запити на зміни
 Change requests (CSV, JSON)	Запити на зміни (CSV, JSON)
-Changed	Змінено
 Changed against the frozen routes:	Змінено відносно зафіксованих трас:
 Changed by another user before you got the lock	Змінено іншим користувачем до того, як ви отримали блокування
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Тим часом змінено іншим користувачем: {}. Вашу версію збережено на панелі «Сервер проєктів».
@@ -1980,7 +1979,6 @@ Options	Параметри
 Orbit direction	Напрямок обертання
 Orbit the 3D view	Обертати 3D-вигляд
 Ordinary cable	Звичайний кабель
-Origin	Походження
 Origin of the plant	Початок координат установки
 Origin x	Початкова точка x
 Origin y	Початкова точка y
@@ -3273,7 +3271,6 @@ Use as project default	Використовувати як стандарт пр
 Use for all pages	Використовувати для всіх сторінок
 Use key	Використати ключ
 Use the title bar of the system	Використовувати заголовок вікна системи
-Used	Використовується
 Used by {} pages	Використовується на {} сторінках
 Used on {} of {} pages	Використовується на {} з {} сторінок
 User / group	Користувач / група

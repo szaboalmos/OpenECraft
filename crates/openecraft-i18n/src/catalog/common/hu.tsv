@@ -85,6 +85,7 @@ Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
+Changed	Módosítva
 Changing the data or the results afterwards takes the signature away.	Az adatok vagy eredmények utólagos módosítása törli az aláírást.
 Channel	Csatorna
 Characteristic	Jelleggörbe
@@ -207,6 +208,7 @@ Drawing	Rajz
 Drawings	Rajzok
 EMC clearance	EMC-távolság
 EPLAN macro	EPLAN makró
+EPLAN symbol libraries	EPLAN szimbólumkönyvtárak
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
@@ -518,6 +520,7 @@ Operating pressure	Üzemi nyomás
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
 Orientation	Tájolás
+Origin	Eredet
 Other	Egyéb
 Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
@@ -896,6 +899,7 @@ Update	Frissítés
 Upload	Feltöltés
 Uploading {}…	{} feltöltése…
 Use	Használat
+Used	Használatban
 User	Felhasználó
 User name	Felhasználónév
 Users	Felhasználók

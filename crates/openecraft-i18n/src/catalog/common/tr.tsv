@@ -84,6 +84,7 @@ Centre point	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
+Changed	Değiştirildi
 Changing the data or the results afterwards takes the signature away.	Verileri veya sonuçları sonradan değiştirmek imzayı kaldırır.
 Channel	Kanal
 Characteristic	Karakteristik
@@ -516,6 +517,7 @@ Operating pressure	Çalışma basıncı
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
 Orientation	Yön
+Origin	Köken
 Other	Diğer
 Other aspect	Diğer yön
 Outer diameter	Dış çap
@@ -893,6 +895,7 @@ Update	Güncelle
 Upload	Karşıya yükle
 Uploading {}…	{} karşıya yükleniyor…
 Use	Kullanım
+Used	Kullanılan
 User	Kullanıcı
 User name	Kullanıcı adı
 Users	Kullanıcılar

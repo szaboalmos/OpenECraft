@@ -414,7 +414,6 @@ Change project properties of the selected projects	Změnit vlastnosti vybraných
 Change request	Požadavek na změnu
 Change requests	Požadavky na změnu
 Change requests (CSV, JSON)	Požadavky na změnu (CSV, JSON)
-Changed	Změněno
 Changed against the frozen routes:	Změněno oproti zmrazeným trasám:
 Changed by another user before you got the lock	Změněno jiným uživatelem dříve, než jste získali zámek
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Mezitím změněno jiným uživatelem: {}. Vaše verze zůstává v podokně Projektový server.
@@ -1981,7 +1980,6 @@ Options	Volby
 Orbit direction	Směr otáčení
 Orbit the 3D view	Otáčet 3D pohled
 Ordinary cable	Běžný kabel
-Origin	Původ
 Origin of the plant	Počátek zařízení
 Origin x	Původ x
 Origin y	Původ y
@@ -3274,7 +3272,6 @@ Use as project default	Použít jako výchozí nastavení projektu
 Use for all pages	Použít pro všechny stránky
 Use key	Použít klíč
 Use the title bar of the system	Použít záhlaví systému
-Used	Použito
 Used by {} pages	Používá stránek: {}
 Used on {} of {} pages	Použito na {} z {} stránek
 User / group	Uživatel / skupina

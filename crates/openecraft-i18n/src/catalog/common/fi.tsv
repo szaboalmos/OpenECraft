@@ -84,6 +84,7 @@ Centre point	Keskipiste
 Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
+Changed	Muutettu
 Changing the data or the results afterwards takes the signature away.	Tietojen tai tulosten muuttaminen jälkikäteen poistaa allekirjoituksen.
 Channel	Kanava
 Characteristic	Ominaiskäyrä
@@ -516,6 +517,7 @@ Operating pressure	Käyttöpaine
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
 Orientation	Suunta
+Origin	Alkuperä
 Other	Muu
 Other aspect	Muu aspekti
 Outer diameter	Ulkohalkaisija
@@ -894,6 +896,7 @@ Update	Päivitä
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus
+Used	Käytetty
 User	Käyttäjä
 User name	Käyttäjänimi
 Users	Käyttäjät

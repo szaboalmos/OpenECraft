@@ -415,7 +415,6 @@ Change request	Muutospyyntö
 Change requests	Muutospyynnöt
 Change requests (CSV, JSON)	Muutospyynnöt (CSV, JSON)
 Change user…	Vaihda käyttäjää…
-Changed	Muutettu
 Changed against the frozen routes:	Muuttunut lukittuihin reitteihin verrattuna:
 Changed by another user before you got the lock	Toinen käyttäjä muutti ennen kuin sait lukituksen
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Toinen käyttäjä muutti tätä sillä välin: {}. Versiosi säilyy Projektipalvelin-ruudussa.
@@ -2000,7 +1999,6 @@ Options	Vaihtoehdot
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
 Ordinary cable	Tavallinen kaapeli
-Origin	Alkuperä
 Origin of the plant	Laitoksen origo
 Origin x	Origo x
 Origin y	Origo y
@@ -3316,7 +3314,6 @@ Use for all pages	Käytä kaikille sivuille
 Use key	Käytä avainta
 Use saved sign-in	Käytä tallennettua kirjautumista
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
-Used	Käytetty
 Used by {} pages	Käytössä {} sivulla
 Used on {} of {} pages	Käytössä {} sivulla {} sivusta
 User / group	Käyttäjä / ryhmä

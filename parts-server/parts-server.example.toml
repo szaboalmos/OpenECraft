@@ -71,7 +71,8 @@ data = "parts-db.sqlite"
 # line program (--importer, OPENECRAFT_IMPORTER; default: openecraft-cli beside the
 # server, without it nothing can be uploaded) with the token of the user who uploaded
 # them. master_data is a folder of EPLAN symbol library exports (.esl) for the symbols
-# the macros only name (--master-data, OPENECRAFT_MASTER_DATA). A reverse proxy in front
+# the macros only name (--master-data, OPENECRAFT_MASTER_DATA); further exports are uploaded,
+# switched on or off on the web page and kept in <data>.master-data. A reverse proxy in front
 # of the server must let requests of this size through.
 # importer = "/usr/local/bin/openecraft-cli"
 # master_data = "/data/eplan-master-data"

@@ -89,7 +89,7 @@ pub fn root_from_env() -> Option<PathBuf> {
 }
 
 /// Parameters of the tools that name files or folders.
-const PATH_PARAMS: [&str; 14] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces", "master_data"];
+const PATH_PARAMS: [&str; 13] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board", "workspaces"];
 
 /// Parameters of one tool that name a file unless they hold its content (JSON, starting with `{`), where the
 /// same name is no file in other tools (the check scheme of `check`, the report scheme of `report`).
@@ -100,7 +100,7 @@ const TOOL_PATH_PARAMS: [(&str, &str); 2] = [("check", "scheme"), ("run_script",
 const TOOL_PATHS: [(&str, &str); 1] = [("sync_library", "source")];
 
 /// Parameters of the tools that name several files, separated by `;`.
-const PATH_LIST_PARAMS: [&str; 1] = ["files"];
+const PATH_LIST_PARAMS: [&str; 2] = ["files", "master_data"];
 
 /// Parameters that are ids of the vault, a format, the content of a file or a git revision, not files
 /// (tool, parameter).

@@ -82,6 +82,7 @@ Centre point	中心
 Centred	中央
 Certificates	証明書
 Change	変更
+Changed	変更
 Changing the data or the results afterwards takes the signature away.	後からデータや結果を変更するとサインは取り消されます。
 Channel	チャンネル
 Characteristic	特性
@@ -511,6 +512,7 @@ Operating pressure	使用圧力
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Orientation	向き
+Origin	発生元
 Other	その他
 Other aspect	その他のアスペクト
 Outer diameter	外径
@@ -887,6 +889,7 @@ Update	更新
 Upload	アップロード
 Uploading {}…	{} をアップロードしています…
 Use	用途
+Used	使用済み
 User	ユーザー
 User name	ユーザー名
 Users	ユーザー

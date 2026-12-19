@@ -24,6 +24,15 @@ pub(crate) const DASHBOARD_SCRIPT: &str = include_str!("web/dashboard.js");
 /// by the page).
 const TEXTS: &[&str] = &[
     tr_const!("Upload EDZ files"),
+    tr_const!("EPLAN symbol libraries"),
+    tr_const!("Symbol library exports of EPLAN (.esl, Master data > Symbols > Export). The imports take the symbols their macros only name from the libraries switched on; an uploaded library comes before one of the server's folder with the same name."),
+    tr_const!("No symbol libraries yet"),
+    tr_const!("Used"),
+    tr_const!("Origin"),
+    tr_const!("Changed"),
+    tr_const!("Uploaded"),
+    tr_const!("Server folder"),
+    tr_const!("Delete the symbol library {}?"),
     tr_const!("This server imports no uploaded files: put openecraft-cli beside it or start it with --importer."),
     tr_const!("Symbols the macros only name are taken from the EPLAN master data of the server."),
     tr_const!("Upload"),

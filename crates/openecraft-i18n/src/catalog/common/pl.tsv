@@ -84,6 +84,7 @@ Centre point	Środek
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
 Change	Zmiana
+Changed	Zmieniono
 Changing the data or the results afterwards takes the signature away.	Późniejsza zmiana danych lub wyników usuwa podpis.
 Channel	Kanał
 Characteristic	Charakterystyka
@@ -520,6 +521,7 @@ Operating pressure	Ciśnienie robocze
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
 Orientation	Orientacja
+Origin	Pochodzenie
 Other	Inne
 Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
@@ -897,6 +899,7 @@ Update	Aktualizuj
 Upload	Prześlij
 Uploading {}…	Przesyłanie {}…
 Use	Przeznaczenie
+Used	Użyte
 User	Użytkownik
 User name	Nazwa użytkownika
 Users	Użytkownicy

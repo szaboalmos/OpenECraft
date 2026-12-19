@@ -93,3 +93,24 @@ fn a_file_is_read_again_with_the_definitions_its_macros_lack() {
     assert_eq!(edz.parts[0].eplan_variants[0]["unresolved"].as_array().unwrap().len(), 3);
     assert!(found.error.is_some() && found.missing.len() == 3);
 }
+
+#[test]
+fn a_list_of_folders_and_single_exports_is_master_data_with_the_first_winning() {
+    let dir = folder("list");
+    let (a, b) = (dir.join("a"), dir.join("b"));
+    std::fs::create_dir_all(&a).unwrap();
+    std::fs::create_dir_all(&b).unwrap();
+    std::fs::write(a.join("lamps.esl"), export("LAMPS", "4")).unwrap();
+    std::fs::write(b.join("lamps.esl"), export("LAMPS", "8")).unwrap();
+    let single = b.join("SPECIAL.esl");
+    std::fs::write(&single, export("SPECIAL", "4")).unwrap();
+    let list = format!("{} ; {};", a.display(), single.display());
+    let master = MasterData::from_list(&list);
+    assert_eq!(master.dir(), a);
+    let libraries = master.libraries().unwrap();
+    assert_eq!(libraries.keys().collect::<Vec<_>>(), ["LAMPS", "SPECIAL"]);
+    assert_eq!(libraries["LAMPS"], a.join("lamps.esl"), "the first source holds it");
+    assert_eq!(libraries["SPECIAL"], single, "an export named alone, not the rest of its folder");
+    assert!(MasterData::from_list(&format!("{};{}", a.display(), dir.join("gone").display())).libraries().is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}

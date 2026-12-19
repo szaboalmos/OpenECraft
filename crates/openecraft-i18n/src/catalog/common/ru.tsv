@@ -84,6 +84,7 @@ Centre point	Центр
 Centred	По центру
 Certificates	Сертификаты
 Change	Изменение
+Changed	Изменено
 Changing the data or the results afterwards takes the signature away.	Последующее изменение данных или результатов снимает подпись.
 Channel	Канал
 Characteristic	Характеристика
@@ -516,6 +517,7 @@ Operating pressure	Рабочее давление
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
 Orientation	Ориентация
+Origin	Источник
 Other	Прочее
 Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
@@ -893,6 +895,7 @@ Update	Обновить
 Upload	Выгрузить
 Uploading {}…	Выгрузка {}…
 Use	Назначение
+Used	Используется
 User	Пользователь
 User name	Имя пользователя
 Users	Пользователи

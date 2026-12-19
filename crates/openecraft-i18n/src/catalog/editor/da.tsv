@@ -414,7 +414,6 @@ Change project properties of the selected projects	Ændr projektegenskaber for d
 Change request	Ændringsanmodning
 Change requests	Ændringsanmodninger
 Change requests (CSV, JSON)	Ændringsanmodninger (CSV, JSON)
-Changed	Ændret
 Changed against the frozen routes:	Ændret i forhold til de fastlåste føringer:
 Changed by another user before you got the lock	Ændret af en anden bruger, før du fik låsen
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Ændret af en anden bruger i mellemtiden: {}. Din version gemmes i ruden Projektserver.
@@ -1981,7 +1980,6 @@ Options	Indstillinger
 Orbit direction	Rotationsretning
 Orbit the 3D view	Rotér 3D-visningen
 Ordinary cable	Almindeligt kabel
-Origin	Oprindelse
 Origin of the plant	Anlæggets origo
 Origin x	Oprindelse x
 Origin y	Oprindelse y
@@ -3274,7 +3272,6 @@ Use as project default	Brug som projektstandard
 Use for all pages	Brug til alle sider
 Use key	Brug nøgle
 Use the title bar of the system	Brug systemets titellinje
-Used	Brugt
 Used by {} pages	Bruges af {} sider
 Used on {} of {} pages	Brugt på {} af {} sider
 User / group	Bruger / gruppe

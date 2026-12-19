@@ -1406,8 +1406,8 @@ async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
     let dir = std::env::temp_dir().join(format!("openecraft-upload-route-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let max = openecraft_parts::api::MAX_BODY as u64 + 1000;
-    let config = crate::uploads::Config { dir: dir.clone(), importer: dir.join("no-importer"), master_data: None, max_bytes: max, server: "http://127.0.0.1:1".into() };
-    let app = router(state(Some(TOKEN)).with_uploads(crate::uploads::Uploads::new(config).unwrap()));
+    let config = crate::uploads::Config { dir: dir.clone(), importer: dir.join("no-importer"), max_bytes: max, server: "http://127.0.0.1:1".into() };
+    let app = router(state(Some(TOKEN)).with_uploads(crate::uploads::Uploads::new(config, crate::master_data::Libraries::new(None, &dir.join("parts-db.sqlite")).unwrap()).unwrap()));
     let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a.edz", None, "7z").await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
     let reader = sign_up(&app, "reader", "Reader", "").await;
@@ -1427,5 +1427,42 @@ async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
     let jobs = list["jobs"].as_array().unwrap();
     assert_eq!(jobs.len(), 3, "the refused one and the two taken");
     assert_eq!((jobs[2]["name"].as_str(), jobs[2]["state"].as_str()), (Some("big.edz"), Some("failed")));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[tokio::test]
+async fn symbol_libraries_are_uploaded_switched_and_deleted_by_those_who_may_change_the_catalogs() {
+    let dir = std::env::temp_dir().join(format!("openecraft-master-data-route-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let server = dir.join("eplan");
+    std::fs::create_dir_all(&server).unwrap();
+    let export = r#"<?xml version="1.0"?><EplanPxfRoot Name="IEC_symbol" Type="SymbolLibrary"></EplanPxfRoot>"#;
+    std::fs::write(server.join("IEC_symbol.esl"), export).unwrap();
+    let config = crate::uploads::Config { dir: dir.join("up"), importer: dir.join("no-importer"), max_bytes: 1 << 20, server: "http://127.0.0.1:1".into() };
+    let libraries = crate::master_data::Libraries::new(Some(server.clone()), &dir.join("parts-db.sqlite")).unwrap();
+    let app = router(state(Some(TOKEN)).with_uploads(crate::uploads::Uploads::new(config, libraries).unwrap()));
+    let reader = sign_up(&app, "reader", "Reader", "").await;
+    let (status, _) = call(&app, "GET", "/api/v1/master-data", Some(&reader), "").await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = call(&app, "POST", "/api/v1/master-data?name=SPECIAL.esl", Some(&reader), export).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = call(&app, "POST", "/api/v1/master-data?name=SPECIAL.edz", Some(TOKEN), export).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = call(&app, "POST", "/api/v1/master-data?name=fake.esl", Some(TOKEN), "not an export").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let added: serde_json::Value = json(&app, "POST", "/api/v1/master-data?name=SPECIAL.esl", Some(TOKEN), export).await;
+    assert_eq!((added["id"].as_str(), added["enabled"].as_bool()), (Some("uploaded/SPECIAL.esl"), Some(true)));
+    let list: serde_json::Value = json(&app, "GET", "/api/v1/master-data", Some(TOKEN), "").await;
+    let ids: Vec<&str> = list.as_array().unwrap().iter().filter_map(|l| l["id"].as_str()).collect();
+    assert_eq!(ids, ["uploaded/SPECIAL.esl", "server/IEC_symbol.esl"]);
+    let off: serde_json::Value = json(&app, "PUT", "/api/v1/master-data?id=server%2FIEC_symbol.esl&enabled=false", Some(TOKEN), "").await;
+    assert_eq!(off["enabled"], false);
+    let (status, _) = call(&app, "DELETE", "/api/v1/master-data?id=server%2FIEC_symbol.esl", Some(TOKEN), "").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "the server's folder is read only");
+    let (status, _) = call(&app, "DELETE", "/api/v1/master-data?id=uploaded%2FSPECIAL.esl", Some(TOKEN), "").await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let uploads: serde_json::Value = json(&app, "GET", "/api/v1/uploads", Some(TOKEN), "").await;
+    assert_eq!(uploads["master_data"], false, "no library is switched on");
+    assert!(server.join("IEC_symbol.esl").exists());
     let _ = std::fs::remove_dir_all(dir);
 }

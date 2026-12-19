@@ -81,6 +81,7 @@ Centre point	중심
 Centred	가운데
 Certificates	인증서
 Change	변경
+Changed	변경됨
 Changing the data or the results afterwards takes the signature away.	나중에 데이터나 결과를 변경하면 서명이 취소됩니다.
 Channel	채널
 Characteristic	특성
@@ -510,6 +511,7 @@ Operating pressure	작동 압력
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
 Orientation	방향
+Origin	출처
 Other	기타
 Other aspect	기타 측면
 Outer diameter	외경
@@ -886,6 +888,7 @@ Update	업데이트
 Upload	업로드
 Uploading {}…	{} 업로드 중…
 Use	용도
+Used	사용됨
 User	사용자
 User name	사용자 이름
 Users	사용자

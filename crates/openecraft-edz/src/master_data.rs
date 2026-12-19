@@ -15,12 +15,16 @@ use std::time::SystemTime;
 /// The extension of a symbol library export.
 pub const EXTENSION: &str = "esl";
 
-/// A folder of symbol library exports with the index of the libraries read so far.
+/// Folders of symbol library exports, or single exports, with the index of the libraries
+/// read so far.
 #[derive(Debug, Default)]
 pub struct MasterData {
-    dir: PathBuf,
+    sources: Vec<PathBuf>,
     indexed: HashMap<PathBuf, Index>,
 }
+
+/// The separator of the folders and exports in a list of master data (`a;b.esl`).
+pub const LIST_SEPARATOR: char = ';';
 
 /// Where the symbols of one export are: their records by number, for the file as it was.
 #[derive(Debug)]
@@ -69,19 +73,41 @@ pub fn read_with(
 
 impl MasterData {
     pub fn new(dir: impl Into<PathBuf>) -> MasterData {
-        MasterData { dir: dir.into(), indexed: HashMap::new() }
+        MasterData::of(vec![dir.into()])
     }
 
+    /// The master data of several folders and single exports; a library in more than one
+    /// is taken from the first.
+    pub fn of(sources: Vec<PathBuf>) -> MasterData {
+        MasterData { sources, indexed: HashMap::new() }
+    }
+
+    /// The master data of a list of folders and exports separated by [`LIST_SEPARATOR`].
+    pub fn from_list(list: &str) -> MasterData {
+        MasterData::of(list.split(LIST_SEPARATOR).map(str::trim).filter(|p| !p.is_empty()).map(PathBuf::from).collect())
+    }
+
+    /// The first folder or export.
     pub fn dir(&self) -> &Path {
-        &self.dir
+        self.sources.first().map_or(Path::new(""), PathBuf::as_path)
     }
 
-    /// The exports of the folder by the library they hold. The folder is listed at every
+    /// The exports of the folders by the library they hold. The folders are listed at every
     /// call, so that an export added or replaced meanwhile is found.
     pub fn libraries(&self) -> Result<BTreeMap<String, PathBuf>, String> {
-        let entries = std::fs::read_dir(&self.dir).map_err(|e| format!("{}: {e}", self.dir.display()))?;
+        let mut files = Vec::new();
+        for source in &self.sources {
+            if source.is_file() {
+                files.push(source.clone());
+                continue;
+            }
+            let entries = std::fs::read_dir(source).map_err(|e| format!("{}: {e}", source.display()))?;
+            let mut listed: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+            listed.sort();
+            files.extend(listed);
+        }
         let mut out = BTreeMap::new();
-        for path in entries.flatten().map(|e| e.path()) {
+        for path in files {
             if !path.is_file() || !path.extension().is_some_and(|x| x.eq_ignore_ascii_case(EXTENSION)) {
                 continue;
             }

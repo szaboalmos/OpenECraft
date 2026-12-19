@@ -414,7 +414,6 @@ Change project properties of the selected projects	Modificarea proprietăților 
 Change request	Cerere de modificare
 Change requests	Cereri de modificare
 Change requests (CSV, JSON)	Cereri de modificare (CSV, JSON)
-Changed	Modificat
 Changed against the frozen routes:	Modificat față de traseele fixate:
 Changed by another user before you got the lock	Modificat de alt utilizator înainte să obțineți blocarea
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Modificat între timp de alt utilizator: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
@@ -1981,7 +1980,6 @@ Options	Opțiuni
 Orbit direction	Direcția de rotire
 Orbit the 3D view	Rotirea vederii 3D
 Ordinary cable	Cablu obișnuit
-Origin	Origine
 Origin of the plant	Originea instalației
 Origin x	Origine x
 Origin y	Origine y
@@ -3273,7 +3271,6 @@ Use as project default	Utilizare ca implicit pentru proiect
 Use for all pages	Utilizare pentru toate paginile
 Use key	Folosește cheia
 Use the title bar of the system	Folosește bara de titlu a sistemului
-Used	Utilizat
 Used by {} pages	Utilizat de {} pagini
 Used on {} of {} pages	Utilizat pe {} din {} pagini
 User / group	Utilizator / grup

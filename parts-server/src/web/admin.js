@@ -474,9 +474,10 @@ function adminImport() {
   let html = '<form id="import" class="box"><h3>' + esc(t("Import parts")) + '</h3><p class="muted">' + esc(t("CSV (with the column names of the export), JSON, BMEcat or EPLAN XML. Parts with the same number are replaced; their files are kept.")) + "</p>";
   html += '<div class="buttons"><input id="import-file" type="file" accept=".csv,.txt,.json,.xml,.bmecat" required><button class="primary">' + esc(t("Import")) + '</button></div><p id="import-msg"></p></form>';
   html += '<p><a href="' + API + '/export.csv">' + esc(t("Export (CSV)")) + "</a></p>";
-  html += '<div id="uploads"></div>';
+  html += '<div id="uploads"></div><div id="libraries"></div>';
   adminBody(html);
   adminUploads();
+  adminLibraries();
   document.getElementById("import").onsubmit = async e => {
     e.preventDefault();
     const file = document.getElementById("import-file").files[0];
@@ -580,6 +581,53 @@ function uploadTable(jobs) {
   };
   return '<table class="list"><thead><tr><th>' + [t("File"), t("User"), t("Size"), t("Started"), t("State"), t("Result")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" +
     jobs.map(j => "<tr><td>" + esc(j.name) + "</td><td>" + esc(j.user) + "</td><td>" + esc(megabytes(j.bytes)) + "</td><td>" + esc(dateTime(j.started)) + "</td><td>" + state(j) + "</td><td>" + result(j) + "</td></tr>").join("") + "</tbody></table>";
+}
+
+// EPLAN symbol libraries of the imports
+
+/// The symbol library exports (.esl) the imports of uploads take the symbols from that
+/// their macros only name (`GET /master-data`): those of the server's folder and the
+/// uploaded ones, each switched on or off; who may change the catalogs of the whole
+/// server uploads, switches and deletes them.
+async function adminLibraries() {
+  const el = document.getElementById("libraries");
+  if (!el) return;
+  let list;
+  try { list = await api("/master-data"); } catch (err) { el.innerHTML = ""; return; }
+  const change = may("edit_catalogs", "*");
+  let html = '<div class="box"><h3>' + esc(t("EPLAN symbol libraries")) + '</h3><p class="muted">' +
+    esc(t("Symbol library exports of EPLAN (.esl, Master data > Symbols > Export). The imports take the symbols their macros only name from the libraries switched on; an uploaded library comes before one of the server's folder with the same name.")) + "</p>";
+  if (!list.length) html += '<p class="muted">' + esc(t("No symbol libraries yet")) + "</p>";
+  else {
+    html += '<table class="list"><thead><tr><th>' + [t("Used"), t("File"), t("Origin"), t("Size"), t("Changed"), ""].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" +
+      list.map((l, i) => "<tr><td><input type=\"checkbox\" data-lib=\"" + i + "\"" + (l.enabled ? " checked" : "") + (change ? "" : " disabled") + "></td><td>" + esc(l.file) + "</td><td>" +
+        esc(l.origin === "uploaded" ? t("Uploaded") : t("Server folder")) + "</td><td>" + esc(megabytes(l.bytes)) + "</td><td>" + esc(dateTime(l.modified)) + "</td><td>" +
+        (change && l.origin === "uploaded" ? '<button type="button" data-delete="' + i + '">' + esc(t("Delete")) + "</button>" : "") + "</td></tr>").join("") + "</tbody></table>";
+  }
+  if (change) html += '<form id="library-upload"><div class="buttons"><input id="library-file" type="file" accept=".esl" multiple required><button class="primary">' + esc(t("Upload")) + "</button></div></form>";
+  html += '<p id="library-msg"></p></div>';
+  el.innerHTML = html;
+  const run = async work => {
+    try { await work(); adminLibraries(); } catch (err) { message("library-msg", err.message); }
+  };
+  el.querySelectorAll("[data-lib]").forEach(box => box.onchange = () => run(() =>
+    api("/master-data?id=" + encodeURIComponent(list[box.dataset.lib].id) + "&enabled=" + box.checked, { method: "PUT" })));
+  el.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => {
+    const l = list[b.dataset.delete];
+    if (confirm(tp("Delete the symbol library {}?", l.file))) run(() => api("/master-data?id=" + encodeURIComponent(l.id), { method: "DELETE" }));
+  });
+  const form = document.getElementById("library-upload");
+  if (form) form.onsubmit = async e => {
+    e.preventDefault();
+    const button = e.target.querySelector("button");
+    button.disabled = true;
+    message("library-msg", t("Loading…"), true);
+    await run(async () => {
+      for (const file of document.getElementById("library-file").files)
+        await api("/master-data?name=" + encodeURIComponent(file.name), { method: "POST", body: file, headers: { "Content-Type": "application/octet-stream" } });
+    });
+    button.disabled = false;
+  };
 }
 
 // Export and backup

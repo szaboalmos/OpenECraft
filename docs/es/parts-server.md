@@ -103,7 +103,14 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   defecto `openecraft-cli` junto al servidor; sin él no se puede subir nada) y los
   derechos del usuario que lo subió. `--master-data <carpeta>` da a la importación una
   carpeta de exportaciones de bibliotecas de símbolos de EPLAN (.esl) para los símbolos
-  que las macros solo nombran; el servidor no incluye esos datos. `--max-upload-gb`
+  que las macros solo nombran; el servidor no incluye esos datos.
+  La misma página lista estas bibliotecas en
+  *Bibliotecas de símbolos de EPLAN* (`GET /api/v1/master-data`): quien puede modificar
+  los catálogos de todo el servidor sube más exportaciones (`POST ?name=`, guardadas en la
+  carpeta `<data>.master-data`), activa o desactiva cada una para las importaciones
+  (`PUT ?id=&enabled=`) y elimina las subidas (`DELETE ?id=`); una biblioteca subida va
+  antes que la del mismo nombre de la carpeta.
+  `--max-upload-gb`
   cambia el límite; un proxy inverso delante del servidor debe dejar pasar peticiones de
   este tamaño.
 - Usuarios: los lectores guardan favoritos, los fabricantes modifican los artículos y

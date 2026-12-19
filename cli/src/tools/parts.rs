@@ -279,7 +279,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("path", Kind::Str, tr_const!("CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file")),
             optional("part", Kind::Str, tr_const!("Part number to import from a vendor folder")),
-            optional("master_data", Kind::Str, tr_const!("Folder of EPLAN symbol library exports (.esl): the definitions of the symbols the macros only name are taken from it")),
+            optional("master_data", Kind::Str, tr_const!("Folders or files of EPLAN symbol library exports (.esl), separated by ;: the definitions of the symbols the macros only name are taken from them")),
         ],
         needs_project: false,
         run: import,
@@ -885,7 +885,7 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
     use openecraft_edz::master_data::{read_with, Found, MasterData};
     s.server.writable()?;
     let path = a.req("path");
-    let mut master = a.str("master_data").filter(|d| !d.is_empty()).map(MasterData::new);
+    let mut master = a.str("master_data").filter(|d| !d.is_empty()).map(MasterData::from_list);
     if let Some(m) = &master {
         m.libraries()?;
     }
