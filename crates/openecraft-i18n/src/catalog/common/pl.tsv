@@ -126,6 +126,7 @@ Connection class {} already exists	Klasa połączenia {} już istnieje
 Connection point	Punkt połączenia
 Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
+Connection points: {}	Punkty połączeń: {}
 Connections	Połączenia
 Connector	Złącze
 Contact voltage UB (V)	Napięcie dotykowe UB (V)
@@ -340,7 +341,7 @@ Last changed	Ostatnia zmiana
 Last changed by	Ostatnio zmienione przez
 Layer	Warstwa
 Layers	Warstwy
-Leave out stored baselines and wiring marks	Pomiń zapisane wersje bazowe i znaczniki okablowania
+Leave out checkpoints, release projects and wiring marks	Pomiń punkty kontrolne, projekty wydań i znaczniki okablowania
 Left	Lewo
 Left side	Lewa strona
 Legal and privacy	Informacje prawne i prywatność
@@ -464,6 +465,7 @@ No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No report block {}	Brak bloku raportu {}
+No revision {}	Brak rewizji {}
 No room named {}	Brak pomieszczenia o nazwie {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
 No rule {}	Brak reguły {}

@@ -76,7 +76,7 @@ fn workflow_marks_the_change_since_the_release() {
     assert_eq!(changed, ["3"]);
     assert!(prj.pages.iter().filter(|p| p.name != "3").all(|p| p.locked));
     assert_eq!(prj.review.requests[0].number, "CR-001");
-    assert_eq!(prj.baselines.len(), 1);
+    assert!(!prj.revisions[0].project.is_default() && prj.revisions[1].project.is_default());
 }
 
 #[test]

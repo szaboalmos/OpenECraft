@@ -519,6 +519,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_reference_drawing` moves, scales and turns one and switches its layers. `export
   --format dxf --options "reference=ground"` writes the page in the coordinates of that
   drawing ([reference drawings](features/data-exchange.md#output--data-exchange)).
+- **Revision marks per export**: `export --format pdf --options "since=A"` marks the
+  changes since revision A in this file only, `style=Red` draws them in that revision
+  style of the project; an empty value (`since=`, `style=`) takes the last released
+  revision or the built-in style. The PDF, SVG, HTML, DXF and DWG exports take both;
+  without them an export follows the choice of the project (`set_revision_marking`),
+  which stays as it is ([revisions](features/revisions-and-review.md)).
 - **Report blocks by structure level**: `list_report_tree` shows the report blocks as a
   tree by function and location with their pages, fixed pages output from another
   project marked `frozen`; `update_report_level --function A1` generates the pages of

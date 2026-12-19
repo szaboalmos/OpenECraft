@@ -771,6 +771,7 @@ Name (default F1, F2, …)	名称（默认 F1、F2、…）
 Name at least one page	请至少提供一页
 Name both the building and the roof, or neither for a freestanding PV array	请同时指定建筑物和屋顶，或者对地面光伏阵列两者都不指定
 Name in the list of templates	模板列表中的名称
+Name of a revision or checkpoint of the project to compare with instead	改为与之比较的项目修订或检查点的名称
 Name of a scenario of the project to play	要运行的项目场景的名称
 Name of the assembly	组件名称
 Name of the bar, e.g. L1 -Q1	铜排名称，例如 L1 -Q1
@@ -851,7 +852,6 @@ No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
 No region with id {}	没有 id 为 {} 的区域
 No report definition named {}	没有名为 {} 的报表定义
-No revision style {}	没有修订样式 {}
 No routed item {}	没有已布线的元素 {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则

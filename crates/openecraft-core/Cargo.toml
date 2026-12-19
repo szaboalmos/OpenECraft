@@ -20,15 +20,18 @@ rstar = "0.12"
 miniz_oxide = "0.8"
 sha2 = "0.10"
 blake3 = "1"
+rmp-serde = { version = "1", optional = true }
 
 [features]
 # The test kit (`testkit`) for the tests of crates above core that build projects the way core tests do.
 testkit = []
+# The MessagePack codec of the sections (`Codec::MessagePack`), measured against JSON and left out of the normal
+# build: its copy of the project's serde code makes core's tests compile minutes longer.
+msgpack = ["dep:rmp-serde"]
 
 [dev-dependencies]
 mimalloc = { version = "0.1", default-features = false }
 png = "0.18"
-rmp-serde = "1"
 
 [[bench]]
 name = "storage"

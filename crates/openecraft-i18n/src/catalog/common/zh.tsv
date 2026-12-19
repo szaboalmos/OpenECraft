@@ -122,6 +122,7 @@ Connection class {} already exists	连接类别 {} 已存在
 Connection point	连接点
 Connection point {}	连接点 {}
 Connection points	连接点
+Connection points: {}	连接点：{}
 Connections	连接
 Connector	连接器
 Contact voltage UB (V)	接触电压 UB (V)
@@ -330,7 +331,7 @@ Last changed	最后修改
 Last changed by	最后修改者
 Layer	图层
 Layers	图层
-Leave out stored baselines and wiring marks	省略已存储的基线和接线标记
+Leave out checkpoints, release projects and wiring marks	省略检查点、发布的项目和接线标记
 Left	左
 Left side	左侧
 Legal and privacy	法定信息与隐私
@@ -454,6 +455,7 @@ No protection {}	没有保护 {}
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
 No report block {}	没有报表块 {}
+No revision {}	没有修订 {}
 No room named {}	没有名为 {} 的房间
 No routed wire {} – {}	没有已布线的导线 {} – {}
 No rule {}	没有规则 {}

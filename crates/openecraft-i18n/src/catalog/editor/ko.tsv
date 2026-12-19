@@ -1,6 +1,6 @@
-# English<TAB>한국어 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  전위 {}
   (built-in)	  (기본 제공)
+# English<TAB>한국어 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(방과 같음)
 (choose a part)	(부품 선택)
 (choose)	(선택)
@@ -63,14 +63,13 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 아직 회로도에 없음
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	도면 아래에 놓는 다른 공종의 DXF 또는 DWG: 파일에 연결하고, 포함된 사본으로 저장하며, 원점 기준으로 배치
-A baseline needs a name	기준선에는 이름이 필요합니다
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	기준선은 전체 프로젝트(페이지, 장치, 부품, 설정)를 저장합니다. 개정을 릴리스하면 기준선이 하나 저장됩니다.
 A box that shades the light and reflects it	빛을 가리고 반사하는 상자
 A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	코드를 변경하면 스키마가 프로젝트 고유의 스키마가 됩니다. 프로젝트 템플릿이 이를 전달합니다. 장치는 이름을 바꿀 때까지 태그를 유지합니다.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	체크포인트는 개정을 릴리스하지 않고 전체 프로젝트(페이지, 장치, 부품, 설정)를 보관합니다. 개정을 릴리스해도 보관됩니다.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	원본 또는 대상으로 설정한 연결점은 프로젝트 옵션과 관계없이 각 연결의 해당 끝이 됩니다
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	원본 또는 대상으로 설정한 연결점이 우선합니다. 와이어에서 원본과 대상 바꾸기를 하면 연결 하나가 반대로 됩니다.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
@@ -220,7 +219,7 @@ Allow	허용
 Allow in this chat	이 채팅에서 허용
 Allow until the editor closes	편집기를 닫을 때까지 허용
 Along:	함께 보냄:
-Also copy revisions, baselines and review records	개정, 기준선 및 검토 기록도 복사
+Also copy revisions, checkpoints and review records	개정, 체크포인트 및 검토 기록도 복사
 Also for other devices with auxiliary contacts	보조 접점이 있는 다른 장치에도
 Also the groups that do not fit the function definition	기능 정의에 맞지 않는 그룹도 포함
 Alt+click follows this value in the timing diagram	Alt+클릭하면 타임 차트에서 이 값을 추적합니다
@@ -264,6 +263,7 @@ Arrow at the end	끝 화살표
 Arrow at the start	시작 화살표
 As a click on the page: a switch changes over, a push button is pressed for a moment	페이지에서 클릭한 것과 같음: 스위치는 전환되고 푸시 버튼은 잠시 누른 상태가 됩니다
 As defined by the check	검사에서 정의한 대로
+As in the project	프로젝트와 동일
 As set all year	연중 설정대로
 As set for the device	장치 설정대로
 As set for the project	프로젝트 설정대로
@@ -319,10 +319,6 @@ Ballast	밸러스트
 Ballast per module	모듈당 밸러스트
 Base point: page origin	기준점: 페이지 원점
 Base point: {} / {} mm	기준점: {} / {} mm
-Baseline {}	기준선 {}
-Baseline {} created	기준선 {} 만들어짐
-Baseline {} {}	기준선 {} {}
-Baselines ({})	기준선({})
 Bayed	결합됨
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	인접 외함에 결합: 측면 패널 대신 결합 키트 사용
 Bayed to the right of	오른쪽에 결합 대상
@@ -452,9 +448,9 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	선택 항목
 Choices (separated by commas)	선택 항목(쉼표로 구분)
 Choose	선택
-Choose a baseline, a revision or a project file to compare the project with.	프로젝트와 비교할 기준선, 개정 또는 프로젝트 파일을 선택하세요.
 Choose a cabinet first: mounting planes divide its inside.	먼저 외함을 선택하십시오: 장착면은 그 내부를 구분합니다.
 Choose a model of the service	서비스의 모델 선택
+Choose a revision, a checkpoint or a project file to compare the project with.	프로젝트와 비교할 개정, 체크포인트 또는 프로젝트 파일을 선택하세요.
 Choose a room first: floor-standing parts go on its floor.	먼저 방을 선택하십시오: 바닥 설치형 부품은 방 바닥에 설치합니다.
 Choose another project	다른 프로젝트 선택
 Choose file…	파일 선택…
@@ -572,9 +568,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	주석과 마크업
 Company library	회사 라이브러리
 Compare	비교
-Compare and baselines	비교 및 기준선
+Compare and checkpoints	비교 및 체크포인트
 Compare with	비교 대상
-Compare with a baseline, a revision or another project file and take differences over	기준선, 개정 또는 다른 프로젝트 파일과 비교하고 차이점 가져오기
+Compare with a revision, a checkpoint or another project file and take differences over	개정, 체크포인트 또는 다른 프로젝트 파일과 비교하고 차이점 가져오기
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	전체 태그: {}\n여기에 없는 측면은 페이지(=기능 +위치) 또는 기호가 있는 구조 박스에서 가져옵니다.
 Concrete base	콘크리트 받침
 Condition	조건
@@ -655,7 +651,6 @@ Create a building with rooms in the layout first.	먼저 레이아웃 공간에 
 Create an enclosure in the panel layout first.	먼저 패널 레이아웃에서 외함을 만드세요.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	외함 또는 방을 만들어(레이아웃 공간 › 새 외함, 새 방) 레이아웃을 시작하십시오.
 Create and open	만들고 열기
-Create baseline	기준선 만들기
 Create bus cables	버스 케이블 만들기
 Create draft	초안 만들기
 Create revision	개정 만들기
@@ -2258,7 +2253,7 @@ Released on {}	출시일 {}
 Released page – read only	릴리스된 페이지 – 읽기 전용
 Released pages in it keep their names	그 안의 릴리스된 페이지는 이름을 유지합니다
 Released pages keep their name.	릴리스된 페이지는 이름을 유지합니다.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	원본의 릴리스된 개정, 기준선, 주석, 마크업, 승인 및 변경 요청입니다. 이것이 없으면 사본은 새 프로젝트로 시작합니다.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	원본의 릴리스된 개정, 체크포인트, 주석, 마크업, 승인 및 변경 요청입니다. 이것이 없으면 사본은 새 프로젝트로 시작합니다.
 Releases all locks; the project stays open as a local copy	모든 잠금을 해제합니다. 프로젝트는 로컬 복사본으로 열린 상태로 유지됩니다
 Releasing…	잠금 해제 중…
 Reload from…	다시 불러오기…
@@ -2483,7 +2478,7 @@ Saves the layers with their settings as a settings scheme for other projects	레
 Saves the pages in the simulated state, the timing diagram or the recorded values	시뮬레이션 상태의 페이지, 타임 차트 또는 기록된 값을 저장합니다
 Saves the placed properties as a placement scheme of the project	배치된 속성을 프로젝트의 배치 스키마로 저장합니다
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	개정, 기준선, 검토 및 배선 표시 없이 프로젝트를 새 프로젝트용 템플릿으로 저장합니다
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	개정, 기준선, 검토 및 배선 표시 없이 프로젝트를 새 프로젝트용 템플릿으로 템플릿 폴더에 저장합니다(기본 제공 템플릿과 함께 표시됨)
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	개정, 체크포인트, 검토 및 배선 표시 없이 프로젝트를 새 프로젝트용 템플릿으로 템플릿 폴더에 저장합니다(기본 제공 템플릿과 함께 표시됨)
 Saves the project's own properties, function definitions and schemes for other projects	프로젝트 고유의 속성, 기능 정의 및 스키마를 다른 프로젝트용으로 저장합니다
 Saves the workspace, the arrangement of the panels and the open windows	작업 공간, 창 배치 및 열린 대화 상자를 저장합니다
 Saves your version of the whole project as a project file	전체 프로젝트의 내 버전을 프로젝트 파일로 저장합니다
@@ -2865,12 +2860,12 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	어시스턴트는 사용자가 연결한 AI 서비스를 사용자 자신의 키로 사용합니다. 키는 시스템 자격 증명 저장소(Windows)에 보관되거나 이 세션 동안만 유지되며, 설정이나 프로젝트에는 절대 저장되지 않습니다.
 The assistant wants to change the project: {}	어시스턴트가 프로젝트를 변경하려고 합니다: {}
 The band of 500 mm around the task area, as far as it lies in the room	작업 영역 둘레 500 mm 띠, 방 안에 있는 만큼
-The baselines changed meanwhile	그동안 기준선이 변경되었습니다
 The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
 The change request is gone	변경 요청이 더 이상 없습니다
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
 The check warns about cable ducts filled above this level	이 한계를 초과하여 채워진 케이블 덕트에 대해 검사가 경고합니다
+The checkpoints changed meanwhile	그동안 체크포인트가 변경되었습니다
 The checks keep the distances between classes and let classes overlap as set in Layout checks	검사는 레이아웃 검사에 설정된 대로 클래스 간 거리를 유지하고 클래스 간 겹침을 허용합니다
 The column holds device tags	이 열에는 장치 태그가 들어 있습니다
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	모든 플러그인의 명령을 플러그인별로 검색과 함께 표시합니다. 별표를 누르면 명령이 플러그인 탭에 고정됩니다

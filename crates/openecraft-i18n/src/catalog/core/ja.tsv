@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 電気室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
+A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
@@ -1267,6 +1268,7 @@ No plugs	プラグがありません
 No reference drawing {} on the page	ページに参照図面 {} はありません
 No report block at or below {}	{} 以下にレポートブロックがありません
 No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
+No revision style {}	リビジョンスタイル {} はありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
@@ -1754,10 +1756,12 @@ Response time	応答時間
 Results	結果
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	このエクスポートで変更をマークするリビジョンスタイル（名前）。空：組み込みスタイル（既定：プロジェクトの選択）
 Revision table: author of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの作成者（2: その前 …）
 Revision table: date of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの日付（2: その前 …）
 Revision table: description of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの説明（2: その前 …）
 Revision table: index of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの記号（2: その前 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	このエクスポートで変更をマークする基準のリビジョン（名前）。空：最後にリリースされたもの（既定：プロジェクトの選択）
 Right door leaf	右扉
 Right door leaf (front view)	右扉 (正面図)
 Right side panel	右側板

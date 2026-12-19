@@ -481,10 +481,12 @@ fn revisions_templates_and_baselines_of_layout_2_merge_by_their_values() {
     // A baseline is read as one.
     let mut with = prj.clone();
     with.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(prj.clone().into()), ..Default::default() });
+    // Files before #1178 held them; they are written no more.
     let files = split(&with).unwrap();
-    let (path, content) = files.iter().find(|(path, _)| path.starts_with("data/baselines/")).unwrap();
+    assert!(!files.keys().any(|path| path.starts_with("data/baselines/")));
+    let (path, content) = (&"data/baselines/As built.json".to_string(), &serde_json::to_vec(&with.baselines[0]).unwrap());
     assert!(through_of(path).is_some());
-    assert!(merge_file(path, content, content, content).unwrap().content == *content);
+    assert!(merge_file(path, content, content, content).unwrap().conflicts.is_empty());
 }
 
 #[test]

@@ -1,6 +1,6 @@
-# English<TAB>Українська – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Потенціал {}
   (built-in)	  (вбудований)
+# English<TAB>Українська – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(як приміщення)
 (choose a part)	(виберіть виріб)
 (choose)	(виберіть)
@@ -63,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ще немає на схемі
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF або DWG іншого фаху під кресленням: пов’язаний зі своїм файлом, зберігається як вбудована копія, розміщується за своєю початковою точкою
-A baseline needs a name	Базовій версії потрібна назва
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Базова версія зберігає весь проєкт (сторінки, пристрої, вироби, параметри). Затвердження ревізії зберігає базову версію.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, розроблена в KiCad, як блок пристрою з точкою підключення для кожного контакту її роз’ємів, за її списком з’єднань
 A box that shades the light and reflects it	Паралелепіпед, який затінює світло та відбиває його
 A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
@@ -72,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Змінений код робить систему власною системою проєкту; шаблон проєкту передає її далі. Пристрої зберігають позначення, доки їх не перейменують.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Контрольна точка зберігає весь проєкт (сторінки, пристрої, вироби, параметри) без затвердження ревізії. Затвердження ревізії теж його зберігає.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Точка підключення, задана як джерело або ціль, є цим кінцем кожного зі своїх з'єднань незалежно від параметра проєкту
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Точка підключення, задана як джерело або ціль, має пріоритет; Поміняти джерело і ціль на проводі розвертає одне з'єднання.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвеєр: прямий пуск двигуна з колом керування та входами й виходами ПЛК.
@@ -223,7 +222,7 @@ Allow	Дозволити
 Allow in this chat	Дозволити в цьому чаті
 Allow until the editor closes	Дозволити до закриття редактора
 Along:	Разом із:
-Also copy revisions, baselines and review records	Копіювати також ревізії, базові версії та записи перевірок
+Also copy revisions, checkpoints and review records	Копіювати також ревізії, контрольні точки та записи перевірок
 Also for other devices with auxiliary contacts	Також для інших пристроїв із допоміжними контактами
 Also the groups that do not fit the function definition	Також групи, що не відповідають визначенню функції
 Alt+click follows this value in the timing diagram	Alt+клацання відстежує це значення на часовій діаграмі
@@ -269,6 +268,7 @@ Arrow at the end	Стрілка в кінці
 Arrow at the start	Стрілка на початку
 As a click on the page: a switch changes over, a push button is pressed for a moment	Як клацання на сторінці: вимикач перемикається, кнопка натискається на мить
 As defined by the check	Як визначено перевіркою
+As in the project	Як у проєкті
 As set all year	Як задано протягом усього року
 As set for the device	Як задано для пристрою
 As set for the project	Як задано для проєкту
@@ -324,10 +324,6 @@ Ballast	Баласт
 Ballast per module	Баласт на модуль
 Base point: page origin	Базова точка: початок сторінки
 Base point: {} / {} mm	Базова точка: {} / {} mm
-Baseline {}	Базова версія {}
-Baseline {} created	Базову версію {} створено
-Baseline {} {}	Базова версія {} {}
-Baselines ({})	Базові версії ({})
 Basement	Підвал
 Bayed	Приєднано в ряд
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Приєднано до сусіднього корпусу: без бічної стінки, натомість комплект для з’єднання шаф
@@ -461,9 +457,9 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Варіанти вибору
 Choices (separated by commas)	Варіанти вибору (через кому)
 Choose	Вибрати
-Choose a baseline, a revision or a project file to compare the project with.	Виберіть базову версію, ревізію або файл проєкту для порівняння з проєктом.
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
 Choose a model of the service	Виберіть модель служби
+Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
 Choose a room first: floor-standing parts go on its floor.	Спочатку виберіть приміщення: вироби, що стоять на підлозі, ставляться на його підлогу.
 Choose another project	Вибрати інший проєкт
 Choose file…	Вибрати файл…
@@ -583,9 +579,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Коментарі та позначки
 Company library	Бібліотека компанії
 Compare	Порівняти
-Compare and baselines	Порівняння та базові версії
+Compare and checkpoints	Порівняння та контрольні точки
 Compare with	Порівняти з
-Compare with a baseline, a revision or another project file and take differences over	Порівняти з базовою версією, ревізією або іншим файлом проєкту та перенести відмінності
+Compare with a revision, a checkpoint or another project file and take differences over	Порівняти з ревізією, контрольною точкою або іншим файлом проєкту та перенести відмінності
 Compartments: {}	Відсіки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Повне позначення: {}\nАспекти, яких тут бракує, беруться зі сторінки (=функція +розташування) або з рамки структури, у якій лежить символ.
 Concrete base	Бетонна основа
@@ -669,7 +665,6 @@ Create a building with rooms in the layout first.	Спочатку створі�
 Create an enclosure in the panel layout first.	Спочатку створіть корпус у компонуванні шафи.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Створіть корпус або приміщення (Монтажний простір › Новий корпус, Нове приміщення), щоб почати компонування.
 Create and open	Створити й відкрити
-Create baseline	Створити базову версію
 Create bus cables	Створити шинні кабелі
 Create draft	Створити чернетку
 Create revision	Створити ревізію
@@ -1490,6 +1485,7 @@ Level {} added to building {}; new rooms go onto it	Поверх {} додано
 Level {} of building {}	Поверх {} будівлі {}
 Levels	Поверхи
 Library	Бібліотека
+Library files changed by another program were applied ({}): {}	Застосовано файли бібліотеки, змінені іншою програмою ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Розрахунок освітлення: приміщення рівня з їхніми світильниками та розрахована освітленість у вигляді карти
 Lighting data	Дані освітлення
 Lighting results	Результати освітлення
@@ -2316,7 +2312,7 @@ Released on {}	Випущено {}
 Released page – read only	Затверджена сторінка – лише для читання
 Released pages in it keep their names	Затверджені сторінки в ньому зберігають свої імена
 Released pages keep their name.	Затверджені сторінки зберігають назву.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Затверджені ревізії, базові версії, коментарі, позначки, погодження та запити на зміни оригіналу. Без них копія починається як новий проєкт.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Затверджені ревізії, контрольні точки, коментарі, позначки, погодження та запити на зміни оригіналу. Без них копія починається як новий проєкт.
 Releases all locks; the project stays open as a local copy	Звільняє всі блокування; проєкт залишається відкритим як локальна копія
 Releasing…	Звільнення…
 Reload from…	Завантажити знову з…
@@ -2546,7 +2542,7 @@ Saves the layers with their settings as a settings scheme for other projects	З�
 Saves the pages in the simulated state, the timing diagram or the recorded values	Зберігає сторінки зі станом симуляції, часову діаграму або записані значення
 Saves the placed properties as a placement scheme of the project	Зберігає розміщені властивості як схему розміщення проєкту
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Зберігає проєкт без ревізій, базових версій, рецензування та позначок монтажу проводів як шаблон для нових проєктів
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Зберігає проєкт без ревізій, базових версій, рецензування та позначок монтажу проводів як шаблон для нових проєктів у папку шаблонів поруч із вбудованими
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Зберігає проєкт без ревізій, контрольних точок, рецензування та позначок монтажу проводів як шаблон для нових проєктів у папку шаблонів поруч із вбудованими
 Saves the project's own properties, function definitions and schemes for other projects	Зберігає власні властивості, визначення функцій і схеми проєкту для інших проєктів
 Saves the workspace, the arrangement of the panels and the open windows	Зберігає робочий простір, розташування панелей і відкриті вікна
 Saves your version of the whole project as a project file	Зберігає вашу версію всього проєкту як файл проєкту
@@ -2938,13 +2934,13 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Помічник використовує підключену вами ШІ-службу з вашим власним ключем. Ключі зберігаються у сховищі облікових даних системи (Windows) або лише протягом цього сеансу; ніколи в параметрах чи в проєкті.
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
 The band of 500 mm around the task area, as far as it lies in the room	Смуга 500 mm навколо зони зорової задачі, наскільки вона лежить у приміщенні
-The baselines changed meanwhile	Базові версії тим часом змінилися
 The browser keeps no settings file: the environment keeps the program default.	Браузер не зберігає файл налаштувань: середовище зберігає типові значення програми.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
 The browser's file system cannot be used	Файлову систему браузера не можна використати
 The change request is gone	Запиту на зміни більше немає
 The changes are written in English.	Зміни описано англійською мовою.
 The check warns about cable ducts filled above this level	Перевірка попереджає про кабельні канали, заповнені понад цей рівень
+The checkpoints changed meanwhile	Контрольні точки тим часом змінилися
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Перевірки дотримуються відстаней між класами й дозволяють класам перекриватися, як задано в розділі «Перевірки компонування»
 The column holds device tags	Стовпець містить позначення пристроїв
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команди всіх плагінів за плагінами, з пошуком; зірочка закріплює команду на вкладці «Плагіни»

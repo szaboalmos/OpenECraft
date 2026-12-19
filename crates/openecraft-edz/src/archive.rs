@@ -108,7 +108,12 @@ pub fn unpack_to(path: &std::path::Path, dest: &std::path::Path, limit: u64) -> 
     };
     let mut written = 0u64;
     if !head.starts_with(&[b'7', b'z', 0xBC, 0xAF, 0x27, 0x1C]) {
-        // A ZIP EDZ (ABB) is small enough to read at once.
+        // A ZIP EDZ (ABB) is small enough to read at once; one larger than it may unpack to
+        // (`read_zip` stops at `MAX_UNPACKED`) is refused before it is read.
+        let most = limit.min(openecraft_core::zip::MAX_UNPACKED as u64);
+        if std::fs::metadata(path).map_err(|e| error(&e))?.len() > most {
+            return Err(format!("the EDZ archive is larger than {} MB", most >> 20));
+        }
         let bytes = std::fs::read(path).map_err(|e| error(&e))?;
         for (name, data) in unpack_with_limit(&bytes, limit)? {
             let out = target(&name)?;

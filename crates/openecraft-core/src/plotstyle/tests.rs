@@ -122,6 +122,7 @@ fn aci_colours_round_trip() {
         assert_eq!(aci_of(aci_rgb(n)), n);
     }
     assert_eq!(aci_of([0, 0, 0]), 7);
+    assert_eq!((aci_of([20, 20, 20]), aci_of([128, 128, 128]), aci_of([60, 60, 60])), (7, 8, 250), "a grey takes a grey index");
 }
 
 #[test]

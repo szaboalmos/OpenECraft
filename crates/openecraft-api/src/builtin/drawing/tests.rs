@@ -3039,3 +3039,58 @@ fn place_function_refuses_a_device_mounted_with_its_fluid_group_or_valve() {
     assert!(refused(&p, &member, "place_function", args.clone()).contains(placed));
     step(&p, &prj, "place_function", args, true, &[]);
 }
+
+/// A page "1" with two coils of -K1 and a potential.
+fn two_coils() -> Project {
+    let mut prj = Project::new_default();
+    let mut page = Page::new(prj.new_id(), "1", "", PageKind::Schematic);
+    for (x, sym, tag) in [(60.0, "coil", "-K1"), (120.0, "coil", "-K1"), (180.0, "pot_24", "")] {
+        page.symbols.push(SymbolInst { id: prj.new_id(), sym: sym.into(), pos: p(x, 100.0), tag: tag.into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    }
+    prj.pages = vec![page];
+    prj
+}
+
+#[test]
+fn list_symbol_replacements_names_the_symbols_all_of_them_take() {
+    use crate::builtin::step_testing::{attempt, read};
+    let (p, _) = setup();
+    // The hand-made page as a transaction leaves it: with the rows of its devices.
+    let (_, prj, _) = attempt(&p, &two_coils(), "list_symbol_replacements", json!({"page": "1", "ids": []}));
+    let ids: Vec<u64> = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    let list = read(&p, &prj, "list_symbol_replacements", json!({"page": "1", "ids": [ids[0], ids[1]]})).unwrap();
+    let keys: Vec<&str> = list.as_array().unwrap().iter().filter_map(|r| r["key"].as_str()).collect();
+    assert!(keys.contains(&"coil_on") && !keys.contains(&"coil") && !keys.contains(&"pot"), "{keys:?}");
+    assert_eq!(list.as_array().unwrap().iter().find(|r| r["key"] == "coil_on").unwrap()["pins"], 2);
+    // A coil and a potential share no symbol they could both take.
+    assert_eq!(read(&p, &prj, "list_symbol_replacements", json!({"page": "1", "ids": [ids[0], ids[2]]})).unwrap(), json!([]));
+}
+
+#[test]
+fn copy_symbol_to_project_draws_the_symbols_with_a_copy_of_their_symbol() {
+    use crate::builtin::step_testing::{refused, step};
+    let (p, _) = setup();
+    let prj = two_coils();
+    let ids: Vec<u64> = prj.pages[0].symbols.iter().map(|s| s.id).collect();
+    let after = step(&p, &prj, "copy_symbol_to_project", json!({"page": "1", "ids": [ids[0], ids[1]]}), true, &[prj.pages[0].id]);
+    let copy = after.symbols.iter().find(|u| !prj.symbols.iter().any(|v| v.key == u.key)).expect("the copy");
+    assert_eq!((copy.name.as_str(), copy.library.as_str(), copy.pins.len()), ("Relay / contactor coil (copy)", "User", 2));
+    assert!(after.pages[0].symbols[..2].iter().all(|s| s.sym == copy.key && s.tag == "-K1"));
+    assert_eq!(after.pages[0].symbols[2].sym, "pot_24");
+    assert!(refused(&p, &prj, "copy_symbol_to_project", json!({"page": "1", "ids": [ids[0], ids[2]]})).contains("different symbols"));
+    assert!(refused(&p, &prj, "copy_symbol_to_project", json!({"page": "1", "ids": []})).contains("Select a placed symbol"));
+}
+
+#[test]
+fn a_symbol_copied_into_the_project_keeps_what_its_functions_are() {
+    let (p, _) = setup();
+    let prj = openecraft_core::sample::demo_project();
+    let issues = |prj: &Project| -> Vec<String> { crate::run_checks(p.checks(), prj, &Analysis::build(prj)).iter().map(|i| format!("{:?} {}", i.severity, i.message())).collect() };
+    let pi = prj.pages.iter().position(|pg| pg.name == "3").unwrap();
+    let coil = prj.pages[pi].symbols.iter().find(|s| s.tag == "-K1" && s.sym == "coil").unwrap().id;
+    let after = step(&p, &prj, "copy_symbol_to_project", json!({"page": "3", "ids": [coil]}), true, &[prj.pages[pi].id]);
+    let s = after.pages[pi].symbols.iter().find(|s| s.id == coil).unwrap();
+    assert_eq!((s.sym.starts_with("user:"), s.function_def.as_str()), (true, "fn.coil"));
+    // The simulation still switches -K1 with the copy.
+    assert_eq!(issues(&after), issues(&prj));
+}

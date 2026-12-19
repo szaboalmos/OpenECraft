@@ -22,8 +22,17 @@ fn round_trip(files: &Files, codec: Codec) -> (Project, Project) {
     (decode(&sections, codec, &drawn, &documents).unwrap(), from_files)
 }
 
+/// The codecs of this build: MessagePack only with the feature `msgpack`.
+fn codecs() -> Vec<Codec> {
+    #[allow(unused_mut)]
+    let mut codecs = vec![Codec::Json];
+    #[cfg(feature = "msgpack")]
+    codecs.push(Codec::MessagePack);
+    codecs
+}
+
 #[test]
-fn the_sections_of_every_example_decode_to_its_project_in_both_codecs() {
+fn the_sections_of_every_example_decode_to_its_project_in_every_codec() {
     let mut with_files = demo_project();
     let id = with_files.new_id();
     let mut doc = Page::new(id, "8", "Data sheet", crate::model::PageKind::Document);
@@ -31,7 +40,7 @@ fn the_sections_of_every_example_decode_to_its_project_in_both_codecs() {
     with_files.pages.push(doc);
     for prj in [demo_project(), with_files].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())) {
         let files = split(&prj).unwrap();
-        for codec in [Codec::MessagePack, Codec::Json] {
+        for codec in codecs() {
             let (decoded, from_files) = round_trip(&files, codec);
             assert!(decoded == from_files, "{} in {codec:?}", prj.info.name);
         }
@@ -43,9 +52,9 @@ fn a_working_copy_keeps_its_counter_out_of_the_sections() {
     let mut prj = demo_project();
     prj.use_client(5);
     let next = prj.next_id;
-    let encoded = encode(&mut prj, Codec::MessagePack).unwrap().unwrap();
+    let encoded = encode(&mut prj, Codec::Json).unwrap().unwrap();
     assert_eq!(prj.next_id, next);
-    let rest: Project = Codec::MessagePack.decode(&encoded.sections[0].1).unwrap();
+    let rest: Project = Codec::Json.decode(&encoded.sections[0].1).unwrap();
     assert_eq!(rest.next_id, Project::default().next_id);
     assert!(rest.pages.is_empty() && encoded.sections.len() == prj.pages.len() + 1);
 }
@@ -65,12 +74,12 @@ fn a_project_whose_pages_share_an_id_has_no_sections() {
     let mut prj = demo_project();
     let twin = prj.pages[0].clone();
     prj.pages.push(twin);
-    assert!(encode(&mut prj, Codec::MessagePack).unwrap().is_none());
+    assert!(encode(&mut prj, Codec::Json).unwrap().is_none());
 }
 
 #[test]
 fn a_section_that_does_not_decode_or_a_missing_document_is_an_error() {
-    for codec in [Codec::Json, Codec::MessagePack] {
+    for codec in codecs() {
         let mut prj = demo_project();
         let encoded = encode(&mut prj, codec).unwrap().unwrap();
         let mut sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
@@ -145,9 +154,9 @@ fn a_page_section_names_its_page() {
 
 /// The measurement of plan 3.27 PR 2 (question 1): the sections of the benchmark plant in
 /// named MessagePack against JSON, encoded and decoded on all threads, beside the open from
-/// its files (`storage::join`). Release build:
+/// its files (`storage::join`). Release build, with the feature `msgpack` for MessagePack:
 ///
-///     cargo test --release -p openecraft-core sections::tests::codecs_measured -- --ignored --nocapture
+///     cargo test --release -p openecraft-core --features msgpack sections::tests::codecs_measured -- --ignored --nocapture
 ///
 /// `OEC_CACHE_PAGES` sets the pages (5,000).
 #[test]
@@ -161,7 +170,7 @@ fn codecs_measured() {
     let (from_files, _) = join(&files).unwrap();
     println!("{pages} pages, {} files, {} MB: join of the files {:?} ({} threads)", files.len(), size >> 20, at.elapsed(), threads());
     let (drawn, documents) = drawn_and_documents(&files);
-    for codec in [Codec::Json, Codec::MessagePack] {
+    for codec in codecs() {
         let mut prj = from_files.clone();
         let at = Instant::now();
         let encoded = encode(&mut prj, codec).unwrap().unwrap();

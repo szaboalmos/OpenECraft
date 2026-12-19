@@ -664,7 +664,7 @@ Nouveau projet à partir d'un modèle* part d'un modèle intégré (projet IEC 6
 machine avec page de garde, table des matières, pages de schéma structurées et pages de
 rapport ; tableau de distribution avec vue d'ensemble unifilaire, rapports de
 climatisation et de court-circuit) ou de n'importe quel fichier de projet ; *Enregistrer
-comme modèle de projet…* écrit le projet courant sans révisions, références, révision,
+comme modèle de projet…* écrit le projet courant sans révisions, points de contrôle, révision,
 marques de câblage ni messages de vérification acceptés.
 Ligne de commande : `new_project --template Machine` (ou un fichier) ; `new_project
 --example <name>` part d'un [projet d'exemple](../../../README.md#example-projects).

@@ -32,6 +32,7 @@ mod assistant_ui;
 mod backstage;
 mod cables_ui;
 mod cable_rename;
+mod replace_symbol;
 mod format_ui;
 mod released_ui;
 mod bug_report_ui;
@@ -177,6 +178,8 @@ pub struct App {
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The picker of Replace symbol, while it is open.
+    replace_symbol: Option<replace_symbol::Picker>,
     /// The format dialog of a block property.
     format: Option<format_ui::Draft>,
     /// An edit of released pages waits for the answer whether to start the next revision.
@@ -189,8 +192,9 @@ pub struct App {
     bug_report_about: Option<openecraft_edz::report::Issue>,
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
-    /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop).
-    master_data: Option<std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>>,
+    /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop), and its
+    /// index, locked by an import for as long as it reads.
+    master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
     structure_ui: structure_ui::StructureUi,
@@ -353,6 +357,8 @@ pub struct App {
     import_preview: import_preview_ui::ImportPreviewUi,
     library_items: library_items_ui::LibraryItemsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
+    /// The time of the input at the last look at the library files of the project folder.
+    library_polled: f64,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -658,13 +664,14 @@ impl App {
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
+            replace_symbol: None,
             format: None,
             released: None,
             bug_report: Default::default(),
             bug_report_wanted: false,
             bug_report_about: None,
             parts_import: None,
-            master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d)))),
+            master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
@@ -769,6 +776,7 @@ impl App {
             import_preview: Default::default(),
             library_items: Default::default(),
             library_sync: Default::default(),
+            library_polled: 0.0,
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1426,6 +1434,7 @@ impl App {
     /// takes no edit on opening.
     fn replace_project_in(&mut self, fs: Option<openecraft_core::fsys::Fs>, read_only: bool, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
+        self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -1530,6 +1539,9 @@ impl App {
         if self.session.commit(can_commit) {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
+        }
+        if can_commit {
+            self.watch_library(ctx);
         }
         // The journal's transactions are folded into the project folders when it is time, also
         // those of projects in other windows and while a text field has the focus.

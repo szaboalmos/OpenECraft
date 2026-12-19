@@ -1,6 +1,6 @@
-# English<TAB>Türkçe – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potansiyel {}
   (built-in)	  (yerleşik)
+# English<TAB>Türkçe – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(oda gibi)
 (choose a part)	(bir parça seçin)
 (choose)	(seçin)
@@ -63,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = henüz şemada değil
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Çizimin altında başka bir disiplinin DXF veya DWG dosyası: dosyasına bağlı, gömülü kopya olarak saklanır, köken noktasına göre yerleştirilir
-A baseline needs a name	Referans sürümün adı olmalı
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Referans sürüm tüm projeyi (sayfalar, cihazlar, parçalar, ayarlar) saklar. Bir revizyonun yayımlanması bir referans sürüm saklar.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCad'de tasarlanmış bir kart, net listesine göre, konnektörlerinin her pini için bir bağlantı noktası olan cihaz kutusu olarak
 A box that shades the light and reflects it	Işığı gölgeleyen ve yansıtan bir kutu
 A bug report takes along what the import knows about the file; the file itself is not sent.	Hata bildirimi, içe aktarmanın dosya hakkında bildiklerini içerir; dosyanın kendisi gönderilmez.
@@ -72,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Kablosu olmayan her bağlantı için bus tipinde bir kablo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Bir panodan çıkan ve boş rakor bulamayan kablo kendi boyutunda bir rakor alır: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Değiştirilen bir kod, düzeni projenin kendi düzeni yapar; bir proje şablonu onu aktarır. Cihazlar yeniden adlandırılana kadar etiketlerini korur.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Kontrol noktası, bir revizyon yayımlamadan tüm projeyi (sayfalar, cihazlar, parçalar, ayarlar) saklar. Bir revizyonun yayımlanması da onu saklar.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Kaynak veya hedef olarak ayarlanan bir bağlantı noktası, proje seçeneği ne derse desin, bağlantılarının her birinin o ucudur
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Kaynak veya hedef olarak ayarlanan bir bağlantı noktası önceliklidir; Bir kablo üzerinde Kaynak ve hedefi değiştir bir bağlantıyı ters çevirir.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Bir konveyör: kumanda devresi ve PLC giriş ve çıkışlarıyla doğrudan yol vermeli motor.
@@ -223,7 +222,7 @@ Allow	İzin ver
 Allow in this chat	Bu sohbette izin ver
 Allow until the editor closes	Düzenleyici kapanana kadar izin ver
 Along:	Birlikte:
-Also copy revisions, baselines and review records	Revizyonları, referans sürümleri ve inceleme kayıtlarını da kopyala
+Also copy revisions, checkpoints and review records	Revizyonları, kontrol noktalarını ve inceleme kayıtlarını da kopyala
 Also for other devices with auxiliary contacts	Yardımcı kontakları olan diğer cihazlar için de
 Also the groups that do not fit the function definition	Fonksiyon tanımına uymayan gruplar da
 Alt+click follows this value in the timing diagram	Alt+tıklama bu değeri zaman diyagramında izler
@@ -269,6 +268,7 @@ Arrow at the end	Sonda ok
 Arrow at the start	Başta ok
 As a click on the page: a switch changes over, a push button is pressed for a moment	Sayfadaki bir tıklama gibi: şalter konum değiştirir, butona kısa süre basılır
 As defined by the check	Kontrolün tanımladığı gibi
+As in the project	Projedeki gibi
 As set all year	Yıl boyunca ayarlandığı gibi
 As set for the device	Cihaz için ayarlandığı gibi
 As set for the project	Projede ayarlandığı gibi
@@ -324,10 +324,6 @@ Ballast	Balast
 Ballast per module	Modül başına balast
 Base point: page origin	Temel nokta: sayfa başlangıcı
 Base point: {} / {} mm	Temel nokta: {} / {} mm
-Baseline {}	Referans sürüm {}
-Baseline {} created	Referans sürüm {} oluşturuldu
-Baseline {} {}	Referans sürüm {} {}
-Baselines ({})	Referans sürümler ({})
 Basement	Bodrum
 Bayed	Yan yana bağlı
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Komşu panoya yan yana bağlı: yan panel yok, bunun yerine bir yan yana bağlama kiti
@@ -461,9 +457,9 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Seçenekler
 Choices (separated by commas)	Seçenekler (virgülle ayrılmış)
 Choose	Seç
-Choose a baseline, a revision or a project file to compare the project with.	Projeyi karşılaştırmak için bir referans sürüm, bir revizyon veya bir proje dosyası seçin.
 Choose a cabinet first: mounting planes divide its inside.	Önce bir pano seçin: montaj düzlemleri onun içini böler.
 Choose a model of the service	Hizmetin bir modelini seçin
+Choose a revision, a checkpoint or a project file to compare the project with.	Projeyi karşılaştırmak için bir revizyon, bir kontrol noktası veya bir proje dosyası seçin.
 Choose a room first: floor-standing parts go on its floor.	Önce bir oda seçin: zemine konan parçalar onun zeminine yerleştirilir.
 Choose another project	Başka bir proje seç
 Choose file…	Dosya seç…
@@ -584,9 +580,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Yorumlar ve işaretlemeler
 Company library	Şirket kütüphanesi
 Compare	Karşılaştır
-Compare and baselines	Karşılaştırma ve referans sürümler
+Compare and checkpoints	Karşılaştırma ve kontrol noktaları
 Compare with	Karşılaştır
-Compare with a baseline, a revision or another project file and take differences over	Bir referans sürümle, bir revizyonla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
+Compare with a revision, a checkpoint or another project file and take differences over	Bir revizyonla, bir kontrol noktasıyla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
 Compartments: {}	Bölmeler: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Tam etiket: {}\nBurada eksik olan yönler sayfadan (=fonksiyon +konum) veya sembolün bulunduğu yapı kutusundan alınır.
 Concrete base	Beton taban
@@ -670,7 +666,6 @@ Create a building with rooms in the layout first.	Önce montaj alanında odalar�
 Create an enclosure in the panel layout first.	Önce pano yerleşiminde bir pano oluşturun.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Montaj yerleşimine başlamak için bir pano veya oda oluşturun (Montaj alanı › Yeni pano, Yeni oda).
 Create and open	Oluştur ve aç
-Create baseline	Referans sürüm oluştur
 Create bus cables	Bus kabloları oluştur
 Create draft	Taslak oluştur
 Create revision	Revizyon oluştur
@@ -1492,6 +1487,7 @@ Level {} added to building {}; new rooms go onto it	{1} binasına {0} katı ekle
 Level {} of building {}	{1} binasının {0} katı
 Levels	Katlar
 Library	Kütüphane
+Library files changed by another program were applied ({}): {}	Başka bir program tarafından değiştirilen kütüphane dosyaları uygulandı ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Aydınlatma hesaplaması: bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak
 Lighting data	Aydınlatma verileri
 Lighting results	Aydınlatma sonuçları
@@ -2318,7 +2314,7 @@ Released on {}	Yayın tarihi: {}
 Released page – read only	Yayımlanmış sayfa – salt okunur
 Released pages in it keep their names	İçindeki yayımlanmış sayfalar adlarını korur
 Released pages keep their name.	Yayımlanmış sayfalar adlarını korur.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Aslının yayımlanmış revizyonları, referans sürümleri, yorumları, işaretlemeleri, onayları ve değişiklik talepleri. Bunlar olmadan kopya yeni bir proje olarak başlar.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Aslının yayımlanmış revizyonları, kontrol noktaları, yorumları, işaretlemeleri, onayları ve değişiklik talepleri. Bunlar olmadan kopya yeni bir proje olarak başlar.
 Releases all locks; the project stays open as a local copy	Tüm kilitleri kaldırır; proje yerel kopya olarak açık kalır
 Releasing…	Kilit kaldırılıyor…
 Reload from…	Şuradan yeniden yükle…
@@ -2549,7 +2545,7 @@ Saves the layers with their settings as a settings scheme for other projects	Kat
 Saves the pages in the simulated state, the timing diagram or the recorded values	Simüle edilen durumdaki sayfaları, zaman diyagramını veya kaydedilen değerleri kaydeder
 Saves the placed properties as a placement scheme of the project	Yerleştirilen özellikleri projenin bir yerleştirme şeması olarak kaydeder
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Projeyi revizyonlar, referans sürümler, inceleme ve kablolama işaretleri olmadan yeni projeler için şablon olarak kaydeder
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Projeyi revizyonlar, referans sürümler, inceleme ve kablolama işaretleri olmadan yeni projeler için şablon olarak, birlikte gelenlerin yanına şablon klasörüne kaydeder
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Projeyi revizyonlar, kontrol noktaları, inceleme ve kablolama işaretleri olmadan yeni projeler için şablon olarak, birlikte gelenlerin yanına şablon klasörüne kaydeder
 Saves the project's own properties, function definitions and schemes for other projects	Projenin kendi özelliklerini, fonksiyon tanımlarını ve şemalarını diğer projeler için kaydeder
 Saves the workspace, the arrangement of the panels and the open windows	Çalışma alanını, panellerin düzenini ve açık pencereleri kaydeder
 Saves your version of the whole project as a project file	Projenin tamamının sizin sürümünüzü proje dosyası olarak kaydeder
@@ -2941,13 +2937,13 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistan, bağladığınız yapay zeka hizmetini kendi anahtarınızla kullanır. Anahtarlar sistemin kimlik bilgisi deposunda (Windows) veya yalnızca bu oturum için tutulur; asla ayarlarda veya projede tutulmaz.
 The assistant wants to change the project: {}	Asistan projeyi değiştirmek istiyor: {}
 The band of 500 mm around the task area, as far as it lies in the room	Görev alanının etrafındaki 500 mm'lik şerit, odanın içinde kaldığı kadarıyla
-The baselines changed meanwhile	Referans sürümler bu arada değişti
 The browser keeps no settings file: the environment keeps the program default.	Tarayıcı ayar dosyası tutmaz: ortam programın varsayılanını korur.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
 The browser's file system cannot be used	Tarayıcının dosya sistemi kullanılamıyor
 The change request is gone	Değişiklik talebi artık yok
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
+The checkpoints changed meanwhile	Kontrol noktaları bu arada değişti
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
 The column holds device tags	Sütun cihaz etiketlerini içerir
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Tüm eklentilerin komutları eklentiye göre, aramayla; yıldız bir komutu Eklentiler sekmesine sabitler

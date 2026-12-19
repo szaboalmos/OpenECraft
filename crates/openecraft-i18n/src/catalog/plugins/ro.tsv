@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Nume (implicit F1, F2, …)
 Name at least one page	Indicați cel puțin o pagină
 Name both the building and the roof, or neither for a freestanding PV array	Indicați atât clădirea, cât și acoperișul, sau niciuna dintre ele pentru un câmp PV la sol
 Name in the list of templates	Numele din lista de șabloane
+Name of a revision or checkpoint of the project to compare with instead	Numele unei revizii sau al unui punct de control al proiectului cu care să se compare în schimb
 Name of a scenario of the project to play	Numele unui scenariu al proiectului de redat
 Name of the assembly	Numele ansamblului
 Name of the bar, e.g. L1 -Q1	Numele barei, de ex. L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Nu există definiția de funcție a proiectulu
 No reference drawing {}	Niciun desen de referință {}
 No region with id {}	Nicio regiune cu id-ul {}
 No report definition named {}	Nicio definiție de raport cu numele {}
-No revision style {}	Niciun stil de revizie {}
 No routed item {}	Niciun element pozat {}
 No routing path or reservation {}	Nicio cale de pozare sau rezervare {}
 No rule for {} and {}	Nicio regulă pentru {} și {}

@@ -469,7 +469,7 @@ pub fn stamp_text(prj: &Project) -> Option<&str> {
         Some(Status::Draft) => &s.draft,
         Some(Status::InReview | Status::Rejected) => &s.review,
         Some(Status::Approved) => &s.approved,
-        Some(Status::Released) => &s.released,
+        Some(Status::Released | Status::Checkpoint) => &s.released,
         None if crate::revision::last_released(prj).is_some() => &s.released,
         None => &s.draft,
     };

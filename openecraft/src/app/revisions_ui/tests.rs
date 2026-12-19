@@ -59,13 +59,12 @@ fn a_revision_without_workflow_is_released_in_one_step() {
     for prj in projects() {
         let mut session = Session::new(prj, None);
         let mut st = RevisionsUi { name: "Z".into(), date: "2026-01-02".into(), author: "me".into(), description: "first".into(), lock: true, ..Default::default() };
-        let baselines = session.prj.baselines.len();
         let notice = one_step(&mut session, &mut st, "tester", Step::Create);
         assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} created", "Z"))));
         let r = session.prj.revisions.last().unwrap();
         assert_eq!((r.name.as_str(), r.state), ("Z", revision::State::Released));
         assert_eq!(session.prj.info.revision, "Z");
-        assert_eq!(session.prj.baselines.len(), baselines + 1);
+        assert!(!r.project.is_default());
         assert!(session.prj.pages.iter().all(|p| p.locked));
         assert!(st.name.is_empty() && st.description.is_empty());
     }

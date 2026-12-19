@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Nimi (oletus F1, F2, …)
 Name at least one page	Anna vähintään yksi sivu
 Name both the building and the roof, or neither for a freestanding PV array	Anna sekä rakennus että katto, tai ei kumpaakaan maa-asennetulle aurinkopaneelikentälle
 Name in the list of templates	Nimi malliluettelossa
+Name of a revision or checkpoint of the project to compare with instead	Projektin revision tai tarkistuspisteen nimi, johon verrataan sen sijaan
 Name of a scenario of the project to play	Toistettavan projektin skenaarion nimi
 Name of the assembly	Kokoonpanon nimi
 Name of the bar, e.g. L1 -Q1	Kiskon nimi, esim. L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Projektin toimintomäärittelyä {} ei ole
 No reference drawing {}	Ei viitepiirustusta {}
 No region with id {}	Ei aluetta tunnuksella {}
 No report definition named {}	Raporttimääritystä nimeltä {} ei ole
-No revision style {}	Ei revisiotyyliä {}
 No routed item {}	Ei reititettyä kohdetta {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
 No rule for {} and {}	Ei sääntöä luokille {} ja {}

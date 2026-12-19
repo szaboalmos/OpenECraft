@@ -198,8 +198,8 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   sesiones, los bloqueos de páginas y los derechos de acceso no se copian: la copia se abre
   en una sesión nueva y un usuario con sesión iniciada la gestiona como cualquier proyecto
   que crea. Los comentarios, el marcado, las aprobaciones (con sus firmas), las solicitudes
-  de cambio, las revisiones liberadas y las líneas base se dejan fuera salvo que se marque
-  *Copiar también revisiones, líneas base y notas de revisión*; los aprobadores del flujo
+  de cambio, las revisiones liberadas y los puntos de control se dejan fuera salvo que se marque
+  *Copiar también revisiones, puntos de control y notas de revisión*; los aprobadores del flujo
   de liberación se mantienen como todos los ajustes. El servidor registra quién creó la
   copia, cuándo, y a partir de qué proyecto y revisión.
 - *Archivo › Ajustes › Al iniciar* decide lo que abre el editor cuando se inicia: la página

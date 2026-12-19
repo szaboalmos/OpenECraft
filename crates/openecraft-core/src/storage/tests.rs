@@ -12,7 +12,7 @@ fn line<T: Serialize>(value: &T) -> Result<Vec<u8>, String> {
     Ok(format!("{}\n", serde_json::to_string(value).map_err(unwritable)?).into_bytes())
 }
 
-/// The demo with a document page, an image, pictures and a baseline of all of it.
+/// The demo with a document page, an image, pictures and a checkpoint of all of it.
 fn project_with_files() -> Project {
     let mut prj = demo_project();
     let id = prj.new_id();
@@ -25,8 +25,7 @@ fn project_with_files() -> Project {
     prj.info.logo = Some(picture.clone());
     let item = FormItem::Image { a: Default::default(), b: Default::default(), picture: Some(picture), show: Default::default() };
     prj.forms.title_blocks.push(Form { items: vec![item], ..Default::default() });
-    let stored = prj.clone();
-    prj.baselines.push(crate::model::compare::Baseline { name: "As built".into(), project: crate::model::compare::Stored(stored.into()), ..Default::default() });
+    crate::revision::add_checkpoint(&mut prj, "As built", "", "", "").unwrap();
     prj
 }
 
@@ -196,7 +195,7 @@ fn embedded_files_are_plain_files_stored_once() {
 
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.pages.last().unwrap().graphics().document().unwrap().bytes().unwrap(), b"%PDF-1.4 test");
-    assert_eq!(back.baselines[0].project.0.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"logo bytes");
+    assert_eq!(back.revisions[0].project.0.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"logo bytes");
 
     let mut broken = files.clone();
     broken.remove(pdf.0);
@@ -538,8 +537,9 @@ fn default_objects() -> Project {
     let id = prj.new_id();
     prj.harnesses.push(harness::Harness { id, tag: "-WH1".into(), ..Default::default() });
     prj.sync_device_ids();
-    let stored = prj.clone();
-    prj.baselines.push(compare::Baseline { name: "Default".into(), project: compare::Stored(stored.into()), ..Default::default() });
+    crate::revision::add_checkpoint(&mut prj, "Default", "", "", "").unwrap();
+    // A checkpoint is written in the newest format.
+    prj.format = prj.file_format();
     prj
 }
 
@@ -571,8 +571,8 @@ fn default_objects_write_only_their_keys() {
         let key = id_key(id);
         assert_eq!(text(&files, &group_path(&format!("data/{folder}"), id)), format!("{{\n  \"{key}\": {{\n    \"id\": {id},\n    \"tag\": \"{tag}\"\n  }}\n}}\n"));
     }
-    // A baseline leaves them out too.
-    let baseline = text(&files, &record_path("data/baselines", &file_stem("Default"), true));
+    // A checkpoint leaves them out too.
+    let baseline = text(&files, "data/revisions.json");
     for default in ["\"mirror\"", "\"rot\"", "\"color\"", "\"cross_section\"", "\"variant\""] {
         assert!(!baseline.contains(default), "{default}: {baseline}");
     }
@@ -1132,3 +1132,4 @@ fn foreign_keys_are_kept_in_the_index() {
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.foreign_keys, prj.foreign_keys);
 }
+

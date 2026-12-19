@@ -126,6 +126,7 @@ Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection point	Tilslutningspunkt
 Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
+Connection points: {}	Tilslutningspunkter: {}
 Connections	Forbindelser
 Connector	Stikforbinder
 Contact voltage UB (V)	Berøringsspænding UB (V)
@@ -336,7 +337,7 @@ Last changed	Sidst ændret
 Last changed by	Sidst ændret af
 Layer	Lag
 Layers	Lag
-Leave out stored baselines and wiring marks	Udelad gemte baselines og ledningsmarkeringer
+Leave out checkpoints, release projects and wiring marks	Udelad kontrolpunkter, frigivelsesprojekter og ledningsmarkeringer
 Left	Venstre
 Left side	Venstre side
 Legal and privacy	Juridisk information og privatliv
@@ -460,6 +461,7 @@ No protection {}	Ingen beskyttelse {}
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
 No report block named {}	Ingen rapportblok med navnet {}
 No report block {}	Ingen rapportblok {}
+No revision {}	Ingen revision {}
 No room named {}	Intet rum med navnet {}
 No routed wire {} – {}	Ingen ført ledning {} – {}
 No rule {}	Ingen regel {}

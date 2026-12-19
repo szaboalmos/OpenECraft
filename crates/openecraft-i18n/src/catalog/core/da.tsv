@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Elrum
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	En solafskærmning er sænket 0 til 1 af sit vindue
+A checkpoint needs a name	Et kontrolpunkt skal have et navn
 A column of a view has only a header, a format and a width	En kolonne i en visning har kun en overskrift, et format og en bredde
 A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
 A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
@@ -1308,6 +1309,7 @@ No plugs	Ingen stik
 No reference drawing {} on the page	Ingen referencetegning {} på siden
 No report block at or below {}	Ingen rapportblok på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
+No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Intet rum har armaturer eller kræver lys
 No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
@@ -1805,10 +1807,12 @@ Response time	Reaktionstid
 Results	Resultater
 Return / exhaust line	Retur- / udluftningsledning
 Revision overview (changes)	Revisionsoversigt (ændringer)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revisionsstil, som ændringerne markeres med i denne eksport, efter navn; tom: den indbyggede stil (standard: projektets valg)
 Revision table: author of the last revision (2: the one before …)	Revisionstabel: forfatter af den seneste revision (2: den før …)
 Revision table: date of the last revision (2: the one before …)	Revisionstabel: dato for den seneste revision (2: den før …)
 Revision table: description of the last revision (2: the one before …)	Revisionstabel: beskrivelse af den seneste revision (2: den før …)
 Revision table: index of the last revision (2: the one before …)	Revisionstabel: indeks for den seneste revision (2: den før …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revision, som ændringerne markeres siden i denne eksport, efter navn; tom: den senest frigivne (standard: projektets valg)
 Right door leaf	Højre dørfløj
 Right door leaf (front view)	Højre dørfløj (frontvisning)
 Right side panel	Højre sideplade
@@ -2230,6 +2234,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
+The library files could not be applied: {}	Biblioteksfilerne kunne ikke anvendes: {}
 The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
 The light transmittance of a glass is above 0 and at most 1	Et glas' lystransmittans er over 0 og højst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen af en kontoretage: et storrumskontor, en korridor og et mødelokale med deres anvendelser, LED-paneler med egen lysfordeling og downlights som de felter, området Belysning arrangerer til den belysningsstyrke, hver anvendelse kræver; niveauets luxkort, rapporten over rummene med det, de kræver og når, armaturerne på installationsplanen.
@@ -2725,6 +2730,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur
+{} is no valid library item of the kind {}: it was not applied	{} er ikke et gyldigt bibliotekselement af typen {}: det blev ikke anvendt
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
 {} is not a column of the report	{} er ikke en kolonne i rapporten
@@ -2784,6 +2790,7 @@ yellow	gul
 {} takes {} values	{} tager {} værdier
 {} texts are not translated into {}	{} tekster er ikke oversat til {}
 {} unused device data records removed	{} ubrugte enhedsdataposter fjernet
+{} was not applied: {}	{} blev ikke anvendt: {}
 {} wiring marks belong to wires that no longer exist	{} ledningsføringsmarkeringer hører til ledninger, der ikke længere findes
 {} without device tag on page {}	{} uden enhedsmærkning på side {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} kan ikke føres gennem sit støttepunkt {}: ingen vej, der holder halvdelen af tykkelsen fri af alt og bøjer med radius {} mm. Den føres uden sine støttepunkter; flyt støttepunktet.

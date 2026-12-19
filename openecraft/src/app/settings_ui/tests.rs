@@ -331,6 +331,19 @@ fn the_general_page_shows_the_eplan_symbol_library_folder_and_removes_it() {
 }
 
 #[test]
+fn the_eplan_symbol_library_folder_is_read_while_an_import_uses_it() {
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let dir = std::path::PathBuf::from("eplan-symbols");
+    app.set_master_data(Some(dir.clone()));
+    // An import job holds the index for as long as it reads; the dialog, the settings
+    // and the saving of the window ask for the folder meanwhile.
+    let index = app.master_data.as_ref().unwrap().1.clone();
+    let _reading = index.lock().unwrap();
+    assert_eq!(app.master_data_dir(), Some(dir));
+}
+
+#[test]
 fn the_environment_page_shows_the_settings_and_writes_what_waits_when_it_is_left() {
     use openecraft_core::settings::{with_levels, HANDLE_SIZE, NEW_OBJECT_COLOR, SELECTION_COLOR};
     let ctx = Context::default();

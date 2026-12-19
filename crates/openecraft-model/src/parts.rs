@@ -382,10 +382,12 @@ pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
     }
     // A project that cannot be read as JSON keeps all its parts.
     let Ok(serde_json::Value::Object(mut m)) = serde_json::to_value(prj) else { return (Vec::new(), Vec::new()) };
-    // The parts themselves, and the baselines, which hold projects of their own.
+    // The parts themselves, and the projects of the revisions, which hold parts of their own (#1178).
     m.remove("parts");
-    m.remove("baselines");
-    let revisions = m.remove("revisions");
+    let mut revisions = m.remove("revisions");
+    for r in revisions.iter_mut().filter_map(|r| r.as_array_mut()).flatten().filter_map(|r| r.as_object_mut()) {
+        r.remove("project");
+    }
     let mut used = std::collections::BTreeSet::new();
     m.values().for_each(|v| texts(v, &mut used));
     let used = with_named(prj, used);

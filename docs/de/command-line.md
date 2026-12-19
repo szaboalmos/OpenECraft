@@ -577,6 +577,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   eine und schaltet ihre Layer. `export --format dxf --options "reference=ground"`
   schreibt die Seite in den Koordinaten dieser Zeichnung
   ([Referenzzeichnungen](features/data-exchange.md#ausgabe--datenaustausch)).
+- **Revisionsmarkierungen je Export**: `export --format pdf --options "since=A"`
+  markiert die Änderungen seit Revision A nur in dieser Datei, `style=Red` zeichnet sie
+  in diesem Revisionsstil des Projekts; ein leerer Wert (`since=`, `style=`) nimmt die
+  letzte freigegebene Revision oder den eingebauten Stil. Die Exporte PDF, SVG, HTML, DXF
+  und DWG nehmen beide; ohne sie folgt ein Export der Wahl des Projekts
+  (`set_revision_marking`), die bleibt, wie sie ist
+  ([Revisionen](features/revisions-and-review.md)).
 - **Auswertungsblöcke nach Strukturebene**: `list_report_tree` zeigt die
   Auswertungsblöcke als Baum nach Funktion und Ort mit ihren Seiten, feste Seiten aus
   einem anderen Projekt als `frozen` markiert; `update_report_level --function A1`

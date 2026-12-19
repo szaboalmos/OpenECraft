@@ -677,8 +677,16 @@ impl App {
             }
         };
         let pos_text = tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::column_of(&self.session.prj, pi, s.pos));
+        // The item id names the symbol in the commands of the plugins and on the command line.
+        let pos_text = format!("{pos_text}\n{}", tr_fmt!("Id {}", s.id));
         let tag_chip = (!s.tag.is_empty()).then(|| here.relative(&s.tag));
-        ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |_| {});
+        let can_replace = !self.view_only() && self.page_editable() && self.plugins.command("update_symbol").is_some() && !super::replace_symbol::targets(&self.session.prj, pi, &[s.id].into()).is_empty();
+        let replace = ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |ui| {
+            can_replace && icons::button(ui, Icon::ReplaceSymbol, tr("Replace symbol…")).clicked()
+        });
+        if replace {
+            self.open_replace_symbol_of(&ui.ctx().clone(), pi, &[s.id].into());
+        }
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;

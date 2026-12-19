@@ -109,3 +109,33 @@ fn rooms_and_luminaires_are_handed_over_as_stf() {
     let none = (e.run)(&bare, &Analysis::build(&bare), &Args(&Map::new())).unwrap();
     assert!(String::from_utf8(none.content.into_bytes()).unwrap().contains("NrRooms=0\n"));
 }
+
+#[test]
+fn an_export_marks_the_changes_as_its_arguments_say_and_leaves_the_project() {
+    let mut prj = demo_project();
+    crate::revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    prj.pages[page].symbols[0].pos.x += 10.0;
+    crate::revision::create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    let before = prj.clone();
+    let an = Analysis::build(&prj);
+    let svg = builtin().into_iter().find(|e| e.name == "svg").unwrap();
+    let name = prj.pages[page].name.clone();
+    let run = |extra: Value| {
+        let mut a = args(json!({ "page": name }));
+        a.extend(args(extra));
+        crate::params::check(&svg.params, &a).unwrap();
+        (svg.run)(&prj, &an, &Args(&a)).map(|out| match out.content {
+            Export::Text(t) => t,
+            Export::Binary(_) => unreachable!(),
+        })
+    };
+    let plain = run(json!({})).unwrap();
+    assert_eq!(run(json!({ "since": "B" })).unwrap(), plain, "the project's choice");
+    assert_eq!(run(json!({ "since": "" })).unwrap(), plain, "the last released one");
+    assert_ne!(run(json!({ "since": "A" })).unwrap(), plain, "the move since A is marked");
+    assert!(run(json!({ "style": "Q" })).unwrap_err().contains("Q"));
+    assert!(run(json!({ "since": "Q" })).unwrap_err().contains("Q"));
+    assert_eq!(prj, before);
+    assert!(an.changes.is_empty(), "the analysis keeps its changes");
+}

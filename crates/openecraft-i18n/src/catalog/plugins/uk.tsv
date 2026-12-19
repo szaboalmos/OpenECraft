@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Назва (типово F1, F2, …)
 Name at least one page	Вкажіть принаймні одну сторінку
 Name both the building and the roof, or neither for a freestanding PV array	Укажіть і будівлю, і дах або нічого з них для наземного фотоелектричного поля
 Name in the list of templates	Назва у списку шаблонів
+Name of a revision or checkpoint of the project to compare with instead	Назва ревізії або контрольної точки проєкту, з якою потрібно порівняти замість цього
 Name of a scenario of the project to play	Назва сценарію проєкту для відтворення
 Name of the assembly	Назва збірки
 Name of the bar, e.g. L1 -Q1	Назва шини, напр. L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Немає визначення функції
 No reference drawing {}	Немає опорного креслення {}
 No region with id {}	Немає області з id {}
 No report definition named {}	Немає визначення звіту з назвою {}
-No revision style {}	Немає стилю ревізії {}
 No routed item {}	Немає прокладеного елемента {}
 No routing path or reservation {}	Немає траси прокладання або резервування {}
 No rule for {} and {}	Немає правила для {} і {}

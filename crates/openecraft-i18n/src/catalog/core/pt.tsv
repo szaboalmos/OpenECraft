@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Sala elétrica
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Uma persiana é abaixada de 0 a 1 de sua janela
+A checkpoint needs a name	Um ponto de verificação precisa de um nome
 A column of a view has only a header, a format and a width	Uma coluna de uma vista tem apenas um cabeçalho, um formato e uma largura
 A corner of the region is no finite number	Um canto da região não é um número finito
 A corner of the region lies more than {} mm from the origin	Um canto da região está a mais de {} mm da origem
@@ -1308,6 +1309,7 @@ No plugs	Sem conectores
 No reference drawing {} on the page	Nenhum desenho de referência {} na página
 No report block at or below {}	Nenhum bloco de relatório em ou abaixo de {}
 No revision style with the ID {}	Nenhum estilo de revisão com o ID {}
+No revision style {}	Nenhum estilo de revisão {}
 No room has luminaires or asks for light	Nenhuma sala tem luminárias ou exige luz
 No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No segment template named {}	Nenhum modelo de segmento com o nome {}
@@ -1805,10 +1807,12 @@ Response time	Tempo de resposta
 Results	Resultados
 Return / exhaust line	Linha de retorno / escape
 Revision overview (changes)	Visão geral de revisões (alterações)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Estilo de revisão com que as alterações são marcadas nesta exportação, pelo nome; vazio: o estilo integrado (padrão: a escolha do projeto)
 Revision table: author of the last revision (2: the one before …)	Tabela de revisões: autor da última revisão (2: a anterior …)
 Revision table: date of the last revision (2: the one before …)	Tabela de revisões: data da última revisão (2: a anterior …)
 Revision table: description of the last revision (2: the one before …)	Tabela de revisões: descrição da última revisão (2: a anterior …)
 Revision table: index of the last revision (2: the one before …)	Tabela de revisões: índice da última revisão (2: a anterior …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revisão desde a qual as alterações são marcadas nesta exportação, pelo nome; vazio: a última liberada (padrão: a escolha do projeto)
 Right door leaf	Folha direita da porta
 Right door leaf (front view)	Folha direita da porta (vista frontal)
 Right side panel	Painel lateral direito
@@ -2230,6 +2234,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	A última página não pode ser excluída
 The letter code scheme needs a name	O esquema de códigos de letras precisa de um nome
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Os níveis dos bornes de vários níveis: os bornes com o mesmo número foram colocados em níveis na sua ordem
+The library files could not be applied: {}	Não foi possível aplicar os arquivos da biblioteca: {}
 The library holds {} macros; name one	A biblioteca contém {} macros; indique uma
 The light transmittance of a glass is above 0 and at most 1	A transmitância luminosa de um vidro é maior que 0 e no máximo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	A iluminação de um andar de escritórios: um escritório de planta aberta, um corredor e uma sala de reuniões com seus usos, painéis LED com distribuição luminosa própria e luminárias de embutir como os campos que a área Iluminação organiza para a iluminância que cada uso exige; o mapa de lux do nível, o relatório das salas com o que exigem e atingem, as luminárias na planta de instalação.
@@ -2726,6 +2731,7 @@ yellow	amarelo
 {} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no luminaire for the ceiling	{} não é uma luminária para o teto
+{} is no valid library item of the kind {}: it was not applied	{} não é um item de biblioteca válido do tipo {}: não foi aplicado
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos
 {} is not a column of the report	{} não é uma coluna do relatório
@@ -2785,6 +2791,7 @@ yellow	amarelo
 {} takes {} values	{} aceita {} valores
 {} texts are not translated into {}	{} textos não estão traduzidos para {}
 {} unused device data records removed	{} registros de dados de dispositivo não usados removidos
+{} was not applied: {}	{} não foi aplicado: {}
 {} wiring marks belong to wires that no longer exist	{} marcas de fiação pertencem a fios que não existem mais
 {} without device tag on page {}	{} sem identificador de dispositivo na página {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} não pode ser roteado pelo seu ponto de passagem {}: nenhum caminho que mantenha metade da sua espessura livre de tudo e curve com o seu raio de {} mm. É roteado sem os seus pontos de passagem; mova o ponto de passagem.

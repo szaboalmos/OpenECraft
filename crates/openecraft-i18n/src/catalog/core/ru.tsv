@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Электрощитовая
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Жалюзи опущены на долю от 0 до 1 высоты окна
+A checkpoint needs a name	Контрольной точке нужно имя
 A column of a view has only a header, a format and a width	У столбца представления есть только заголовок, формат и ширина
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
@@ -1308,6 +1309,7 @@ No plugs	Нет разъёмов
 No reference drawing {} on the page	Нет опорного чертежа {} на странице
 No report block at or below {}	Нет блока отчётов на уровне {} или ниже
 No revision style with the ID {}	Нет стиля ревизии с ID {}
+No revision style {}	Нет стиля ревизии {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
 No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No segment template named {}	Нет шаблона сегмента с именем {}
@@ -1805,10 +1807,12 @@ Response time	Время отклика
 Results	Результаты
 Return / exhaust line	Линия возврата / выпуска
 Revision overview (changes)	Обзор ревизий (изменения)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Стиль ревизии, которым отмечаются изменения в этом экспорте, по имени; пусто: встроенный стиль (по умолчанию: выбор проекта)
 Revision table: author of the last revision (2: the one before …)	Таблица изменений: автор последнего изменения (2: предыдущего …)
 Revision table: date of the last revision (2: the one before …)	Таблица изменений: дата последнего изменения (2: предыдущего …)
 Revision table: description of the last revision (2: the one before …)	Таблица изменений: описание последнего изменения (2: предыдущего …)
 Revision table: index of the last revision (2: the one before …)	Таблица изменений: индекс последнего изменения (2: предыдущего …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Ревизия, с которой отмечаются изменения в этом экспорте, по имени; пусто: последняя выпущенная (по умолчанию: выбор проекта)
 Right door leaf	Правая створка двери
 Right door leaf (front view)	Правая створка двери (вид спереди)
 Right side panel	Правая боковая стенка
@@ -2230,6 +2234,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Последний лист нельзя удалить
 The letter code scheme needs a name	Системе буквенных кодов нужно имя
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Уровни многоуровневых клемм: клеммы с одинаковым номером размещены по уровням в их порядке
+The library files could not be applied: {}	Не удалось применить файлы библиотеки: {}
 The library holds {} macros; name one	Макросов в библиотеке: {}; укажите один из них
 The light transmittance of a glass is above 0 and at most 1	Коэффициент пропускания света стекла больше 0 и не более 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Освещение этажа офиса: опенспейс, коридор и переговорная с их назначениями, светодиодные панели со своим светораспределением и даунлайты как поля, которые область освещения расставляет под освещённость каждого назначения; карта люксов уровня, отчёт о помещениях с тем, что они требуют и достигают, светильники на плане установки.
@@ -2726,6 +2731,7 @@ yellow	жёлтый
 {} is no ID: an ID is a whole number of a client and a counter	{} не является ID: ID — целое число из клиента и счётчика
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no luminaire for the ceiling	{} не является светильником для потолка
+{} is no valid library item of the kind {}: it was not applied	{} не является допустимым элементом библиотеки вида {}: он не применён
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
 {} is not a column of the report	{} не является столбцом отчёта
@@ -2785,6 +2791,7 @@ yellow	жёлтый
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}
 {} unused device data records removed	Удалено неиспользуемых записей данных устройств: {}
+{} was not applied: {}	{} не применён: {}
 {} wiring marks belong to wires that no longer exist	Отметки монтажа ({}) относятся к проводам, которых больше нет
 {} without device tag on page {}	{} без обозначения устройства на листе {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} невозможно проложить через его опорную точку {}: нет пути, который держит половину толщины от всего и изгибается с радиусом {} мм. Прокладывается без опорных точек; переместите опорную точку.

@@ -658,7 +658,7 @@ los encabezados de informe en inglés).
 esquema estructuradas y páginas de informe; cuadro de distribución con vista general
 unifilar e informes de climatización y de cortocircuito) o de cualquier archivo de
 proyecto; *Guardar como plantilla de proyecto…* escribe el proyecto actual sin
-revisiones, líneas base, comentarios, marcas de cableado ni mensajes de comprobación
+revisiones, puntos de control, comentarios, marcas de cableado ni mensajes de comprobación
 aceptados. Línea de comandos: `new_project --template Machine` (o un archivo);
 `new_project --example <name>` parte de un
 [proyecto de ejemplo](../../../README.md#example-projects).

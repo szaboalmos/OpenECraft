@@ -1,6 +1,6 @@
-# English<TAB>Română – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potențial {}
   (built-in)	  (integrat)
+# English<TAB>Română – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(ca încăperea)
 (choose a part)	(alegeți un articol)
 (choose)	(alegeți)
@@ -63,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = încă nu este în schemă
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Un DXF sau DWG al altei specialități sub desen: legat de fișierul său, păstrat ca o copie încorporată, plasat după originea sa
-A baseline needs a name	O versiune de referință are nevoie de un nume
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	O versiune de referință stochează întregul proiect (pagini, dispozitive, articole, setări). Aprobarea unei revizii stochează una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	O placă proiectată în KiCad ca o casetă de dispozitiv cu un punct de conexiune pentru fiecare pin al conectorilor săi, pe baza listei sale de conexiuni
 A box that shades the light and reflects it	Un paralelipiped care umbrește lumina și o reflectă
 A bug report takes along what the import knows about the file; the file itself is not sent.	Un raport de eroare include ceea ce importul știe despre fișier; fișierul în sine nu este trimis.
@@ -72,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Un punct de control păstrează întregul proiect (pagini, dispozitive, articole, setări) fără a aproba o revizie. Aprobarea unei revizii îl păstrează și ea.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Un punct de conexiune setat ca sursă sau destinație este acel capăt al fiecăreia dintre conexiunile sale, indiferent de opțiunea proiectului
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Un punct de conexiune setat ca sursă sau destinație are prioritate; Inversează sursa și destinația pe un fir întoarce o conexiune.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	O bandă transportoare: pornirea directă a unui motor cu circuit de comandă și intrări și ieșiri PLC.
@@ -223,7 +222,7 @@ Allow	Permite
 Allow in this chat	Permite în acest chat
 Allow until the editor closes	Permite până la închiderea editorului
 Along:	Împreună cu:
-Also copy revisions, baselines and review records	Copiază și reviziile, versiunile de referință și înregistrările de revizuire
+Also copy revisions, checkpoints and review records	Copiază și reviziile, punctele de control și înregistrările de revizuire
 Also for other devices with auxiliary contacts	Și pentru alte dispozitive cu contacte auxiliare
 Also the groups that do not fit the function definition	Inclusiv grupele care nu corespund definiției de funcție
 Alt+click follows this value in the timing diagram	Alt+clic urmărește această valoare în diagrama de timp
@@ -269,6 +268,7 @@ Arrow at the end	Săgeată la sfârșit
 Arrow at the start	Săgeată la început
 As a click on the page: a switch changes over, a push button is pressed for a moment	Ca un clic în pagină: un comutator comută, un buton este apăsat scurt
 As defined by the check	Așa cum este definit de verificare
+As in the project	Ca în proiect
 As set all year	Așa cum sunt setate, tot anul
 As set for the device	Conform dispozitivului
 As set for the project	Conform setării proiectului
@@ -324,10 +324,6 @@ Ballast	Balast
 Ballast per module	Balast pe modul
 Base point: page origin	Punct de bază: originea paginii
 Base point: {} / {} mm	Punct de bază: {} / {} mm
-Baseline {}	Versiunea de referință {}
-Baseline {} created	Versiunea de referință {} a fost creată
-Baseline {} {}	Versiunea de referință {} {}
-Baselines ({})	Versiuni de referință ({})
 Basement	Subsol
 Bayed	Alăturat
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Alăturat carcasei vecine: fără perete lateral, în schimb un set de alăturare
@@ -461,9 +457,9 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Opțiuni de alegere
 Choices (separated by commas)	Opțiuni de alegere (separate prin virgule)
 Choose	Alegeți
-Choose a baseline, a revision or a project file to compare the project with.	Alegeți o versiune de referință, o revizie sau un fișier de proiect cu care să comparați proiectul.
 Choose a cabinet first: mounting planes divide its inside.	Alegeți mai întâi un dulap: planurile de montaj îi împart interiorul.
 Choose a model of the service	Alegeți un model al serviciului
+Choose a revision, a checkpoint or a project file to compare the project with.	Alegeți o revizie, un punct de control sau un fișier de proiect cu care să comparați proiectul.
 Choose a room first: floor-standing parts go on its floor.	Alegeți mai întâi o încăpere: articolele care stau pe pardoseală se pun pe pardoseala ei.
 Choose another project	Alege alt proiect
 Choose file…	Alegere fișier…
@@ -584,9 +580,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Comentarii și marcaje
 Company library	Biblioteca firmei
 Compare	Comparare
-Compare and baselines	Comparare și versiuni de referință
+Compare and checkpoints	Comparare și puncte de control
 Compare with	Comparare cu
-Compare with a baseline, a revision or another project file and take differences over	Comparare cu o versiune de referință, o revizie sau alt fișier de proiect și preluarea diferențelor
+Compare with a revision, a checkpoint or another project file and take differences over	Comparare cu o revizie, un punct de control sau alt fișier de proiect și preluarea diferențelor
 Compartments: {}	Compartimente: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Identificator complet: {}\nAspectele care lipsesc aici se preiau de la pagină (=funcție +loc de montare) sau de la caseta de structură în care se află simbolul.
 Concrete base	Bază din beton
@@ -670,7 +666,6 @@ Create a building with rooms in the layout first.	Creați mai întâi o clădire
 Create an enclosure in the panel layout first.	Creați mai întâi o carcasă în amplasarea în tablou.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Creați o carcasă sau o încăpere (Spațiu de montaj › Carcasă nouă, Încăpere nouă) pentru a începe dispunerea.
 Create and open	Creare și deschidere
-Create baseline	Creare versiune de referință
 Create bus cables	Creare cabluri de magistrală
 Create draft	Creare ciornă
 Create revision	Creare revizie
@@ -1491,6 +1486,7 @@ Level {} added to building {}; new rooms go onto it	Nivelul {} adăugat la clăd
 Level {} of building {}	Nivelul {} al clădirii {}
 Levels	Niveluri
 Library	Bibliotecă
+Library files changed by another program were applied ({}): {}	Au fost aplicate fișiere de bibliotecă modificate de alt program ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Calcul de iluminat: încăperile unui nivel cu corpurile lor de iluminat și iluminarea calculată sub formă de hartă
 Lighting data	Date de iluminat
 Lighting results	Rezultatele iluminatului
@@ -2317,7 +2313,7 @@ Released on {}	Lansată pe {}
 Released page – read only	Pagină aprobată – doar în citire
 Released pages in it keep their names	Paginile aprobate din ea își păstrează numele
 Released pages keep their name.	Paginile aprobate își păstrează numele.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Reviziile aprobate, versiunile de referință, comentariile, marcajele, aprobările și cererile de modificare ale originalului. Fără ele, copia începe ca proiect nou.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Reviziile aprobate, punctele de control, comentariile, marcajele, aprobările și cererile de modificare ale originalului. Fără ele, copia începe ca proiect nou.
 Releases all locks; the project stays open as a local copy	Eliberează toate blocările; proiectul rămâne deschis ca copie locală
 Releasing…	Se eliberează…
 Reload from…	Reîncărcare din…
@@ -2547,7 +2543,7 @@ Saves the layers with their settings as a settings scheme for other projects	Sal
 Saves the pages in the simulated state, the timing diagram or the recorded values	Salvează paginile în starea simulată, diagrama de timp sau valorile înregistrate
 Saves the placed properties as a placement scheme of the project	Salvează proprietățile plasate ca schemă de plasare a proiectului
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Salvează proiectul fără revizii, versiuni de referință, examinare și marcaje de cablare ca șablon pentru proiecte noi
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Salvează proiectul fără revizii, versiuni de referință, comentarii și marcaje de cablare ca șablon pentru proiecte noi, în folderul de șabloane, alături de cele integrate
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Salvează proiectul fără revizii, puncte de control, comentarii și marcaje de cablare ca șablon pentru proiecte noi, în folderul de șabloane, alături de cele integrate
 Saves the project's own properties, function definitions and schemes for other projects	Salvează proprietățile, definițiile de funcție și schemele proprii ale proiectului pentru alte proiecte
 Saves the workspace, the arrangement of the panels and the open windows	Salvează spațiul de lucru, aranjarea panourilor și ferestrele deschise
 Saves your version of the whole project as a project file	Salvează versiunea dvs. a întregului proiect ca fișier de proiect
@@ -2939,13 +2935,13 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The band of 500 mm around the task area, as far as it lies in the room	Banda de 500 mm din jurul zonei de lucru, în măsura în care se află în încăpere
-The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
 The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
+The checkpoints changed meanwhile	Punctele de control s-au schimbat între timp
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The column holds device tags	Coloana conține identificatori de dispozitiv
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri

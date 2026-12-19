@@ -562,36 +562,32 @@ fn an_answered_project_keeps_the_drawings_of_pages_moved_into_parked_pages_and_r
     assert!(answer.keep_drawings_of(&sent, false).is_ok(), "a plugin that gets the drawings may change them");
 }
 
-/// Second review of PR 10: a revision or baseline answered under another name, or one of two of
-/// the same name, keeps the drawings of its own pages, not those of the live pages or of the
+/// Second review of PR 10: a revision or its project answered under another name, or one of two
+/// of the same name, keeps the drawings of its own pages, not those of the live pages or of the
 /// other one of its name.
 #[test]
-fn renamed_and_namesake_revisions_and_baselines_keep_their_own_drawings() {
-    use crate::model::compare::{Baseline, Stored};
+fn renamed_and_namesake_revisions_keep_their_own_drawings() {
+    use crate::model::compare::Stored;
     use crate::model::revision::{Revision, Snapshot};
-    let sources: Vec<Arc<Counted>> = (0..5).map(|_| Arc::new(Counted::default())).collect();
+    let sources: Vec<Arc<Counted>> = (0..8).map(|_| Arc::new(Counted::default())).collect();
     let page = |i: usize| Page { id: 4, name: "4".into(), ..on_disk(&sources[i]) };
     let bare = Page { id: 4, name: "4".into(), ..Page::default() };
-    let revision = |name: &str, pg: Page| Revision { name: name.into(), pages: Snapshot(Arc::new(vec![pg])), ..Default::default() };
-    let baseline = |name: &str, pg: Page| Baseline { name: name.into(), project: Stored(Arc::new(crate::model::Project { pages: vec![pg], ..Default::default() })), ..Default::default() };
+    let whole = |pg: Page| Stored(Arc::new(crate::model::Project { pages: vec![pg], ..Default::default() }));
+    let revision = |name: &str, pg: Page, kept: Page| Revision { name: name.into(), pages: Snapshot(Arc::new(vec![pg])), project: whole(kept), ..Default::default() };
     let sent = crate::model::Project {
         pages: vec![page(0)],
-        revisions: vec![revision("A", page(1)), revision("S", page(2)), revision("S", page(3))],
-        baselines: vec![baseline("Before", page(1)), baseline("Snapshot", page(2)), baseline("Snapshot", page(3))],
+        revisions: vec![revision("A", page(1), page(4)), revision("S", page(2), page(5)), revision("S", page(3), page(6))],
         ..Default::default()
     };
     let mut answer = crate::model::Project {
         pages: vec![bare.clone()],
-        revisions: vec![revision("A1", bare.clone()), revision("S", bare.clone()), revision("S", bare.clone())],
-        baselines: vec![baseline("Before rework", bare.clone()), baseline("Snapshot", bare.clone()), baseline("Snapshot", bare.clone())],
+        revisions: vec![revision("A1", bare.clone(), bare.clone()), revision("S", bare.clone(), bare.clone()), revision("S", bare.clone(), bare.clone())],
         ..Default::default()
     };
     answer.keep_drawings_of(&sent, true).unwrap();
     for (i, rev) in answer.revisions.iter().enumerate() {
         assert!(rev.pages.0[0].same_drawing_on_disk(&sent.revisions[i].pages.0[0]), "revision {i}");
-    }
-    for (i, b) in answer.baselines.iter().enumerate() {
-        assert!(b.project.0.pages[0].same_drawing_on_disk(&sent.baselines[i].project.0.pages[0]), "baseline {i}");
+        assert!(rev.project.0.pages[0].same_drawing_on_disk(&sent.revisions[i].project.0.pages[0]), "project of revision {i}");
     }
     assert!(sources.iter().all(|s| s.loads() == 0));
 }

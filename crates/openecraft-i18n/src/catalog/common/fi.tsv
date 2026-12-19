@@ -126,6 +126,7 @@ Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection point	Liitäntäpiste
 Connection point {}	Liitäntäpiste {}
 Connection points	Liitäntäpisteet
+Connection points: {}	Liitäntäpisteet: {}
 Connections	Yhteydet
 Connector	Liitin
 Contact voltage UB (V)	Kosketusjännite UB (V)
@@ -336,7 +337,7 @@ Last changed	Viimeksi muutettu
 Last changed by	Viimeksi muuttanut
 Layer	Taso
 Layers	Tasot
-Leave out stored baselines and wiring marks	Jätä pois tallennetut vertailutilat ja johdotusmerkinnät
+Leave out checkpoints, release projects and wiring marks	Jätä pois tarkistuspisteet, vapautusten projektit ja johdotusmerkinnät
 Left	Vasen
 Left side	Vasen puoli
 Legal and privacy	Oikeudelliset tiedot ja tietosuoja
@@ -460,6 +461,7 @@ No protection {}	Ei suojausta {}
 No protective measure of its own	Ei omaa suojausta
 No report block named {}	Ei raporttilohkoa nimeltä {}
 No report block {}	Ei raporttilohkoa {}
+No revision {}	Ei revisiota {}
 No room named {}	Ei tilaa nimeltä {}
 No routed wire {} – {}	Ei reititettyä johtoa {} – {}
 No rule {}	Ei sääntöä {}

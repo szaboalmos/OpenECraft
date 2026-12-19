@@ -569,6 +569,7 @@ impl App {
     /// The window with the parameters of an export.
     pub(super) fn export_form_window(&mut self, ctx: &egui::Context) {
         let Some((e, lang, mut texts)) = self.export_form.take() else { return };
+        let marking = marking_choices(&self.session.prj);
         let (window, esc) = self.dialogs.window(ctx, text(&e.title).to_string(), "export_parameters", None);
         let mut open = !esc;
         let mut run = false;
@@ -576,6 +577,12 @@ impl App {
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("export_params").num_columns(2).show(ui, |ui| {
                 for (p, t) in e.params.iter().zip(texts.iter_mut()).filter(|(p, _)| p.name != "file") {
+                    if let Some((label, choices)) = marking_param(&e, &p.name, &marking) {
+                        ui.label(label).on_hover_text(text(&p.help));
+                        marking_combo(ui, &p.name, choices, t);
+                        ui.end_row();
+                        continue;
+                    }
                     let name = super::ribbon_ui::humanize(&p.name);
                     let name = if p.required { format!("{name} *") } else { name };
                     ui.label(name).on_hover_text(text(&p.help));
@@ -621,7 +628,13 @@ impl App {
     fn export_form_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, texts: &[String]) -> Result<(String, Map<String, serde_json::Value>), String> {
         let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
         let shown: Vec<String> = e.params.iter().zip(texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
-        let args = super::plugins_ui::form_args(&params, &shown)?;
+        // A revision marking chosen in the form is given also when empty (the built-in style, the last released revision);
+        // the other texts stay as typed (`=A1` is a designation).
+        let marking = |p: &openecraft_api::params::Param| marks_revisions(e) && matches!(p.name.as_ref(), "style" | "since");
+        let chosen: Vec<(String, String)> = params.iter().zip(&shown).filter(|(p, _)| marking(p)).filter_map(|(p, t)| Some((p.name.to_string(), t.strip_prefix(CHOSEN)?.to_string()))).collect();
+        let shown: Vec<String> = params.iter().zip(shown).map(|(p, t)| if marking(p) { String::new() } else { t }).collect();
+        let mut args = super::plugins_ui::form_args(&params, &shown)?;
+        args.extend(chosen.into_iter().map(|(k, v)| (k, serde_json::Value::String(v))));
         Ok(self.export_args(e, lang, args, false))
     }
 
@@ -1440,7 +1453,7 @@ impl App {
         let bytes = data.to_vec();
         let path = name.to_owned();
         let mappings: Vec<_> = self.session.prj.symbols.iter().filter(|s| s.key.starts_with("user:eplan-lib:")).cloned().collect();
-        let master = self.master_data.clone();
+        let master = self.master_data.as_ref().map(|(_, m)| m.clone());
         self.jobs.push(Job::start(tr("Reading the parts file").to_string(), ctx, move || {
             let mut found = openecraft_edz::master_data::Found::default();
             let source = openecraft_edz::report::Source::read(&path, &bytes);
@@ -1640,6 +1653,59 @@ impl App {
             Err(e) => self.notify_error(ctx, tr_fmt!("KiCad import failed: {}", e)),
         }
     }
+}
+
+/// Marks the text of a revision marking chosen in the export form ([`marking_combo`]); without it the export follows the
+/// project.
+const CHOSEN: &str = "=";
+
+/// The revision styles and the revisions of the project, by name, for the export form.
+fn marking_choices(prj: &openecraft_core::model::Project) -> [Vec<String>; 2] {
+    let mut revisions: Vec<String> = Vec::new();
+    for r in prj.revisions.iter().filter(|r| !r.name.is_empty()) {
+        if !revisions.contains(&r.name) {
+            revisions.push(r.name.clone());
+        }
+    }
+    [prj.revision_marking.styles.iter().map(|s| s.name.clone()).filter(|n| !n.is_empty()).collect(), revisions]
+}
+
+/// The label and the choices of the parameter `name` of the export `e` when it is one of its revision marking
+/// (`style`, `since` of `openecraft_core::exporters`).
+fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec<String>; 2]) -> Option<(&'static str, (&'static str, &'a [String]))> {
+    match name {
+        "style" if marks_revisions(e) => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
+        "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
+        _ => None,
+    }
+}
+
+/// Whether the export `e` takes a revision marking of its own (`style` and `since`).
+fn marks_revisions(e: &openecraft_api::Exporter) -> bool {
+    e.params.iter().any(|p| p.name == "style") && e.params.iter().any(|p| p.name == "since")
+}
+
+/// A revision marking of an export: as in the project (empty text), the default (`CHOSEN` alone) or a name.
+fn marking_combo(ui: &mut egui::Ui, id: &str, (default, names): (&str, &[String]), t: &mut String) {
+    let shown = match t.strip_prefix(CHOSEN) {
+        None => tr("As in the project").to_string(),
+        Some("") => default.to_string(),
+        Some(name) => name.to_string(),
+    };
+    egui::ComboBox::from_id_salt(("export_marking", id)).selected_text(shown).width(320.0).show_ui(ui, |ui| {
+        if ui.selectable_label(t.is_empty(), tr("As in the project")).clicked() {
+            t.clear();
+        }
+        if ui.selectable_label(t.as_str() == CHOSEN, default).clicked() {
+            *t = CHOSEN.to_string();
+        }
+        for name in names {
+            let value = format!("{CHOSEN}{name}");
+            if ui.selectable_label(*t == value, name).clicked() {
+                *t = value;
+            }
+        }
+    });
 }
 
 #[cfg(test)]

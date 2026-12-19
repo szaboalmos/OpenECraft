@@ -183,7 +183,7 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   made until confirmed again. Sessions, page locks and access rights are not copied:
   the copy is opened in a new session and a signed-in user manages it like any project
   they create. Comments, markup, approvals (with their signatures), change requests,
-  released revisions and baselines are left out unless *Also copy revisions, baselines
+  released revisions and checkpoints are left out unless *Also copy revisions, checkpoints
   and review records* is ticked; the approvers of the release workflow stay like all
   settings. The server records who created the copy, when, and from which project and
   revision.

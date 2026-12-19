@@ -126,6 +126,7 @@ Connection class {} already exists	A classe de conexão {} já existe
 Connection point	Ponto de conexão
 Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
+Connection points: {}	Pontos de conexão: {}
 Connections	Conexões
 Connector	Conector
 Contact voltage UB (V)	Tensão de contato UB (V)
@@ -336,7 +337,7 @@ Last changed	Última alteração
 Last changed by	Última alteração por
 Layer	Camada
 Layers	Camadas
-Leave out stored baselines and wiring marks	Omitir linhas de base armazenadas e marcas de fiação
+Leave out checkpoints, release projects and wiring marks	Omitir pontos de verificação, projetos de liberações e marcas de fiação
 Left	Esquerda
 Left side	Lado esquerdo
 Legal and privacy	Aviso legal e privacidade
@@ -460,6 +461,7 @@ No protection {}	Nenhuma proteção {}
 No protective measure of its own	Sem medida de proteção própria
 No report block named {}	Nenhum bloco de relatório chamado {}
 No report block {}	Nenhum bloco de relatório {}
+No revision {}	Nenhuma revisão {}
 No room named {}	Nenhuma sala chamada {}
 No routed wire {} – {}	Nenhum fio roteado {} – {}
 No rule {}	Nenhuma regra {}

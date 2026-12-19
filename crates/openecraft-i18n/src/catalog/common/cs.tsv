@@ -126,6 +126,7 @@ Connection class {} already exists	Třída spojení {} již existuje
 Connection point	Přípojný bod
 Connection point {}	Přípojný bod {}
 Connection points	Přípojné body
+Connection points: {}	Přípojné body: {}
 Connections	Spojení
 Connector	Konektor
 Contact voltage UB (V)	Dotykové napětí UB (V)
@@ -336,7 +337,7 @@ Last changed	Poslední změna
 Last changed by	Naposledy změnil
 Layer	Vrstva
 Layers	Vrstvy
-Leave out stored baselines and wiring marks	Vynechat uložené základní verze a značky zapojení
+Leave out checkpoints, release projects and wiring marks	Vynechat kontrolní body, projekty uvolnění a značky zapojení
 Left	Vlevo
 Left side	Levá strana
 Legal and privacy	Právní informace a ochrana osobních údajů
@@ -460,6 +461,7 @@ No protection {}	Žádná ochrana {}
 No protective measure of its own	Žádné vlastní ochranné opatření
 No report block named {}	Žádný blok výkazů s názvem {}
 No report block {}	Žádný blok výkazů {}
+No revision {}	Žádná revize {}
 No room named {}	Žádná místnost s názvem {}
 No routed wire {} – {}	Žádný vedený vodič {} – {}
 No rule {}	Žádné pravidlo {}

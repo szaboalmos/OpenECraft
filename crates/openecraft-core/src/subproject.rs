@@ -82,7 +82,6 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
     // Panel layout, project history and plant data stay in the main project.
     sub.layout = Default::default();
     sub.revisions.clear();
-    sub.baselines.clear();
     sub.review = Default::default();
     sub.inspection = Default::default();
     sub.wiring_marks.clear();

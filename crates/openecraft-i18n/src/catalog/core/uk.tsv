@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Електрощитова
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Сонцезахист опущено на 0–1 висоти його вікна
+A checkpoint needs a name	Контрольній точці потрібна назва
 A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
@@ -1308,6 +1309,7 @@ No plugs	Немає роз'ємів
 No reference drawing {} on the page	Немає опорного креслення {} на сторінці
 No report block at or below {}	Немає блоку звітів на рівні {} або нижче
 No revision style with the ID {}	Немає стилю ревізії з ID {}
+No revision style {}	Немає стилю ревізії {}
 No room has luminaires or asks for light	Жодне приміщення не має світильників і не вимагає світла
 No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
@@ -1805,10 +1807,12 @@ Response time	Час реагування
 Results	Результати
 Return / exhaust line	Лінія зливу / випуску
 Revision overview (changes)	Огляд ревізій (зміни)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Стиль ревізії, яким позначаються зміни в цьому експорті, за назвою; порожньо: вбудований стиль (типово: вибір проєкту)
 Revision table: author of the last revision (2: the one before …)	Таблиця змін: автор останньої зміни (2: попередньої …)
 Revision table: date of the last revision (2: the one before …)	Таблиця змін: дата останньої зміни (2: попередньої …)
 Revision table: description of the last revision (2: the one before …)	Таблиця змін: опис останньої зміни (2: попередньої …)
 Revision table: index of the last revision (2: the one before …)	Таблиця змін: індекс останньої зміни (2: попередньої …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Ревізія, з якої позначаються зміни в цьому експорті, за назвою; порожньо: остання випущена (типово: вибір проєкту)
 Right door leaf	Права стулка дверей
 Right door leaf (front view)	Права стулка дверей (фронтальний вигляд)
 Right side panel	Права бічна стінка
@@ -2230,6 +2234,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Останню сторінку не можна видалити
 The letter code scheme needs a name	Системі літерних кодів потрібна назва
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
+The library files could not be applied: {}	Не вдалося застосувати файли бібліотеки: {}
 The library holds {} macros; name one	Макросів у бібліотеці: {}; вкажіть один із них
 The light transmittance of a glass is above 0 and at most 1	Коефіцієнт світлопропускання скла більший за 0 і не більший за 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Освітлення офісного поверху: відкритий офіс, коридор і переговорна з їхніми призначеннями, світлодіодні панелі з власним світлорозподілом і даунлайти як поля, які область Освітлення розташовує для освітленості, яку вимагає кожне призначення; карта люксів рівня, звіт про приміщення з тим, що вони вимагають і досягають, світильники на плані встановлення.
@@ -2726,6 +2731,7 @@ yellow	жовтий
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
 {} is no luminaire for the ceiling	{} не є стельовим світильником
+{} is no valid library item of the kind {}: it was not applied	{} не є дійсним елементом бібліотеки виду {}: його не застосовано
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
 {} is not a column of the report	{} не є стовпцем звіту
@@ -2785,6 +2791,7 @@ yellow	жовтий
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
 {} unused device data records removed	Вилучено невикористаних записів даних пристроїв: {}
+{} was not applied: {}	{} не застосовано: {}
 {} wiring marks belong to wires that no longer exist	Позначок монтажу проводів, що належать проводам, яких більше не існує: {}
 {} without device tag on page {}	{} без позначення пристрою на сторінці {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} неможливо прокласти через його опорну точку {}: немає шляху, який тримає половину товщини від усього і згинається з радіусом {} мм. Прокладається без опорних точок; перемістіть опорну точку.

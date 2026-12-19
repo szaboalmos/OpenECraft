@@ -1,6 +1,6 @@
-# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
+# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(kuten tila)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
@@ -63,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ei vielä piirikaaviossa
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Toisen alan DXF- tai DWG-tiedosto piirustuksen alla: linkitetty tiedostoonsa, tallennettu upotettuna kopiona, sijoitettu origonsa mukaan
-A baseline needs a name	Lähtötasolla on oltava nimi
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Lähtötaso tallentaa koko projektin (sivut, laitteet, osat, asetukset). Revision vapauttaminen tallentaa lähtötason.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadissa suunniteltu piirilevy laitelaatikkona, jossa on liitäntäpiste jokaiselle sen liittimien nastalle, sen netlistan perusteella
 A box that shades the light and reflects it	Laatikko, joka varjostaa valoa ja heijastaa sitä
 A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
@@ -72,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Muutettu tunnus tekee skeemasta projektin oman; projektimalli välittää sen eteenpäin. Laitteet säilyttävät tunnuksensa, kunnes ne nimetään uudelleen.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Tarkistuspiste säilyttää koko projektin (sivut, laitteet, osat, asetukset) vapauttamatta revisiota. Revision vapauttaminen säilyttää sen myös.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Lähteeksi tai kohteeksi asetettu liitäntäpiste on kunkin liitäntänsä se pää projektin asetuksesta riippumatta
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Lähteeksi tai kohteeksi asetettu liitäntäpiste voittaa; Vaihda lähde ja kohde johtimessa kääntää yhden liitännän.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
@@ -223,7 +222,7 @@ Allow	Salli
 Allow in this chat	Salli tässä keskustelussa
 Allow until the editor closes	Salli, kunnes editori suljetaan
 Along:	Mukana:
-Also copy revisions, baselines and review records	Kopioi myös revisiot, lähtötasot ja katselmointimerkinnät
+Also copy revisions, checkpoints and review records	Kopioi myös revisiot, tarkistuspisteet ja katselmointimerkinnät
 Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
 Alt+click follows this value in the timing diagram	Alt+napsautus seuraa tätä arvoa ajoituskaaviossa
@@ -269,6 +268,7 @@ Arrow at the end	Nuoli lopussa
 Arrow at the start	Nuoli alussa
 As a click on the page: a switch changes over, a push button is pressed for a moment	Kuten napsautus sivulla: kytkin vaihtaa tilaa, painiketta painetaan hetken
 As defined by the check	Tarkistuksen määrittämä
+As in the project	Kuten projektissa
 As set all year	Kuten asetettu koko vuoden
 As set for the device	Laitteen asetuksen mukaan
 As set for the project	Projektin asetuksen mukaan
@@ -324,10 +324,6 @@ Ballast	Painolasti
 Ballast per module	Painolasti moduulia kohti
 Base point: page origin	Peruspiste: sivun origo
 Base point: {} / {} mm	Peruspiste: {} / {} mm
-Baseline {}	Lähtötaso {}
-Baseline {} created	Lähtötaso {} luotu
-Baseline {} {}	Lähtötaso {} {}
-Baselines ({})	Lähtötasot ({})
 Basement	Kellari
 Bayed	Rivitetty
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Rivitetty viereiseen koteloon: ei sivuseinää, vaan rivitysliitin
@@ -464,9 +460,9 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Valinnat
 Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
-Choose a baseline, a revision or a project file to compare the project with.	Valitse lähtötaso, revisio tai projektitiedosto, johon projektia verrataan.
 Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
 Choose a model of the service	Valitse palvelun malli
+Choose a revision, a checkpoint or a project file to compare the project with.	Valitse revisio, tarkistuspiste tai projektitiedosto, johon projektia verrataan.
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
 Choose another project	Valitse toinen projekti
 Choose file…	Valitse tiedosto…
@@ -588,9 +584,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Kommentit ja merkinnät
 Company library	Yrityksen kirjasto
 Compare	Vertaa
-Compare and baselines	Vertailu ja lähtötasot
+Compare and checkpoints	Vertailu ja tarkistuspisteet
 Compare with	Vertaa kohteeseen
-Compare with a baseline, a revision or another project file and take differences over	Vertaa lähtötasoon, revisioon tai toiseen projektitiedostoon ja ota erot käyttöön
+Compare with a revision, a checkpoint or another project file and take differences over	Vertaa revisioon, tarkistuspisteeseen tai toiseen projektitiedostoon ja ota erot käyttöön
 Compartments: {}	Osastot: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Täydellinen tunnus: {}\nTästä puuttuvat aspektit otetaan sivulta (=toiminto +sijainti) tai rakennelaatikosta, jossa symboli on.
 Concrete base	Betonijalka
@@ -679,7 +675,6 @@ Create a building with rooms in the layout first.	Luo ensin asennustilaan rakenn
 Create an enclosure in the panel layout first.	Luo ensin kotelo kaappiasennuksessa.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Aloita asennuskuva luomalla kotelo tai tila (Asennustila › Uusi kotelo, Uusi tila).
 Create and open	Luo ja avaa
-Create baseline	Luo lähtötaso
 Create bus cables	Luo väyläkaapelit
 Create draft	Luo luonnos
 Create revision	Luo revisio
@@ -1504,6 +1499,7 @@ Level {} added to building {}; new rooms go onto it	Kerros {0} lisätty rakennuk
 Level {} of building {}	Rakennuksen {1} kerros {0}
 Levels	Kerrokset
 Library	Kirjasto
+Library files changed by another program were applied ({}): {}	Toisen ohjelman muuttamat kirjastotiedostot otettiin käyttöön ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Valaistuslaskenta: kerroksen tilat valaisimineen ja lasketun valaistusvoimakkuuden karttana
 Lighting data	Valaistustiedot
 Lighting results	Valaistuksen tulokset
@@ -2338,7 +2334,7 @@ Released on {}	Julkaistu {}
 Released page – read only	Vapautettu sivu – vain luku
 Released pages in it keep their names	Sen vapautetut sivut säilyttävät nimensä
 Released pages keep their name.	Vapautetut sivut säilyttävät nimensä.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Alkuperäisen vapautetut revisiot, lähtötasot, kommentit, merkinnät, hyväksynnät ja muutospyynnöt. Ilman niitä kopio alkaa uutena projektina.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Alkuperäisen vapautetut revisiot, tarkistuspisteet, kommentit, merkinnät, hyväksynnät ja muutospyynnöt. Ilman niitä kopio alkaa uutena projektina.
 Releases all locks; the project stays open as a local copy	Vapauttaa kaikki lukitukset; projekti pysyy avoinna paikallisena kopiona
 Releasing…	Vapautetaan…
 Reload	Lataa uudelleen
@@ -2570,7 +2566,7 @@ Saves the layers with their settings as a settings scheme for other projects	Tal
 Saves the pages in the simulated state, the timing diagram or the recorded values	Tallentaa sivut simuloidussa tilassa, ajoituskaavion tai tallennetut arvot
 Saves the placed properties as a placement scheme of the project	Tallentaa sijoitetut ominaisuudet projektin sijoitteluskeemaksi
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Tallentaa projektin ilman revisioita, vertailutiloja, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Tallentaa projektin ilman revisioita, vertailutiloja, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten mallikansioon mukana tulevien mallien rinnalle
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Tallentaa projektin ilman revisioita, tarkistuspisteitä, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten mallikansioon mukana tulevien mallien rinnalle
 Saves the project's own properties, function definitions and schemes for other projects	Tallentaa projektin omat ominaisuudet, toimintomäärittelyt ja skeemat muita projekteja varten
 Saves the workspace, the arrangement of the panels and the open windows	Tallentaa työtilan, paneelien järjestyksen ja avoimet ikkunat
 Saves your version of the whole project as a project file	Tallentaa versiosi koko projektista projektitiedostoksi
@@ -2969,13 +2965,13 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Avustaja käyttää yhdistämääsi tekoälypalvelua omalla avaimellasi. Avaimet säilytetään järjestelmän tunnistetietojen säilössä (Windows) tai vain tämän istunnon ajan; ei koskaan asetuksissa tai projektissa.
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
-The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
 The browser keeps no settings file: the environment keeps the program default.	Selaimella ei ole asetustiedostoa: ympäristö säilyttää ohjelman oletuksen.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Selain ei säilytä asetustiedostoa: nimi ja viimeisimmät projektit pitävät ohjelman oletuksen; kumoamisvaiheiden määrä tulee projektista tai ohjelman oletuksesta.
 The browser's file system cannot be used	Selaimen tiedostojärjestelmää ei voi käyttää
 The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
+The checkpoints changed meanwhile	Tarkistuspisteet ovat muuttuneet sillä välin
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Tarkistukset pitävät luokkien väliset etäisyydet ja sallivat luokkien päällekkäisyyden kohdassa Asennustarkistukset asetetulla tavalla
 The column holds device tags	Sarake sisältää laitetunnuksia
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kaikkien laajennusten komennot laajennuksittain, haulla; tähti kiinnittää komennon Laajennukset-välilehdelle

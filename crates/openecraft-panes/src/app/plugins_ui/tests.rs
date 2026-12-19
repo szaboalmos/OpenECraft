@@ -124,3 +124,22 @@ fn adding_the_plugin_symbols_is_one_step_and_adds_each_once() {
     assert_eq!(add_plugin_symbols(&mut session, &plugins), Ok(0), "the project has it already");
     assert_eq!(session.history.undo_steps(), steps + 1, "no empty step");
 }
+
+#[test]
+fn the_form_of_a_command_takes_the_page_and_the_selection() {
+    use openecraft_api::params::{optional, param, Kind};
+    let params = [
+        param("page", Kind::Str, ""),
+        param("id", Kind::Int, ""),
+        param("ids", Kind::Ids, ""),
+        optional("x", Kind::Num, ""),
+        // Optional ones keep their default, such as all pages.
+        optional("page", Kind::Str, ""),
+    ];
+    assert_eq!(prefill(&params, Some("=A1/3"), &[12]), ["=A1/3", "12", "12", "", ""]);
+    // Several items: no single id.
+    assert_eq!(prefill(&params, Some("3"), &[12, 14]), ["3", "", "12,14", "", ""]);
+    assert_eq!(prefill(&params, None, &[]), ["", "", "", "", ""]);
+    let args = form_args(&params, &prefill(&params, Some("3"), &[12, 14])).unwrap();
+    assert_eq!(args["ids"], serde_json::json!([12, 14]));
+}

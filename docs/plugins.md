@@ -4,7 +4,7 @@ OpenECraft is extended through the `openecraft-api` crate. A plugin adds
 
 | Extension | What it is | Editor | Command line / MCP |
 | --- | --- | --- | --- |
-| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters) and the command search | a command / tool of its own |
+| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters, whose required `page`, `id` and `ids` the page shown and its selection fill in; the properties of a symbol show its item id) and the command search | a command / tool of its own |
 | Check | adds issues to the project check | *Messages* pane | `check` |
 | Report | table generated from the project, or one that depends on the project (`reg.report_source(…)`), or a code step of report definitions (`reg.report_step(…)`) | *Reports* pane, report pages and report blocks | `report --kind <name>` |
 | Exporter | file generated from the project | *File › Export* | `export --format <name>` |
@@ -122,6 +122,17 @@ parameters as text and the characters the target accepts. `export` takes it as `
 (the other parameters given win); an exporter with `accepts` then gets those characters
 as the parameter `charset` (the JSON of `accepts`; `interchange::charset_of`) and writes
 its names in them instead of its own.
+
+The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
+`style` (a revision style of the project by its name; empty: the built-in one) and `since`
+(the revision the changes are marked since; empty: the last released one), the parameters
+`openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. An exporter of a Rust plugin
+that draws pages adds the two to its parameters and draws through `exporters::marked`, which
+gives it a copy of the project with that marking (`revision::set_marking`, which refuses a
+name the project does not have) and an analysis with the changes of the copy
+(`Analysis::with_changes`); without them it gets the project and the analysis as they are.
+The project and the screen never change. The additions are backwards compatible;
+`API_VERSION` is unchanged.
 
 `keywords` are further search terms of the report added last, not translated: the
 standards it follows and other names. The *Reports* pane, `list_reports` (`search`)
@@ -386,6 +397,8 @@ The number of a connection is on its definition points, `conn_defs[].number` (an
 
 The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on. The level of a terminal of a multi-level block is `pages[].symbols[].level` (2 to 9; missing: 1), and `block` the hidden ID of the terminal whose block it stands on (missing: none); `strips[].levels` is gone too and is turned into levels and blocks the same way.
 
+A revision keeps the whole project of its release in `revisions[].project` (without revisions and review), and a state of the project kept by hand is a revision with the `state` `checkpoint`, which locks no pages and takes no revision index (#1178). `baselines` is gone: a project a plugin answers with `baselines` has them turned into revisions. `API_VERSION` stays 2.
+
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
 it shows: `{"Report": "terminal_diagram"}` (a report by its name in `list_reports`,
@@ -424,15 +437,15 @@ A plugin in Rust says it with `.without_project()` after `reg.command(…)` and 
 
 `graphics` of a command, check, report, export or prompt of `describe` is `false` for one that reads no drawing
 (the `document`, `shapes`, `dimensions`, `images` and `ref_drawings` of a page): its requests then get `project`
-in the engineering form, every page without these five fields, also the pages of `revisions` and `baselines` and
+in the engineering form, every page without these five fields, also the pages of `revisions` and of their `project` and
 those parked by `model_options`, so that a project folder, which reads the drawing of a page only when it is needed,
 reads none for it. `"graphics": false` in `plugin.json` is the default of every entry of the plugin,
 also of its panes, report steps and report source, which have no `graphics` of their own; without either,
 an entry gets the whole project, as before. A page of the project a command answers with keeps the drawing of the
 page sent with its `id` (parked or not); a page answered under a new `id` is a new page and keeps none, while the page
-of the old `id` is deleted with its drawing. A revision or baseline answered stands for the one sent with its `name`
-(in their order where names repeat), else, when renamed, for the next one sent that no name took; its pages keep the
-drawings of that one's pages only. The pages of a revision or baseline the command adds keep those of the project.
+of the old `id` is deleted with its drawing. A revision answered stands for the one sent with its `name`
+(in their order where names repeat), else, when renamed, for the next one sent that no name took; its pages and those of its `project` keep the
+drawings of that one's pages only. The pages of a revision the command adds keep those of the project.
 With `"graphics": false` the command answers its pages without drawings, and a drawing answered for a page sent
 without one is an error, since it would replace a drawing the plugin never saw: every page is sent without one, so
 such a command cannot add a shape, dimension or image to a page that exists, even one with nothing drawn, only to a

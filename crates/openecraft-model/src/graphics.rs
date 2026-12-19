@@ -994,10 +994,13 @@ pub fn image_hit(img: &ImageItem, q: P) -> bool {
     r.contains(turn_about(r.center(), q, -img.angle))
 }
 
-/// The AutoCAD colour index nearest to a colour (1 … 255).
+/// The AutoCAD colour index nearest to a colour (1 … 255). A grey takes a grey index (black
+/// 7, the greys 8, 9 and 250 … 255), never a tinted shade of the hue wheel.
 pub fn aci_of(rgb: [u8; 3]) -> u8 {
     let d = |c: [u8; 3]| (0..3).map(|i| (c[i] as i32 - rgb[i] as i32).pow(2)).sum::<i32>();
-    (1..=255u8).min_by_key(|n| d(aci_rgb(*n))).unwrap_or(7)
+    let grey = |n: &u8| matches!(n, 7..=9 | 250..=255);
+    let neutral = rgb[0] == rgb[1] && rgb[1] == rgb[2];
+    (1..=255u8).filter(|n| !neutral || grey(n)).min_by_key(|n| d(aci_rgb(*n))).unwrap_or(7)
 }
 
 /// AutoCAD colour index 1 … 255 as RGB. The nine standard colours and the greys are the

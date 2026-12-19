@@ -358,20 +358,23 @@ impl Check<'_> {
         self.out.push(Finding { file: file.to_string(), line, problem, message });
     }
 
-    /// The records of revisions and baselines that name a snapshot (`storage::snapshots`) instead of
-    /// holding their pages or project, whose list the files do not have.
+    /// The records of revisions (and baselines of older layouts) that name a snapshot
+    /// (`storage::snapshots`) instead of holding their pages or project, whose list the files do not have.
     fn snapshots(&mut self) {
         let mut missing = Vec::new();
         for (&name, tree) in self.trees.iter() {
-            let held = match name {
-                "data/revisions.json" => "pages",
-                _ if name.starts_with("data/baselines") => "project",
+            // Revisions name the snapshots of their pages and projects, baselines of older layouts those of their projects.
+            let held: &[(&str, &str)] = match name {
+                "data/revisions.json" => &[("snapshot", "pages"), ("project_snapshot", "project")],
+                _ if name.starts_with("data/baselines") => &[("snapshot", "project")],
                 _ => continue,
             };
             let mut named = |record: &Node| {
-                let Some(id) = record.get("snapshot").and_then(Node::text) else { return };
-                if record.get(held).is_none() && !self.files.contains_key(&super::snapshots::list_path(id)) {
-                    missing.push((name, node_line(record, "snapshot"), id.to_string()));
+                for (key, field) in held {
+                    let Some(id) = record.get(key).and_then(Node::text) else { continue };
+                    if record.get(field).is_none() && !self.files.contains_key(&super::snapshots::list_path(id)) {
+                        missing.push((name, node_line(record, key), id.to_string()));
+                    }
                 }
             };
             match &tree.value {

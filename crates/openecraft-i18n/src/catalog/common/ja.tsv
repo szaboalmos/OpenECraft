@@ -123,6 +123,7 @@ Connection class {} already exists	接続クラス {} は既に存在します
 Connection point	接続ポイント
 Connection point {}	接続ポイント {}
 Connection points	接続ポイント
+Connection points: {}	接続ポイント: {}
 Connections	接続
 Connector	コネクター
 Contact voltage UB (V)	接触電圧 UB (V)
@@ -331,7 +332,7 @@ Last changed	最終変更
 Last changed by	最終変更者
 Layer	レイヤー
 Layers	レイヤー
-Leave out stored baselines and wiring marks	保存されたベースラインと配線マークを除外
+Leave out checkpoints, release projects and wiring marks	チェックポイント、リリースのプロジェクト、配線マークを除外
 Left	左
 Left side	左側
 Legal and privacy	法的情報とプライバシー
@@ -455,6 +456,7 @@ No protection {}	保護 {} がありません
 No protective measure of its own	独自の保護方式なし
 No report block named {}	{} という名前のレポートブロックはありません
 No report block {}	レポートブロック {} はありません
+No revision {}	リビジョン {} はありません
 No room named {}	{} という名前の部屋はありません
 No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
 No rule {}	ルール {} はありません

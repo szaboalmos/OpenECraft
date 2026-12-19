@@ -233,6 +233,20 @@ fn an_on_delay_contact_follows_after_the_time_setting() {
 }
 
 #[test]
+fn a_timer_coil_copied_into_the_project_is_still_a_timer() {
+    let mut k = relay_circuit("coil_on", "no", ["13", "14"]);
+    let coil = k.prj.pages[0].symbols.iter().find(|s| s.sym == "coil_on").unwrap().id;
+    crate::ops::copy_symbol_to_project(&mut k.prj, 0, &[coil]).unwrap();
+    let mut run = run_of(&k.prj);
+    let p1 = element(&run, "-P1");
+    run.operate(dev(&run, "-S1"), true);
+    run.advance(1.0);
+    assert!(!run.works(p1), "the plain contact waits for the timer");
+    run.advance(2.5);
+    assert!(run.works(p1));
+}
+
+#[test]
 fn an_off_delay_contact_stays_for_the_time_setting() {
     let k = relay_circuit("coil_off", "no_off", ["17", "18"]);
     let mut run = run_of(&k.prj);

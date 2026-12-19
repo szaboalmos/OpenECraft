@@ -786,12 +786,12 @@ impl App {
                     self.cmd_button(ui, c);
                 }
             }
-            // The definition of the placed symbol, in the symbol editor.
-            let edit_symbol = self.cmd_enabled(Cmd::EditSymbol);
-            if edit_symbol {
-                self.cmd_button(ui, Cmd::EditSymbol);
+            // The definition of the placed symbol, in the symbol editor; another symbol for it.
+            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
+            for c in &symbol {
+                self.cmd_button(ui, *c);
             }
-            if self.selected_tag().is_some() || edit_symbol {
+            if self.selected_tag().is_some() || !symbol.is_empty() {
                 ui.separator();
             }
             if self.cmd_enabled(Cmd::ExchangeConnectionEnds) {

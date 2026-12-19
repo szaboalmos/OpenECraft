@@ -213,8 +213,8 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   Zugriffsrechte werden nicht kopiert: Die Kopie wird in einer neuen Sitzung geöffnet
   und ein angemeldeter Benutzer verwaltet sie wie jedes Projekt, das er anlegt.
   Kommentare, Markierungen, Freigaben (mit ihren Unterschriften), Änderungsanträge,
-  veröffentlichte Revisionen und Baselines werden ausgelassen, sofern nicht *Auch
-  Revisionen, Baselines und Prüfvermerke kopieren* angehakt ist; die Freigebenden des
+  veröffentlichte Revisionen und Zwischenstände werden ausgelassen, sofern nicht *Auch
+  Revisionen, Zwischenstände und Prüfvermerke kopieren* angehakt ist; die Freigebenden des
   Freigabeablaufs bleiben wie alle Einstellungen. Der Server hält fest, wer die Kopie
   wann und von welchem Projekt und welcher Revision angelegt hat.
 - *Datei › Einstellungen › Beim Start* legt fest, was der Editor beim Start öffnet: die

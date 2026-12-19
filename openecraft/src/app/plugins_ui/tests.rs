@@ -107,3 +107,26 @@ fn move_marking_column_runs_as_a_step_in_the_session() {
     assert!(s.history.rev > rev);
     assert_eq!(s.prj.marking.schemes[0].columns, vec![Column::Text, Column::Material]);
 }
+
+#[test]
+fn a_command_started_from_the_plugin_commands_pane_takes_the_page_and_the_selection() {
+    use crate::dock::{Pane, ToolPane};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.closed = false;
+    app.session.page = app.session.prj.pages.iter().position(|p| !p.symbols.is_empty()).expect("a page with symbols");
+    let s = app.session.prj.pages[app.session.page].symbols[0].id;
+    app.editor.selection = [s].into_iter().collect();
+    let page = openecraft_core::structure::page_full_name(&app.session.prj.pages[app.session.page]);
+    let command = app.plugins.command("update_symbol").cloned().expect("update_symbol");
+    let filled = |app: &App| app.plugins_ui.command.as_ref().map(|(_, t)| (t[0].clone(), t[1].clone()));
+    // A click in the pane makes it the document in use (it sits in the centre beside the page).
+    app.active_doc = Pane::Tool(ToolPane::PluginCommands);
+    app.start_plugin_command(command.clone());
+    assert_eq!(filled(&app), Some((page, s.to_string())));
+    // Beside another view the page's selection is not the one worked in.
+    app.active_doc = Pane::LayoutView;
+    app.start_plugin_command(command);
+    assert_eq!(filled(&app), Some((String::new(), String::new())));
+}

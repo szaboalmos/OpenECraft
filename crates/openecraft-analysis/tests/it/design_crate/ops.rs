@@ -1589,3 +1589,48 @@ fn duplicates_merged_leave_one_automatic_number() {
     cleanup_wires(&mut prj.pages[0]);
     assert_eq!(prj.pages[0].conn_defs.iter().map(|c| (c.line, c.number.as_str())).collect::<Vec<_>>(), [(1, "1")]);
 }
+
+#[test]
+fn the_replacements_of_symbols_are_those_each_of_them_takes() {
+    let mut prj = Project::default();
+    for (id, sym, tag) in [(1, "coil", "-K1"), (2, "coil", "-K2"), (3, "pot_24", ""), (4, "intr", "")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(60. * id as f32, 180.), tag: tag.into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let keys = |ids: &[u64]| replacements(&prj, 0, ids).into_iter().map(|r| r.key).collect::<Vec<_>>();
+    let coils = keys(&[1, 2]);
+    assert!(coils.iter().any(|k| k == "coil_on") && !coils.iter().any(|k| k == "coil" || k == "pot" || k == "intr"));
+    assert_eq!(replacements(&prj, 0, &[1]).iter().find(|r| r.key == "coil_on").unwrap().pins, 2);
+    // A coil with a potential: they share no other kind; two kinds of their own share none.
+    assert!(keys(&[1, 3]).is_empty());
+    assert!(keys(&[3, 4]).is_empty());
+    // Of a potential, the other potentials; the one drawn only when another symbol is drawn too.
+    assert!(keys(&[3]).iter().all(|k| prj.symbol(k).unwrap().func == Func::Potential) && !keys(&[3]).contains(&"pot_24".to_string()));
+    assert!(keys(&[99]).is_empty());
+}
+
+#[test]
+fn a_symbol_copied_into_the_project_draws_the_symbols_at_their_scale() {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    prj.symbols.push(UserSymbol { key: "user:di".into(), name: "DI".into(), func: Func::Plc, plc_point: Some(openecraft_core::symbols::PlcPoint::DigitalInput),
+        pins: vec![UserPin { pos: p(0., -8.), label: String::new(), internal: false }], sort_key: "a".into(), ..Default::default() });
+    for (id, sym) in [(1, "coil"), (2, "coil"), (3, "user:di@0.5"), (4, "no")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), pos: p(60. * id as f32, 180.), tag: "-K1".into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let coil = copy_symbol_to_project(&mut prj, 0, &[1, 2]).unwrap();
+    let copy = prj.symbols.iter().find(|u| u.key == coil).unwrap();
+    assert_eq!((copy.name.as_str(), copy.class.is_empty()), ("Relay / contactor coil (copy)", false), "a class of its letter");
+    assert!(prj.pages[0].symbols[..2].iter().all(|s| s.sym == coil));
+    // A user symbol is copied as one of its own, at the scale it is drawn with.
+    let di = copy_symbol_to_project(&mut prj, 0, &[3]).unwrap();
+    let copy = prj.symbols.iter().find(|u| u.key == di).unwrap();
+    assert_eq!((copy.name.as_str(), copy.sort_key.as_str(), copy.func), ("DI (copy)", "", Func::Plc));
+    assert_eq!(prj.pages[0].symbols[2].sym, format!("{di}@0.5"));
+    let before = prj.clone();
+    assert!(copy_symbol_to_project(&mut prj, 0, &[1, 4]).is_err());
+    assert!(copy_symbol_to_project(&mut prj, 0, &[]).is_err());
+    assert!(copy_symbol_to_project(&mut prj, 0, &[99]).is_err());
+    assert_eq!(prj, before);
+}

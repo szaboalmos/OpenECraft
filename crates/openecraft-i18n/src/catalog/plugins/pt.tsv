@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Nome (padrão F1, F2, …)
 Name at least one page	Informe pelo menos uma página
 Name both the building and the roof, or neither for a freestanding PV array	Indique o edifício e o telhado, ou nenhum dos dois para um arranjo FV no solo
 Name in the list of templates	Nome na lista de modelos
+Name of a revision or checkpoint of the project to compare with instead	Nome de uma revisão ou ponto de verificação do projeto com que comparar em vez disso
 Name of a scenario of the project to play	Nome de um cenário do projeto a executar
 Name of the assembly	Nome do conjunto
 Name of the bar, e.g. L1 -Q1	Nome da barra, por exemplo, L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Nenhuma definição de função de projeto {}
 No reference drawing {}	Nenhum desenho de referência {}
 No region with id {}	Nenhuma região com o id {}
 No report definition named {}	Nenhuma definição de relatório com o nome {}
-No revision style {}	Nenhum estilo de revisão {}
 No routed item {}	Nenhum item roteado {}
 No routing path or reservation {}	Nenhum caminho de roteamento ou reserva {}
 No rule for {} and {}	Nenhuma regra para {} e {}

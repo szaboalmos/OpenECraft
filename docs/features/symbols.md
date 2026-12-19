@@ -55,6 +55,10 @@ grid, function such as main function, contact, terminal, PLC point), or copied f
 built-in symbol; they are stored in the project and exchanged as library files.
 **Edit symbol** in the right-click menu of a placed symbol, or *Master data › Symbols* for
 the selected one, opens the symbol editor on its definition: a change there shows on every placement of the symbol in the project.
+A built-in symbol is changed on a copy: **Copy symbol into project and edit** in the right-click menu copies it into the
+symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor
+(`copy_symbol_to_project`); they keep the function definition of the built-in symbol, so that checks, reports and
+the simulation treat them as before.
 **From image…** makes a symbol of a picture (PNG, JPEG) or an SVG drawing, named after
 the file: a picture becomes an image 40 mm wide at its aspect ratio, an SVG drawing its
 lines, shapes and texts; the top left corner is the insertion point, and the connection
@@ -82,8 +86,13 @@ A placed symbol of the library (an own or an imported EPLAN symbol) can be drawn
 or smaller: **Scale** in its properties (or `update_symbol` with `scale`, 0.1 to 10)
 scales its graphics and connection points, while its texts keep their size, so that
 imported symbols fit the drawing; the wires at its connection points follow.
-A placed symbol can be **replaced** by another symbol of the library (`update_symbol`
-with `symbol`; in the editor from the *Plugin commands* pane): its device tag,
+A placed symbol can be **replaced** by another symbol of the library: **Replace symbol…**
+in the right-click menu of the selected symbols, or the button beside the name in their
+properties, opens a picker with a preview of every symbol that fits, those of the same
+category first and, unless switched off, those with as many connection points; a
+search with `*` and `?` narrows it, a double click or Enter replaces, all selected
+symbols in one undo step (`update_symbol` with `symbol`, `list_symbol_replacements`
+lists the symbols that fit). Its device tag,
 designation (PLC address, terminal number), function text, connection point
 designations, placed properties and parts stay, and the wires at its connection points
 follow those of the new symbol in their order. A symbol of the library takes the scale

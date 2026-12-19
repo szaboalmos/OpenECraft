@@ -4,7 +4,7 @@ OpenECraft s'étend par la crate `openecraft-api`. Un plugin ajoute
 
 | Extension | Ce que c'est | Éditeur | Ligne de commande / MCP |
 | --- | --- | --- | --- |
-| Commande | fonction sur le projet avec des paramètres typés, renvoie du JSON | volet *Commandes de plugin* (onglet *Plugins* : chaque commande par plugin avec une recherche ; les favoris, dans l'ordre que leur donnent *Monter* / *Descendre* dans le volet, les commandes utilisées récemment et un menu par plugin externe sur l'onglet ; un formulaire pour les paramètres) et la recherche de commandes | une commande / un outil à part entière |
+| Commande | fonction sur le projet avec des paramètres typés, renvoie du JSON | volet *Commandes de plugin* (onglet *Plugins* : chaque commande par plugin avec une recherche ; les favoris, dans l'ordre que leur donnent *Monter* / *Descendre* dans le volet, les commandes utilisées récemment et un menu par plugin externe sur l'onglet ; un formulaire pour les paramètres, dont la page affichée et sa sélection remplissent les paramètres obligatoires `page`, `id` et `ids` ; les propriétés d'un symbole montrent son identifiant d'élément) et la recherche de commandes | une commande / un outil à part entière |
 | Contrôle | ajoute des messages au contrôle du projet | volet *Messages* | `check` |
 | Rapport | tableau généré à partir du projet, ou qui dépend du projet (`reg.report_source(…)`), ou une étape de code de définitions de rapport (`reg.report_step(…)`) | volet *Rapports*, pages de rapport et blocs de rapports | `report --kind <name>` |
 | Exportateur | fichier généré à partir du projet | *Fichier › Export* | `export --format <name>` |
@@ -129,6 +129,16 @@ valeurs de ses paramètres en texte et les caractères que la cible accepte. `ex
 prend comme `profile` (les autres paramètres donnés l'emportent) ; un exportateur avec
 `accepts` reçoit alors ces caractères comme paramètre `charset` (le JSON de `accepts` ;
 `interchange::charset_of`) et écrit ses noms avec eux au lieu des siens.
+
+Les exports de dessins PDF, SVG, HTML, DXF et DWG prennent leur propre marquage de révision :
+`style` (un style de révision du projet par son nom ; vide : le style intégré) et `since` (la
+révision depuis laquelle les modifications sont marquées ; vide : la dernière diffusée), les
+paramètres `openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. Un exportateur d'un
+plugin Rust qui dessine des pages ajoute les deux à ses paramètres et dessine par
+`exporters::marked`, qui lui donne une copie du projet avec ce marquage (`revision::set_marking`,
+qui refuse un nom que le projet n'a pas) et une analyse avec les modifications de la copie
+(`Analysis::with_changes`) ; sans eux, il reçoit le projet et l'analyse tels quels. Le projet et
+l'écran ne changent jamais. Les ajouts sont rétrocompatibles ; `API_VERSION` reste inchangée.
 
 Les `keywords` sont des termes de recherche supplémentaires du rapport ajouté en dernier,
 non traduits : les normes qu'il suit et d'autres noms. Le volet *Rapports*, `list_reports`
@@ -386,6 +396,8 @@ Le numéro d'une connexion est sur ses points de définition de liaison, `conn_d
 
 L'ordre des bornes d'un bornier et des broches d'un connecteur est sur leurs symboles, `pages[].symbols[].sort_key` (feuille de route 2.21) : une clé comme celles de `structures` ; un symbole sans clé se range par sa désignation parmi ceux qui en ont une. `strips[].order` et `plugs[].order` n'existent plus ; un projet par lequel répond un plugin écrit pour l'API 1 les voit changés en clés. `API_VERSION` vaut 2 à partir de ce changement. L'étage d'une borne d'un bloc à plusieurs étages est `pages[].symbols[].level` (2 à 9 ; absent : 1), et `block` l'identifiant caché de la borne sur le bloc de laquelle elle se trouve (absent : aucun) ; `strips[].levels` n'existe plus non plus et est changé de la même façon en étages et en blocs.
 
+Une révision garde le projet entier de sa diffusion dans `revisions[].project` (sans révisions ni revue), et un état du projet gardé à la main est une révision dont le `state` est `checkpoint`, qui ne verrouille aucune page et ne prend aucun indice de révision (#1178). `baselines` n'existe plus : un projet par lequel un plugin répond avec `baselines` les voit convertis en révisions. `API_VERSION` reste 2.
+
 Chaque page de `project` a un type `kind` : `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` ou `"Document"`, et pour une page qui montre quelque chose du projet, ce
 qu'elle montre : `{"Report": "terminal_diagram"}` (un rapport par son nom dans
@@ -428,16 +440,16 @@ modification ne se perde sans un mot. Un plugin en Rust le dit avec `.without_pr
 `graphics` d'une commande, d'une vérification, d'un rapport, d'un export ou d'un prompt de `describe` vaut `false`
 pour un élément qui ne lit aucun dessin (`document`, `shapes`, `dimensions`, `images` et `ref_drawings` d'une page) :
 ses requêtes reçoivent alors `project` sous la forme d'ingénierie, chaque page sans ces cinq champs, y compris les
-pages de `revisions` et `baselines` et celles mises de côté par `model_options`, si bien qu'un dossier de projet, qui
+pages de `revisions` et de leur `project` et celles mises de côté par `model_options`, si bien qu'un dossier de projet, qui
 ne lit le dessin d'une page que lorsqu'il en a besoin, n'en lit aucun pour lui. `"graphics": false` dans
 `plugin.json` est la valeur par défaut de chaque entrée du plugin, aussi de ses volets, étapes de rapport et source de
 rapports, qui n'ont pas de `graphics` propre ; sans l'un ni l'autre, une entrée reçoit le projet
 entier, comme avant. Une page du projet par lequel une commande répond garde le dessin de la page envoyée avec son
 `id` (mise de côté ou non) ; une page renvoyée sous un nouvel `id` est une nouvelle page et n'en garde aucun, tandis
-que la page de l'ancien `id` est supprimée avec son dessin. Une révision ou une baseline renvoyée tient lieu de celle
+que la page de l'ancien `id` est supprimée avec son dessin. Une révision renvoyée tient lieu de celle
 envoyée avec son `name` (dans leur ordre là où les noms se répètent), sinon, si elle a été renommée, de la suivante
-envoyée qu'aucun nom n'a prise ; ses pages ne gardent que les dessins des pages de celle-ci. Les pages d'une révision
-ou d'une baseline que la commande ajoute gardent ceux du projet. Avec `"graphics": false`, la commande renvoie ses
+envoyée qu'aucun nom n'a prise ; ses pages et celles de son `project` ne gardent que les dessins des pages de celle-ci. Les pages d'une révision
+que la commande ajoute gardent ceux du projet. Avec `"graphics": false`, la commande renvoie ses
 pages sans dessins, et un dessin renvoyé pour une page envoyée sans dessin est une erreur, car il remplacerait un
 dessin que le plugin n'a jamais vu : chaque page est envoyée sans dessin, donc une telle commande ne peut ajouter ni
 forme, ni cote, ni image à une page existante, même à une page sans rien de dessiné, seulement à une page qu'elle

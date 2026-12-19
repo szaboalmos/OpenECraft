@@ -286,18 +286,18 @@ fn random_identifiers_survive_every_store_form() {
 }
 
 #[test]
-fn a_snapshot_and_a_baseline_keep_the_old_text_after_a_rename_a_save_and_a_reload() {
+fn a_snapshot_and_the_project_of_a_release_keep_the_old_text_after_a_rename_a_save_and_a_reload() {
     let mut prj = structured();
     openecraft_core::revision::create(&mut prj, "A", "2026-01-01", "me", "first", false);
-    assert!(!prj.revisions.is_empty() && !prj.baselines.is_empty());
+    assert!(!prj.revisions.is_empty() && !prj.revisions[0].project.is_default());
     rename(&mut prj, Aspect::Function, "A1", "C1").unwrap();
     rename(&mut prj, Aspect::Location, "CAB1", "CAB9").unwrap();
     prj.normalize();
     let stored = stored(&prj);
-    // The released revision and the baseline do not name rows of the project.
+    // The released revision and its project do not name rows of the project.
     let snapshot = serde_json::to_string(&stored["revisions"]).unwrap();
     assert!(snapshot.contains("\"A1.P2\"") && !snapshot.contains("C1"), "{snapshot}");
-    let baseline = serde_json::to_string(&stored["baselines"]).unwrap();
+    let baseline = serde_json::to_string(&stored["revisions"][0]["project"]).unwrap();
     assert!(baseline.contains("\"A1.P2\"") && !baseline.contains("C1"));
     for text in [prj.to_json(), String::from_utf8(openecraft_core::storage::split(&prj).unwrap().values().flatten().copied().collect()).unwrap()] {
         assert!(!text.contains("\"id\": {") || text.contains("\"id\""));
@@ -306,13 +306,13 @@ fn a_snapshot_and_a_baseline_keep_the_old_text_after_a_rename_a_save_and_a_reloa
         assert_eq!(back.pages[0].function, "C1.P2");
         assert_eq!(back.revisions[0].pages.0[0].function, "A1.P2");
         assert_eq!(back.revisions[0].pages.0[0].location, "CAB1");
-        let old = &back.baselines[0].project.0;
+        let old = &back.revisions[0].project.0;
         assert_eq!(old.pages[0].function, "A1.P2");
         assert_eq!(old.pages[2].structure_boxes[0].structure.function, "A1.P2");
         assert!(back == prj);
     }
-    // The baseline has rows of its own: its pages are texts in the file.
-    let in_baseline = &stored["baselines"][0]["project"]["pages"][0]["function"];
+    // The project of the release has rows of its own: its pages are texts in the file.
+    let in_baseline = &stored["revisions"][0]["project"]["pages"][0]["function"];
     assert_eq!(in_baseline, "A1.P2");
 }
 
@@ -464,8 +464,8 @@ fn no_stand_in_survives_in_any_reading_path_and_none_can_be_forged() {
         let mut v = stored(&prj);
         v["pages"][0]["function"] = json!(text);
         v["pages"][0]["structure_boxes"] = json!([{"id": 9, "structure": {"function": text, "location": {"id": 1}}}]);
-        v["baselines"] = json!([{"name": "b", "project": {"pages": [{"id": 1, "function": {"id": 5}, "location": text}]}}]);
-        v["revisions"] = json!([{"name": "r", "pages": [{"id": 1, "function": {"id": 5}, "structure_boxes": [{"id": 1, "structure": {"function": {"id": 6}}}]}]}]);
+        let project = json!({"pages": [{"id": 1, "function": {"id": 5}, "location": text}]});
+        v["revisions"] = json!([{"name": "r", "pages": [{"id": 1, "function": {"id": 5}, "structure_boxes": [{"id": 1, "structure": {"function": {"id": 6}}}]}], "project": project}]);
         v
     };
     let nothing = |prj: &Project| {
@@ -483,7 +483,7 @@ fn no_stand_in_survives_in_any_reading_path_and_none_can_be_forged() {
         ] {
             nothing(&back);
             assert!(!back.pages[0].function.contains(mark));
-            assert!(back.baselines[0].project.0.pages[0].function.starts_with('?'));
+            assert!(back.revisions[0].project.0.pages[0].function.starts_with('?'));
             assert!(back.revisions[0].pages.0[0].function.starts_with('?'));
             assert!(back.revisions[0].pages.0[0].structure_boxes[0].structure.function.starts_with('?'));
         }
@@ -978,18 +978,18 @@ fn report_blocks_and_preplanning_are_written_by_row_and_read_as_texts() {
 }
 
 #[test]
-fn a_report_block_or_segment_of_a_baseline_or_read_alone_keeps_its_text() {
+fn a_report_block_or_segment_of_a_kept_project_or_read_alone_keeps_its_text() {
     let prj = structured();
-    // A project nested in a project (a baseline) has rows of its own.
+    // A project nested in a project (that of a release) has rows of its own.
     let mut with_baseline = prj.clone();
     openecraft_core::revision::create(&mut with_baseline, "A", "2026-01-01", "me", "first", false);
     rename(&mut with_baseline, Aspect::Function, "A1", "C1").unwrap();
     with_baseline.normalize();
     let v = stored(&with_baseline);
-    assert_eq!(v["baselines"][0]["project"]["report_blocks"][0]["function"], json!("A1.P2"));
-    assert_eq!(v["baselines"][0]["project"]["preplanning"]["segments"][0]["function"], json!("A1"));
+    assert_eq!(v["revisions"][0]["project"]["report_blocks"][0]["function"], json!("A1.P2"));
+    assert_eq!(v["revisions"][0]["project"]["preplanning"]["segments"][0]["function"], json!("A1"));
     let back = Project::from_json(&with_baseline.to_json()).unwrap();
-    assert_eq!(back.baselines[0].project.0.report_blocks[0].function, "A1.P2");
+    assert_eq!(back.revisions[0].project.0.report_blocks[0].function, "A1.P2");
     assert_eq!(back.report_blocks[0].function, "C1.P2");
     assert!(back == with_baseline);
     // Alone, a block with a row id is a stand-in that names it.
@@ -1044,7 +1044,7 @@ fn no_stand_in_survives_in_blocks_and_segments_in_any_reading_path() {
         v["preplanning"]["segments"][1]["location"] = json!({"id": 5});
         // A pattern of a work area is plain text: a mark in it is no stand-in for a row.
         v["structures"]["work_areas"] = json!([{"name": "w", "filter": {"function": text}}]);
-        v["baselines"] = json!([{"name": "b", "project": {"report_blocks": [{"name": "x", "function": {"id": 5}}], "preplanning": {"segments": [{"id": 1, "location": {"id": 6}}]}}}]);
+        v["revisions"] = json!([{"name": "r", "project": {"report_blocks": [{"name": "x", "function": {"id": 5}}], "preplanning": {"segments": [{"id": 1, "location": {"id": 6}}]}}}]);
         for back in [
             Project::from_json(&v.to_string()).unwrap(),
             Project::read_json(&v.to_string()).unwrap(),
@@ -1056,8 +1056,8 @@ fn no_stand_in_survives_in_blocks_and_segments_in_any_reading_path() {
             back.structures.work_areas.clear();
             assert!(!serde_json::to_string(&back).unwrap().contains("\\u0001"), "{text:?}");
             assert!(!back.report_blocks[0].function.contains(mark) && !back.preplanning.segments[0].function.contains(mark));
-            assert!(back.baselines[0].project.0.report_blocks[0].function.starts_with('?'));
-            assert!(back.baselines[0].project.0.preplanning.segments[0].location.starts_with('?'));
+            assert!(back.revisions[0].project.0.report_blocks[0].function.starts_with('?'));
+            assert!(back.revisions[0].project.0.preplanning.segments[0].location.starts_with('?'));
         }
     }
     // A text with the mark that has a row is written by id and read back without it.

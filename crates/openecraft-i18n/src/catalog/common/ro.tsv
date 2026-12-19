@@ -126,6 +126,7 @@ Connection class {} already exists	Clasa de conexiune {} există deja
 Connection point	Punct de conexiune
 Connection point {}	Punct de conexiune {}
 Connection points	Puncte de conexiune
+Connection points: {}	Puncte de conexiune: {}
 Connections	Conexiuni
 Connector	Conector
 Contact voltage UB (V)	Tensiune de atingere UB (V)
@@ -336,7 +337,7 @@ Last changed	Ultima modificare
 Last changed by	Ultima modificare de
 Layer	Strat
 Layers	Straturi
-Leave out stored baselines and wiring marks	Omiterea versiunilor de referință salvate și a marcajelor de cablare
+Leave out checkpoints, release projects and wiring marks	Omiterea punctelor de control, a proiectelor aprobărilor și a marcajelor de cablare
 Left	Stânga
 Left side	Partea stângă
 Legal and privacy	Informații legale și confidențialitate
@@ -460,6 +461,7 @@ No protection {}	Nicio protecție {}
 No protective measure of its own	Fără măsură de protecție proprie
 No report block named {}	Niciun bloc de raport cu numele {}
 No report block {}	Niciun bloc de raport {}
+No revision {}	Nicio revizie {}
 No room named {}	Nicio încăpere cu numele {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
 No rule {}	Nicio regulă {}

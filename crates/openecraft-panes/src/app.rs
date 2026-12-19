@@ -25,6 +25,7 @@ pub mod assistant_ui;
 pub mod backstage;
 pub mod cables_ui;
 pub mod cable_rename;
+pub mod replace_symbol;
 pub mod format_ui;
 pub mod released_ui;
 pub mod bug_report_ui;

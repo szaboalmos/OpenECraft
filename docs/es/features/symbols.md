@@ -67,6 +67,10 @@ guardan en el proyecto y se intercambian como archivos de biblioteca.
 en *Datos maestros › Símbolos* abre el editor de
 símbolos en su definición; un cambio en él vale para cada colocación del símbolo en el
 proyecto.
+Un símbolo integrado se cambia en una copia: **Copiar el símbolo al proyecto y editarlo** en el menú contextual lo copia en los
+símbolos del proyecto, dibuja los símbolos seleccionados con la copia y la abre en el editor de símbolos
+(`copy_symbol_to_project`); conservan la definición de función del símbolo integrado, de modo que las comprobaciones, los informes y
+la simulación los tratan como antes.
 **Desde imagen…** hace un símbolo de una imagen (PNG, JPEG) o de un dibujo SVG, con el
 nombre del archivo: una imagen se convierte en una imagen de 40 mm de ancho según su
 relación de aspecto, un dibujo SVG en sus líneas, formas y textos; la esquina superior
@@ -99,9 +103,14 @@ puede dibujar más grande o más pequeño: **Escala** en sus propiedades (o `upd
 con `scale`, de 0,1 a 10) escala sus gráficos y sus puntos de conexión, mientras que sus
 textos conservan su tamaño, para que los símbolos importados encajen en el dibujo; los
 hilos de sus puntos de conexión siguen.
-Un símbolo colocado se puede **sustituir** por otro símbolo de la biblioteca
-(`update_symbol` con `symbol`; en el editor desde el panel *Comandos de plugin*): su
-identificador del equipo, su designación (dirección de PLC, número de borne), su texto
+Un símbolo colocado se puede **sustituir** por otro símbolo de la biblioteca:
+**Reemplazar símbolo…** en el menú contextual de los símbolos seleccionados, o el botón
+junto al nombre en sus propiedades, abre un selector con una vista previa de cada símbolo
+que encaja, primero los de la misma categoría y, salvo que se desactive, los que tienen
+tantos puntos de conexión; una búsqueda con `*` y `?` lo acota, un doble clic o Intro
+reemplaza, todos los símbolos seleccionados en un solo paso de deshacer
+(`update_symbol` con `symbol`, `list_symbol_replacements` enumera los símbolos que
+encajan). Su identificador del equipo, su designación (dirección de PLC, número de borne), su texto
 de función, las designaciones de sus puntos de conexión, las propiedades colocadas y los
 artículos se mantienen, y los hilos de sus puntos de conexión siguen a los del nuevo
 símbolo en su orden. Un símbolo de la biblioteca toma la escala del anterior, salvo que

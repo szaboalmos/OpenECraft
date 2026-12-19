@@ -126,6 +126,7 @@ Connection class {} already exists	La classe di collegamento {} esiste già
 Connection point	Punto di connessione
 Connection point {}	Punto di connessione {}
 Connection points	Punti di connessione
+Connection points: {}	Punti di connessione: {}
 Connections	Collegamenti
 Connector	Connettore
 Contact voltage UB (V)	Tensione di contatto UB (V)
@@ -336,7 +337,7 @@ Last changed	Ultima modifica
 Last changed by	Ultima modifica di
 Layer	Livello
 Layers	Livelli
-Leave out stored baselines and wiring marks	Ometti le baseline salvate e i contrassegni di cablatura
+Leave out checkpoints, release projects and wiring marks	Ometti i punti di controllo, i progetti dei rilasci e i contrassegni di cablatura
 Left	Sinistra
 Left side	Lato sinistro
 Legal and privacy	Note legali e privacy
@@ -460,6 +461,7 @@ No protection {}	Nessuna protezione {}
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
 No report block {}	Nessun blocco di report {}
+No revision {}	Nessuna revisione {}
 No room named {}	Nessun locale denominato {}
 No routed wire {} – {}	Nessun conduttore instradato {} – {}
 No rule {}	Nessuna regola {}

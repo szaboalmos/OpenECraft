@@ -50,7 +50,6 @@ pub fn as_template(prj: &Project) -> Project {
         t.info.revision = first.name.clone();
     }
     t.revisions.clear();
-    t.baselines.clear();
     t.review = Default::default();
     t.inspection = Default::default();
     t.wiring_marks.clear();

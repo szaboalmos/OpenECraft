@@ -5,9 +5,9 @@ use crate::sample::demo_project;
 fn equal_projects_have_no_differences() {
     let prj = demo_project();
     assert!(diff(&prj, &prj.clone()).is_empty());
-    // Revisions, baselines and the review are not compared.
+    // Revisions, checkpoints and the review are not compared.
     let mut other = prj.clone();
-    add_baseline(&mut other, "B1", "", "", "");
+    crate::revision::add_checkpoint(&mut other, "B1", "", "", "").unwrap();
     crate::review::add_comment(&mut other, 0, crate::geom::p(0.0, 0.0), "anna", "", "x");
     assert!(diff(&prj, &other).is_empty());
 }
@@ -154,15 +154,16 @@ fn page_order() {
 }
 
 #[test]
-fn baselines_are_shared_and_serialized() {
+fn checkpoints_are_shared_and_serialized() {
     let mut prj = demo_project();
-    add_baseline(&mut prj, "B1", "2026-10-23", "anna", "before changes");
+    crate::revision::add_checkpoint(&mut prj, "B1", "2026-10-23", "anna", "before changes").unwrap();
     let copy = prj.clone();
-    assert!(Arc::ptr_eq(&copy.baselines[0].project.0, &prj.baselines[0].project.0));
+    assert!(Arc::ptr_eq(&copy.revisions[0].project.0, &prj.revisions[0].project.0));
     let json = serde_json::to_string(&prj).unwrap();
     let back: Project = serde_json::from_str(&json).unwrap();
     assert_eq!(back, prj);
-    assert!(back.baselines[0].project.0.baselines.is_empty());
+    assert!(back.revisions[0].project.0.revisions.is_empty());
+    prj.revisions.clear();
     // Comparing with a revision compares its pages.
     crate::revision::create(&mut prj, "A", "", "", "", false);
     prj.pages[0].description = "x".into();
@@ -291,8 +292,31 @@ fn a_data_only_change_of_a_device_is_listed_since_a_revision() {
     assert!(crate::revision::pending_since(&prj, 0).is_empty(), "no page changed");
     let found = since_revision(&prj, 0);
     assert!(found.iter().any(|c| c.object == "Device" && c.name == tag), "{found:?}");
-    // A revision whose release stored no project: its pages in the project of now, nothing else.
-    prj.baselines.clear();
-    assert!(release_baseline(&prj, 0).is_none() && since_revision(&prj, 0).is_empty());
+    // A revision released before #1178 keeps no project: its pages in the project of now, nothing else.
+    prj.revisions[0].project = Stored::default();
+    assert!(kept_project(&prj, 0).is_none() && since_revision(&prj, 0).is_empty());
     assert_eq!(at_revision(&prj, 0).unwrap().pages, *prj.revisions[0].pages.0);
+}
+
+/// #1178: a project file before it keeps the project of a release and a state saved by hand as
+/// baselines; read, they are the project of the revision and a checkpoint, and no baseline is
+/// written again.
+#[test]
+fn the_baselines_of_an_older_file_become_revisions() {
+    use crate::revision::State;
+    let mut prj = demo_project();
+    crate::revision::create(&mut prj, "A", "2026-10-23", "anna", "first", false);
+    let whole = prj.revisions[0].project.clone();
+    let mut v: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let project = v["revisions"][0].as_object_mut().unwrap().remove("project").unwrap();
+    let baseline = |name: &str, date: &str, description: &str| serde_json::json!({ "name": name, "date": date, "author": "anna", "description": description, "project": project });
+    v["baselines"] = serde_json::json!([baseline("Before", "2026-10-01", ""), baseline("Revision A", "2026-10-23", "first")]);
+    let back = Project::from_json(&v.to_string()).unwrap();
+    assert!(back.baselines.is_empty());
+    let kinds: Vec<(&str, State)> = back.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect();
+    assert_eq!(kinds, [("Before", State::Checkpoint), ("A", State::Released)]);
+    assert!(back.revisions.iter().all(|r| r.project == whole));
+    assert_eq!(back.revisions[0].pages.0.as_slice(), &*crate::properties::pages_with_rows(&whole.0));
+    assert_eq!(crate::revision::next_name(&back), "B");
+    assert!(!back.to_json().contains("\"baselines\""));
 }

@@ -209,8 +209,8 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   droits d'accès ne sont pas copiés : la copie est ouverte dans une nouvelle session et un
   utilisateur connecté la gère comme tout projet qu'il crée. Les commentaires, les
   annotations, les approbations (avec leurs signatures), les demandes de modification, les
-  révisions diffusées et les références sont laissés de côté, sauf si *Copier aussi les
-  révisions, les références et les notes de révision* est coché ; les approbateurs du flux
+  révisions diffusées et les points de contrôle sont laissés de côté, sauf si *Copier aussi les
+  révisions, les points de contrôle et les notes de révision* est coché ; les approbateurs du flux
   de diffusion restent, comme tous les paramètres. Le serveur consigne qui a créé la copie,
   quand, et à partir de quel projet et de quelle révision.
 - *Fichier › Paramètres › Au démarrage* décide de ce que l'éditeur ouvre à son démarrage :

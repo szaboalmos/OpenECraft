@@ -388,6 +388,11 @@ fn unpacking_refuses_entries_outside_the_folder_and_too_much() {
     assert!(!dir.join("evil.xml").exists());
     std::fs::write(&file, logo()).unwrap();
     assert!(unpack_to(&file, &dir.join("small"), 100).unwrap_err().contains("more than"));
+    // A ZIP archive larger than it may unpack to is not read into memory.
+    let mut zip = b"PK\x03\x04".to_vec();
+    zip.resize(200, 0);
+    std::fs::write(&file, zip).unwrap();
+    assert!(unpack_to(&file, &dir.join("zip"), 100).unwrap_err().contains("larger than"));
     std::fs::remove_dir_all(dir).unwrap();
 }
 

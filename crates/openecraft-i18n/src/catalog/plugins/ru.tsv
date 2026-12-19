@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Имя (по умолчанию F1, F2, …)
 Name at least one page	Укажите хотя бы один лист
 Name both the building and the roof, or neither for a freestanding PV array	Укажите и здание, и крышу или ни то ни другое для наземного фотоэлектрического поля
 Name in the list of templates	Имя в списке шаблонов
+Name of a revision or checkpoint of the project to compare with instead	Имя ревизии или контрольной точки проекта, с которой нужно сравнить вместо этого
 Name of a scenario of the project to play	Имя сценария проекта для воспроизведения
 Name of the assembly	Имя сборки
 Name of the bar, e.g. L1 -Q1	Имя шины, например L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Нет определения функции �
 No reference drawing {}	Нет опорного чертежа {}
 No region with id {}	Нет области с id {}
 No report definition named {}	Нет определения отчёта с именем {}
-No revision style {}	Нет стиля ревизии {}
 No routed item {}	Нет проложенного элемента {}
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
 No rule for {} and {}	Нет правила для {} и {}

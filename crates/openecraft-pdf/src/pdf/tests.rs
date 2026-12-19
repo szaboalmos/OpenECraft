@@ -344,7 +344,7 @@ fn with_document(pdfa: bool) -> String {
     let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
     *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
-    prj.baselines.push(Default::default());
+    openecraft_core::revision::add_checkpoint(&mut prj, "B", "", "", "").unwrap();
     export(&prj, Options { pdfa, layers: false, ..Default::default() })
 }
 

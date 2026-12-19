@@ -3033,16 +3033,13 @@ fn snapshot_files(fs: &Fs, manifest: &Path) -> BTreeSet<PathBuf> {
     walk(&**fs, &manifest.parent().unwrap().join("revisions/files")).into_iter().collect()
 }
 
-/// The revisions and baselines of two projects are the same.
+/// The revisions of two projects, with their projects, are the same.
 fn same_revisions(a: &Project, b: &Project) {
     assert_eq!(a.revisions.len(), b.revisions.len());
     for (a, b) in a.revisions.iter().zip(&b.revisions) {
-        assert!(a.pages == b.pages && (&a.name, &a.state, &a.description) == (&b.name, &b.state, &b.description), "revision {}", a.name);
+        assert!(a.pages == b.pages && a.project == b.project && (&a.name, &a.state, &a.description) == (&b.name, &b.state, &b.description), "revision {}", a.name);
     }
-    assert_eq!(a.baselines.len(), b.baselines.len());
-    for (a, b) in a.baselines.iter().zip(&b.baselines) {
-        assert!(a.project == b.project && a.name == b.name, "baseline {}", a.name);
-    }
+    assert!(a.baselines.is_empty() && b.baselines.is_empty());
 }
 
 #[test]
@@ -3076,16 +3073,15 @@ fn a_snapshot_read_back_equals_the_project_at_release() {
     ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
     let dir = manifest.parent().unwrap();
     let records = String::from_utf8(mem.read(&dir.join("data/revisions.json")).unwrap()).unwrap();
-    assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
+    assert!(records.contains("\"project_snapshot\"") && !records.contains("\"pages\""), "{records}");
     let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
     assert!(loaded.changed.is_empty(), "{:?}", loaded.changed);
     same_revisions(&loaded.project, &prj);
-    // The snapshot of the released revision, which is the one of its baseline, gives the files of
-    // the project at release.
-    let id = &loaded.project.revisions[0].snapshot;
+    // The snapshot of the released revision gives the files of the project at release.
+    let id = &loaded.project.revisions[0].project_snapshot;
     let files = snapshots::files(id, &|name| mem.read(&dir.join(name)).ok()).unwrap();
     let read = read_files(storage::INDEX, &files).unwrap();
-    assert_eq!(storage::split(&read).unwrap(), storage::split(&prj.baselines[0].project.0).unwrap());
+    assert_eq!(storage::split(&read).unwrap(), storage::split(&prj.revisions[0].project.0).unwrap());
 }
 
 #[test]
@@ -3095,11 +3091,17 @@ fn an_old_folder_converts_and_opens_with_the_same_revisions() {
     let dir = manifest.parent().unwrap();
     let prj = released_demo();
     ProjectFolder::create_at_in(&mem, &manifest, &prj).unwrap();
-    // The folder as layout 15 wrote it: the records hold the pages and the projects, no snapshots.
-    let split = storage::split(&prj).unwrap();
-    for (name, content) in split.iter().filter(|(name, _)| *name == "data/revisions.json" || name.starts_with("data/baselines/")) {
-        mem.write(&dir.join(name), content).unwrap();
-    }
+    // The folder as layout 15 wrote it: the records hold the pages and the projects, no
+    // snapshots; the project of the release in its baseline.
+    let mut old = prj.clone();
+    let whole = std::mem::take(&mut old.revisions[0].project);
+    let split = storage::split(&old).unwrap();
+    mem.write(&dir.join("data/revisions.json"), &split["data/revisions.json"]).unwrap();
+    let r = &prj.revisions[0];
+    let baseline = crate::model::compare::Baseline { name: format!("Revision {}", r.name), date: r.date.clone(), author: r.author.clone(), description: r.description.clone(), project: whole, ..Default::default() };
+    let path = dir.join(storage::list_path("data/baselines", &storage::file_stem(&baseline.name), true));
+    mem.create_dir_all(path.parent().unwrap()).unwrap();
+    mem.write(&path, &serde_json::to_vec(&baseline).unwrap()).unwrap();
     for path in walk(&*mem, &dir.join(snapshots::DIR)) {
         mem.remove_file(&path).unwrap();
     }
@@ -3115,7 +3117,9 @@ fn an_old_folder_converts_and_opens_with_the_same_revisions() {
     assert!(stale);
     store.commit(&store.changes(Some(&read), &next, stale).unwrap()).unwrap();
     let records = String::from_utf8(mem.read(&dir.join("data/revisions.json")).unwrap()).unwrap();
-    assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
+    assert!(records.contains("\"project_snapshot\"") && !records.contains("\"pages\""), "{records}");
+    // The baseline of the release went into its revision (#1178).
+    assert!(walk(&*mem, &dir.join("data/baselines")).is_empty());
     assert_eq!(ProjectFolder::open_in(&mem, &manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
     let reopened = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project;
     same_revisions(&reopened, &prj);
@@ -3148,12 +3152,13 @@ fn the_file_check_knows_the_snapshots() {
 }
 
 #[test]
-fn every_example_opens_with_the_revisions_and_baselines_it_was_saved_with() {
+fn every_example_opens_with_the_revisions_it_was_saved_with() {
     for example in crate::sample::EXAMPLES {
         let mem: Fs = fsys::MemoryFs::shared();
         let manifest = PathBuf::from(format!("/mem/snapshots/examples/{}/Plant.oecproj", example.key));
         let mut prj = (example.build)();
         crate::revision::create(&mut prj, "Z", "2026-12-18", "ann", "Release", false);
+        crate::revision::add_checkpoint(&mut prj, "Checkpoint", "2026-12-19", "ann", "").unwrap();
         ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
         let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
         assert!(loaded.changed.is_empty(), "{}: {:?}", example.key, loaded.changed);
@@ -3170,13 +3175,13 @@ fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
     let dir = manifest.parent().unwrap();
     let prj = released_demo();
     ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
-    // The records of the revisions and of the baselines.
+    // The records of the revisions.
     let records = || -> Vec<Vec<u8>> {
         let data = walk(&*mem, &dir.join("data"));
         data.iter().filter(|p| p.ends_with("revisions.json") || p.to_string_lossy().contains("baselines")).map(|p| mem.read(p).unwrap()).collect()
     };
     let before = records();
-    assert!(before.len() >= 2);
+    assert_eq!(before.len(), 1);
     let kept: Vec<(PathBuf, Vec<u8>)> = walk(&*mem, &dir.join(snapshots::DIR)).into_iter().map(|p| (p.clone(), mem.read(&p).unwrap())).collect();
     for (path, _) in &kept {
         mem.remove_file(path).unwrap();

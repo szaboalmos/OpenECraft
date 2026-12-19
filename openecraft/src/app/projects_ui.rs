@@ -552,7 +552,7 @@ impl App {
                 ui.end_row();
             });
             ui.checkbox(&mut st.pdf, tr("Add a PDF of all pages"));
-            ui.checkbox(&mut st.compact, tr("Leave out stored baselines and wiring marks"));
+            ui.checkbox(&mut st.compact, tr("Leave out checkpoints, release projects and wiring marks"));
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Download, tr("Archive project…")).clicked() {
                     action = Some(Action::Archive);

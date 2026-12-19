@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Navn (standard F1, F2, …)
 Name at least one page	Angiv mindst én side
 Name both the building and the roof, or neither for a freestanding PV array	Angiv både bygningen og taget, eller ingen af dem for et jordmonteret solcellefelt
 Name in the list of templates	Navn på listen over skabeloner
+Name of a revision or checkpoint of the project to compare with instead	Navn på en revision eller et kontrolpunkt i projektet, der i stedet skal sammenlignes med
 Name of a scenario of the project to play	Navnet på et scenarie i projektet, der skal afspilles
 Name of the assembly	Samlingens navn
 Name of the bar, e.g. L1 -Q1	Skinnens navn, f.eks. L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referencetegning {}
 No region with id {}	Intet område med id {}
 No report definition named {}	Ingen rapportdefinition med navnet {}
-No revision style {}	Ingen revisionsstil {}
 No routed item {}	Intet ført element {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
 No rule for {} and {}	Ingen regel for {} og {}

@@ -252,7 +252,7 @@ pub fn erp(prj: &Project, an: &Analysis) -> String {
 }
 
 pub fn pdm(prj: &Project, _: &Analysis) -> String {
-    let revisions: Vec<Value> = prj.revisions.iter().map(|r| json!({ "name": r.name, "date": r.date, "author": r.author, "description": r.description })).collect();
+    let revisions: Vec<Value> = prj.revisions.iter().filter(|r| r.is_revision()).map(|r| json!({ "name": r.name, "date": r.date, "author": r.author, "description": r.description })).collect();
     let v = json!({
         "format": "openecraft.pdm/1",
         "project": project(prj),

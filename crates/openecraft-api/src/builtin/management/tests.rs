@@ -64,14 +64,14 @@ fn the_management_reads_run_through_a_context_and_change_nothing() {
     let mut c = Chain::new(openecraft_core::sample::demo_project());
     c.prj.subprojects.children.push(Default::default());
     c.prj.subprojects.children[0].name = "Ctrl".into();
-    openecraft_core::compare::add_baseline(&mut c.prj, "B1", "", "", "");
+    openecraft_core::revision::add_checkpoint(&mut c.prj, "B1", "", "", "").unwrap();
     openecraft_core::revision::create(&mut c.prj, "A", "2026-12-18", "ann", "first", false);
     c.step("define_model_option", json!({ "name": "PLC", "description": "With PLC" }));
     let reads = [
         ("share_link", json!({ "editor": " https://example.org/editor/ " })),
         ("list_subprojects", json!({})),
         ("list_model_options", json!({})),
-        ("compare_projects", json!({ "baseline": "B1" })),
+        ("compare_projects", json!({ "revision": "B1" })),
         ("revision_changes", json!({ "revision": "A" })),
         ("verify_incoming", json!({ "baseline": "B1" })),
     ];
@@ -134,7 +134,7 @@ fn compare_projects_lists_the_changes_by_id_and_verify_incoming_changes_nothing(
     use crate::builtin::step_testing::setup;
     let (p, prj) = setup();
     let mut cur = prj.clone();
-    openecraft_core::compare::add_baseline(&mut cur, "B1", "", "", "");
+    openecraft_core::revision::add_checkpoint(&mut cur, "B1", "", "", "").unwrap();
     let tag = prj.devices.keys().find(|t| prj.device_id(t).is_some()).unwrap().clone();
     let device = prj.device_id(&tag).unwrap();
     openecraft_core::ops::rename_device(&mut cur, &tag, "-Q99");
@@ -152,7 +152,9 @@ fn compare_projects_lists_the_changes_by_id_and_verify_incoming_changes_nothing(
     let renamed = entries(&by_baseline, "Device", device);
     assert!(renamed.iter().all(|c| c["kind"] == "changed") && renamed.iter().any(|c| c["property"] == "Device tag" && c["old"] == tag && c["new"] == "-Q99"), "{renamed:?}");
     assert_eq!(entries(&by_baseline, "Cable", cable)[0]["kind"], "removed");
-    assert_eq!(by_baseline["baseline"], "B1");
+    assert_eq!((&by_baseline["revision"], &by_baseline["baseline"]), (&json!("B1"), &json!("B1")));
+    // `revision` names the same state as its former name `baseline`.
+    assert_eq!(run("compare_projects", json!({ "revision": "B1" })).unwrap(), by_baseline);
     // The same with the other project given whole.
     let by_file = run("compare_projects", json!({ "other": serde_json::to_value(&prj).unwrap() })).unwrap();
     assert_eq!(by_file["changes"], by_baseline["changes"]);

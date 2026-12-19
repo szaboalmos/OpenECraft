@@ -142,7 +142,7 @@ fn breaker(functions: &mut Vec<FunctionTemplate>) {
     }
     for i in (0..pins.len()).step_by(2) {
         let twice = pins.iter().filter(|p| **p == pins[i]).count() > 1;
-        if let Some(before) = pins[i + 1].parse::<u32>().ok().filter(|n| twice && n % 2 == 0).map(|n| (n - 1).to_string()) {
+        if let Some(before) = pins[i + 1].parse::<u32>().ok().filter(|n| twice && n % 2 == 0).and_then(|n| n.checked_sub(1)).map(|n| n.to_string()) {
             if !pins.contains(&before) {
                 pins[i] = before;
             }

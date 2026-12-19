@@ -91,7 +91,7 @@ pub static TOOLS: &[Tool] = &[
             param("path", Kind::Str, tr_const!("Archive file (.oecz)")),
             optional("comment", Kind::Str, tr_const!("Comment stored in the archive")),
             optional("pdf", Kind::Bool, tr_const!("Add a PDF of all pages")),
-            optional("compact", Kind::Bool, tr_const!("Leave out stored baselines and wiring marks")),
+            optional("compact", Kind::Bool, tr_const!("Leave out checkpoints, release projects and wiring marks")),
         ],
         needs_project: true,
         run: archive_project,

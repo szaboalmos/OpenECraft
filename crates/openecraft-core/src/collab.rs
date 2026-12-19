@@ -280,7 +280,6 @@ pub fn copy_of(source: &Project, info: Option<ProjectInfo>, records: bool) -> Pr
         prj.review = Default::default();
         prj.inspection = Default::default();
         prj.revisions.clear();
-        prj.baselines.clear();
     }
     prj
 }

@@ -1,0 +1,1 @@
+- **Revision marks per export:** the PDF, SVG, HTML, DXF and DWG exports take a revision style and a revision to mark the changes since of their own (parameters `style` and `since`, two choices in the export window), for that export only; the project and the screen keep theirs.

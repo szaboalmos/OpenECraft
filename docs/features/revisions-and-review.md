@@ -1,6 +1,6 @@
 # Revisions, review and change management
 
-Revisions with locked pages and marked changes, the approval workflow, baselines with compare and merge, comments and redlining, and change requests.
+Revisions with locked pages and marked changes, the approval workflow, checkpoints with compare and merge, comments and redlining, and change requests.
 
 ## Revisions
 
@@ -12,16 +12,19 @@ triangle and reported in the *revision overview*; changed items name the changed
 properties with old and new value (`Device tag: -K1 › -K2; Position`).
 
 The command `revision_changes` (command line, MCP, the Plugins tab) lists the changes since
-any revision, chosen by its name, not only since the last released one: the changed items of
-each page and, for a revision released by this version or a later one, the changed devices,
-terminal strips, plugs, cables, parts and settings, compared with the project its release
-stored.
+any revision or checkpoint, chosen by its name, not only since the last released revision: the
+changed items of each page and, for a revision that keeps the whole project (released by this
+version or a later one) and a checkpoint, the changed devices, terminal strips, plugs, cables,
+parts and settings, compared with that project.
 
 The *Revisions* pane chooses how the changes are marked: *Revision style* picks one of the
 project's revision styles (*Built-in style*: the revision triangle alone) and *Marks since* the
 revision the changes are marked since, from the list of revisions (*Last released revision* by
 default). The pages on screen, the revision overview and every export follow the choice; the
-command `set_revision_marking` sets both on the command line and in MCP.
+command `set_revision_marking` sets both on the command line and in MCP. An export can mark the
+changes otherwise without changing the project: the PDF, SVG, HTML, DXF and DWG exports take a
+*Revision style* and a *Marks since* of their own (parameters `style` and `since`; *As in the
+project* by default).
 
 A change that would edit released pages (renaming a device or cable, an identifier of the
 structure, a cell of a table, a symbol on a page, the letter codes) is not just refused: the
@@ -42,20 +45,24 @@ user, date and note) and released once approved. Pages changed in any way after 
 submission block the release until the revision is submitted again (earlier approvals
 become void).
 
-## Baselines and compare / merge
+## Checkpoints and compare / merge
 
-A baseline stores the whole project (pages, devices,
-parts, cables, panel layout, settings); releasing a revision stores one automatically.
-*Project data › Compare and baselines…* compares the project with a baseline, the pages of a
-revision or another project file: added / removed / changed pages (with the changed
-items), devices, parts, potentials, cables, harnesses, enclosures, terminal strips,
-plugs, PLC cards and settings sections. Selected differences are taken over.
+A released revision keeps the whole project as it was at its release (pages, devices, parts,
+cables, panel layout, settings). A checkpoint keeps it too without releasing anything: it is
+listed with the revisions, but locks no pages and takes no revision index.
+*Project data › Compare and checkpoints…* creates and deletes checkpoints and compares the
+project with a revision, a checkpoint or another project file: added / removed / changed pages
+(with the changed items), devices, parts, potentials, cables, harnesses, enclosures, terminal
+strips, plugs, PLC cards and settings sections. Selected differences are taken over. A project
+of an earlier version converts as it is opened: the baseline a release stored becomes the
+project of its revision, a baseline saved by hand a checkpoint.
 
-The commands `compare_projects` and `verify_incoming` (command line, MCP, the Plugins tab)
-list the changes object by object, by the id of each object: added, removed, changed and
+The commands `compare_projects` and `verify_incoming` (command line, MCP, the Plugins tab;
+the parameter `revision` names a revision or checkpoint, `baseline` is its former name) list
+the changes object by object, by the id of each object: added, removed, changed and
 moved, with every changed property and its old and new value; a renamed device is changed,
 not removed and added. `verify_incoming` verifies an incoming project against a reference
-(a baseline or another project) without changing either: its changes, the data check, the
+(a revision, a checkpoint or another project) without changing either: its changes, the data check, the
 check findings the reference does not have and the violated planning rules.
 
 ## Review: comments and redlining

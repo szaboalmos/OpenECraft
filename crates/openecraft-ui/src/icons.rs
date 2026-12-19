@@ -201,11 +201,12 @@ pub enum Icon {
     StepForward,
     Timing,
     Lighting,
+    ReplaceSymbol,
 }
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 188] = [
+    pub const ALL: [Icon; 189] = [
         Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -247,6 +248,7 @@ impl Icon {
         Icon::StepForward,
         Icon::Timing,
         Icon::Lighting,
+        Icon::ReplaceSymbol,
     ];
 
     /// The path of the icon (see the module documentation).
@@ -280,6 +282,7 @@ impl Icon {
             Icon::Pause => "R 4 3 2.5 10 ; R 9.5 3 2.5 10",
             Icon::StepForward => "F 3.5 3 10 8 3.5 13 ; M 12.5 3 12.5 13",
             Icon::Timing => "M 1.5 6.5 5 6.5 5 3 9.5 3 9.5 6.5 14.5 6.5 ; M 1.5 13 8 13 8 9.5 12 9.5 12 13 14.5 13",
+            Icon::ReplaceSymbol => "R 1.5 5 5 6 ; M 4 2 4 5 ; M 4 11 4 14 ; M 8.5 5 14 5 ; M 12 3 14 5 12 7 ; M 14 11 8.5 11 ; M 10.5 9 8.5 11 10.5 13",
             Icon::Lighting => "C 8 8 3 ; M 8 1.5 8 3.3 ; M 8 12.7 8 14.5 ; M 1.5 8 3.3 8 ; M 12.7 8 14.5 8 ; M 3.4 3.4 4.7 4.7 ; M 11.3 11.3 12.6 12.6 ; M 3.4 12.6 4.7 11.3 ; M 11.3 4.7 12.6 3.4",
             Icon::Help => "C 8 8 6.5 ; M 6 6.2 6 5.2 7 4.2 9 4.2 10 5.2 10 6.5 8 8 8 9.5 ; D 8 11.8 0.9",
             Icon::Quit => "M 9 2 3 2 3 14 9 14 ; M 7 8 14.5 8 ; M 12 5.5 14.5 8 12 10.5",

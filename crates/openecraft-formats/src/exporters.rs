@@ -2,7 +2,7 @@
 //! and the harnesses in 3D, SolidCraft among them) as registry entries ([`Exporter`]). [`builtin`] is the whole list of
 //! `openecraft_core::exporters::builtin` with them at their places in File › Export.
 
-use openecraft_core::exporters::{output, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGES, PAGE_OPT, ROOM};
+use openecraft_core::exporters::{marked, output, pages, text, with_harnesses, with_layout, HARNESSES, OUTPUT, PAGES, PAGE_OPT, REVISION_SINCE, REVISION_STYLE, ROOM};
 use openecraft_core::ext::{Export, Exporter, Registry};
 use openecraft_core::params::{optional, Args, Kind, Param};
 use openecraft_core::render::{lighting_report, Draw};
@@ -17,7 +17,8 @@ const ALL_SYMBOLS: Param = optional("all", Kind::Bool, tr_const!("All symbols of
 const REFERENCE: Param = optional("reference", Kind::Str, tr_const!("Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference"));
 const WITH_REFERENCE: Param = optional("with_reference", Kind::Bool, tr_const!("With the reference drawings themselves (with reference)"));
 const LAYERS: Param = optional("layers", Kind::Bool, tr_const!("Layers a viewer can switch (one per drawing layer or kind of line)"));
-
+
+
 /// What draws a sheet of the lighting report.
 type Sheet<'a> = Box<dyn Fn(&mut dyn Draw) + 'a>;
 
@@ -94,23 +95,30 @@ fn entries() -> Vec<Exporter> {
         with_harnesses(prj)?;
         openecraft_harness_formats::wire_machines::rittal(prj, an, a.str("harness"))
     }))
-    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT], text(|prj, an, a| {
+    .exporter_with("pdf", tr_const!("PDF document (bookmarks, linked cross references)"), "pdf", false, vec![PAGES, PDFA, LAYERS, OUTPUT, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
         let options = crate::pdf::Options { pdfa: a.flag("pdfa"), layers: a.flag("layers"), output: output(a)? };
-        Ok(crate::pdf::document_pages_with(prj, an, &openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?, options))
+        let pages = openecraft_core::page_select::parse(prj, a.str("pages").unwrap_or_default())?;
+        marked(prj, an, a, |prj, an| Ok(crate::pdf::document_pages_with(prj, an, &pages, options)))
     }))
-    .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, vec![PAGE_OPT, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE], text(|prj, an, a| {
+    .exporter_with("dxf", tr_const!("DXF drawing"), "dxf", false, vec![PAGE_OPT, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE], text(|prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
-        if let Some((page, id)) = in_reference(prj, a)? {
-            return crate::dwg::ascii_dxf(&crate::dwg::reference_drawing(prj, an, page, id, a.flag("with_reference"), blocks)?);
-        }
-        if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, &pages, blocks) } else { crate::dwg::pages_dxf_2004(prj, an, &pages, blocks) }
+        let reference = in_reference(prj, a)?;
+        marked(prj, an, a, |prj, an| {
+            if let Some((page, id)) = reference {
+                return crate::dwg::ascii_dxf(&crate::dwg::reference_drawing(prj, an, page, id, a.flag("with_reference"), blocks)?);
+            }
+            if a.flag("sheets") { crate::dwg::sheets_dxf(prj, an, &pages, blocks) } else { crate::dwg::pages_dxf_2004(prj, an, &pages, blocks) }
+        })
     }))
-    .exporter_with("dwg", tr_const!("DWG drawing"), "dwg", true, vec![PAGE_OPT, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE], |prj, an, a| {
+    .exporter_with("dwg", tr_const!("DWG drawing"), "dwg", true, vec![PAGE_OPT, SHEETS, EXPLODE, REFERENCE, WITH_REFERENCE, REVISION_STYLE, REVISION_SINCE], |prj, an, a| {
         let (pages, blocks) = (pages(prj, a)?, !a.flag("explode"));
-        if let Some((page, id)) = in_reference(prj, a)? {
-            return crate::dwg::reference_dwg(prj, an, page, id, a.flag("with_reference"), blocks).map(Export::Binary);
-        }
-        if a.flag("sheets") { crate::dwg::sheets_dwg(prj, an, &pages, blocks) } else { crate::dwg::pages_dwg_with(prj, an, &pages, blocks) }.map(Export::Binary)
+        let reference = in_reference(prj, a)?;
+        marked(prj, an, a, |prj, an| {
+            if let Some((page, id)) = reference {
+                return crate::dwg::reference_dwg(prj, an, page, id, a.flag("with_reference"), blocks).map(Export::Binary);
+            }
+            if a.flag("sheets") { crate::dwg::sheets_dwg(prj, an, &pages, blocks) } else { crate::dwg::pages_dwg_with(prj, an, &pages, blocks) }.map(Export::Binary)
+        })
     })
     .exporter_with("lighting_report_pdf", tr_const!("Lighting report: a page per room with the map of its illuminance (PDF)"), "pdf", false, vec![ROOM], text(|prj, _, a| {
         let sheets = lighting_report::sheets_of(prj, a.str("room"))?;

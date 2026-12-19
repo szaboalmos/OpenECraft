@@ -589,7 +589,7 @@ from template* starts from a built-in template (empty IEC 60204-1 project; machi
 with cover sheet, table of contents, structured schematic pages and report pages;
 distribution board with single-line overview, climate and short-circuit reports) or
 from any project file; *Save as project template…* writes the current project
-without revisions, baselines, review, wiring marks and accepted check messages.
+without revisions, checkpoints, review, wiring marks and accepted check messages.
 Command line: `new_project --template Machine` (or a file); `new_project --example
 <name>` starts from an [example project](../../README.md#example-projects).
 

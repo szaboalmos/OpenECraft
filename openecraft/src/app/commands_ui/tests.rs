@@ -797,3 +797,50 @@ fn edit_symbol_opens_the_symbol_editor_on_the_selected_symbol() {
     assert!(app.symed.fit_pending, "the symbol is shown whole");
     assert!(app.pane_shown(Pane::Tool(ToolPane::SymbolEditor)));
 }
+
+#[test]
+fn replace_symbol_opens_the_picker_and_replaces_the_selected_symbols() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let mut prj = Project::new_default();
+    let mut page = Page::new(prj.new_id(), "1", "", PageKind::Schematic);
+    for x in [60.0, 120.0] {
+        page.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: openecraft_core::geom::p(x, 100.0), tag: "-K1".into(), ..Default::default() });
+    }
+    let ids: Vec<u64> = page.symbols.iter().map(|s| s.id).collect();
+    prj.pages = vec![page];
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = 0;
+    assert!(!app.cmd_enabled(Cmd::ReplaceSymbol), "nothing selected");
+    app.editor.selection = ids.iter().copied().collect();
+    assert!(app.cmd_enabled(Cmd::ReplaceSymbol));
+    no_step(&mut app, "replace_symbol", |app| app.exec(&ctx, Cmd::ReplaceSymbol));
+    let picker = app.replace_symbol.take().expect("the picker is open");
+    assert_eq!(picker.ids, ids);
+    let (before, steps) = (snapshot(&app), app.session.history.undo_steps());
+    assert_eq!(replace_symbol::replace_step(&mut app.session, &app.plugins, &picker, "coil_on"), Ok(2));
+    assert!(app.session.prj.pages[0].symbols.iter().all(|s| s.sym == "coil_on" && s.tag == "-K1"));
+    assert_eq!(app.session.history.undo_steps(), steps + 1, "both in one undo step");
+    app.session.undo();
+    assert_eq!(snapshot(&app), before);
+}
+
+#[test]
+fn copy_symbol_to_project_copies_a_built_in_symbol_and_opens_the_copy() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 8, sym: "no".into(), tag: "-K1".into(), ..Default::default() });
+    let (mut app, ctx) = app_with(prj);
+    app.editor.selection = [7, 8].into();
+    assert!(!app.cmd_enabled(Cmd::CopySymbolToProject), "two symbols");
+    app.editor.selection = [7].into();
+    assert!(app.cmd_enabled(Cmd::CopySymbolToProject));
+    one_named_step(&mut app, "copy_symbol_to_project", |app| app.exec(&ctx, Cmd::CopySymbolToProject));
+    let key = app.session.prj.pages[0].symbols[0].sym.clone();
+    assert!(key.starts_with("user:"));
+    assert_eq!(app.symed.sel.as_deref(), Some(key.as_str()));
+    assert!(app.pane_shown(Pane::Tool(ToolPane::SymbolEditor)));
+    // A project symbol is edited, not copied.
+    assert!(!app.cmd_enabled(Cmd::CopySymbolToProject));
+    assert!(app.cmd_enabled(Cmd::EditSymbol));
+}

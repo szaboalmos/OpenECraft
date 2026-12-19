@@ -37,7 +37,8 @@ fn archive_contains_project_files_and_manifest() {
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
     *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
-    prj.baselines.push(Default::default());
+    crate::revision::create(&mut prj, "A", "2026-10-23", "anna", "", false);
+    crate::revision::add_checkpoint(&mut prj, "Before handover", "2026-10-24", "anna", "").unwrap();
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
     let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
@@ -57,7 +58,9 @@ fn archive_contains_project_files_and_manifest() {
     let (back, m2, conv) = restore(&bytes).unwrap();
     assert_eq!(m2, m);
     assert!(conv.message().is_none());
-    assert!(back.baselines.is_empty());
+    // Compact: the revisions stay, without the checkpoints and the projects of the releases.
+    assert_eq!(back.revisions.len(), 1);
+    assert!(back.revisions[0].project.is_default() && back.revisions[0].pages == prj.revisions[0].pages);
     assert_eq!(back.pages, prj.pages);
     let (again, _) = read_project(&bytes).unwrap();
     assert_eq!(again.pages.len(), prj.pages.len());
@@ -514,13 +517,13 @@ fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_
         let mut page = plain.pages[0].clone();
         page.conn_defs.push(point.clone());
         let parked = |item: options::Item| options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: page.id, index: 0, item, order: Vec::new() }], ..Default::default() };
-        let mut held: Vec<(&str, Project)> = ["page", "parked page", "parked point", "revision", "baseline", "page template"].into_iter().map(|at| (at, plain.clone())).collect();
+        let mut held: Vec<(&str, Project)> = ["page", "parked page", "parked point", "revision", "checkpoint", "page template"].into_iter().map(|at| (at, plain.clone())).collect();
         held[0].1.pages = vec![page.clone()];
         held[1].1.model_options.options.push(parked(options::Item::Page(Box::new(page.clone()))));
         held[2].1.model_options.options.push(parked(options::Item::ConnDef(point.clone())));
         held[3].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(vec![page.clone()])), ..Default::default() });
         let whole = Arc::new(held[0].1.clone());
-        held[4].1.baselines.push(compare::Baseline { name: "B1".into(), project: compare::Stored(whole), ..Default::default() });
+        held[4].1.revisions.push(revision::Revision { name: "B1".into(), state: revision::State::Checkpoint, project: compare::Stored(whole), ..Default::default() });
         let mut template = PageTemplate { name: "T".into(), ..Default::default() };
         template.content.conn_defs.push(point);
         held[5].1.page_templates.push(template);

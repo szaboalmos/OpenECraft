@@ -127,6 +127,7 @@ Connection class {} already exists	A(z) {} összeköttetési osztály már léte
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
+Connection points: {}	Csatlakozási pontok: {}
 Connections	Összeköttetések
 Connector	Csatlakozó
 Contact voltage UB (V)	Érintési feszültség UB (V)
@@ -339,7 +340,7 @@ Last changed	Utoljára módosítva
 Last changed by	Utoljára módosította
 Layer	Réteg
 Layers	Rétegek
-Leave out stored baselines and wiring marks	Az alapállapotok és huzalozási jelölések kihagyása
+Leave out checkpoints, release projects and wiring marks	Az ellenőrzőpontok, kiadási projektek és huzalozási jelölések kihagyása
 Left	Bal
 Left side	Bal oldal
 Legal and privacy	Jogi információk és adatvédelem
@@ -463,6 +464,7 @@ No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
+No revision {}	Nincs {} revízió
 No room named {}	Nincs {} nevű helyiség
 No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
 No rule {}	Nincs {} szabály

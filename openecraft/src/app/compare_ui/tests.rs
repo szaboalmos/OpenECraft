@@ -51,7 +51,7 @@ fn one_step<R>(session: &mut Session, f: impl FnOnce(&mut Session) -> R) -> R {
 }
 
 fn add(name: &str) -> Step {
-    Step::AddBaseline { name: name.into(), date: "2026-12-07".into(), author: "tester".into(), description: "first".into() }
+    Step::AddCheckpoint { name: name.into(), date: "2026-12-07".into(), author: "tester".into(), description: "first".into() }
 }
 
 #[test]
@@ -71,32 +71,33 @@ fn drawing_twice_writes_nothing() {
 }
 
 #[test]
-fn a_baseline_is_created_and_deleted_in_one_step_each() {
+fn a_checkpoint_is_created_and_deleted_in_one_step_each() {
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
     let mut st = CompareUi::default();
-    (st.baseline_name, st.baseline_description) = ("B1".into(), "first".into());
+    (st.checkpoint_name, st.checkpoint_description) = ("B1".into(), "first".into());
     let notice = one_step(&mut session, |s| compare_step(s, &mut st, add("B1"))).unwrap();
-    assert_eq!(notice, Some(tr_fmt!("Baseline {} created", "B1")));
-    let b = &session.prj.baselines[0];
+    assert_eq!(notice, Some(tr_fmt!("Checkpoint {} created", "B1")));
+    let b = &session.prj.revisions[0];
     assert_eq!((b.name.as_str(), b.date.as_str(), b.author.as_str(), b.description.as_str()), ("B1", "2026-12-07", "tester", "first"));
-    assert!(st.baseline_name.is_empty() && st.baseline_description.is_empty());
-    one_step(&mut session, |s| compare_step(s, &mut st, Step::DeleteBaseline(0, "B1".into(), "2026-12-07".into()))).unwrap();
-    assert!(session.prj.baselines.is_empty());
+    assert_eq!(b.state, openecraft_core::revision::State::Checkpoint);
+    assert!(st.checkpoint_name.is_empty() && st.checkpoint_description.is_empty());
+    one_step(&mut session, |s| compare_step(s, &mut st, Step::DeleteCheckpoint(0, "B1".into(), "2026-12-07".into()))).unwrap();
+    assert!(session.prj.revisions.is_empty());
 }
 
 #[test]
-fn a_refused_baseline_step_changes_nothing_and_keeps_the_fields() {
+fn a_refused_checkpoint_step_changes_nothing_and_keeps_the_fields() {
     let mut session = Session::new(openecraft_core::sample::demo_project(), None);
     let mut st = CompareUi::default();
     compare_step(&mut session, &mut st, add("B1")).unwrap();
-    (st.baseline_name, st.baseline_description) = (" ".into(), "first".into());
+    (st.checkpoint_name, st.checkpoint_description) = (" ".into(), "first".into());
     let (before, rev) = (project(&session), session.history.rev);
-    for step in [add(" "), Step::DeleteBaseline(0, "other".into(), "2026-12-07".into()), Step::DeleteBaseline(3, "B1".into(), "2026-12-07".into())] {
+    for step in [add(" "), add("B1"), Step::DeleteCheckpoint(0, "other".into(), "2026-12-07".into()), Step::DeleteCheckpoint(3, "B1".into(), "2026-12-07".into())] {
         assert!(compare_step(&mut session, &mut st, step).is_err());
         assert_eq!(project(&session), before);
         assert_eq!(session.history.rev, rev, "no step recorded");
     }
-    assert_eq!((st.baseline_name.as_str(), st.baseline_description.as_str()), (" ", "first"));
+    assert_eq!((st.checkpoint_name.as_str(), st.checkpoint_description.as_str()), (" ", "first"));
 }
 
 #[test]

@@ -667,7 +667,7 @@ aus Vorlage* beginnt mit einer mitgelieferten Vorlage (leeres Projekt nach IEC 6
 Maschine mit Deckblatt, Inhaltsverzeichnis, strukturierten Schaltplanseiten und
 Berichtsseiten; Verteiler mit einpoliger Übersicht, Klima- und Kurzschlussberichten) oder
 mit einer beliebigen Projektdatei; *Als Projektvorlage speichern…* schreibt das aktuelle
-Projekt ohne Revisionen, Baselines, Kommentare, Verdrahtungsmarkierungen und akzeptierte
+Projekt ohne Revisionen, Zwischenstände, Kommentare, Verdrahtungsmarkierungen und akzeptierte
 Prüfmeldungen.
 Befehlszeile: `new_project --template Machine` (oder eine Datei); `new_project --example
 <name>` beginnt mit einem [Beispielprojekt](../../../README.md#example-projects).

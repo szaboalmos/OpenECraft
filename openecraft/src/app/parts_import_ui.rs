@@ -8,14 +8,14 @@ use openecraft_edz::master_data::{Found, MasterData};
 pub(crate) const MASTER_DATA_KEY: &str = "eplan_master_data";
 
 impl App {
-    /// The EPLAN master data folder, when one is chosen.
+    /// The EPLAN master data folder, when one is chosen; without waiting for an import that reads it.
     pub(super) fn master_data_dir(&self) -> Option<std::path::PathBuf> {
-        self.master_data.as_ref().and_then(|m| m.lock().ok().map(|m| m.dir().to_path_buf()))
+        self.master_data.as_ref().map(|(dir, _)| dir.clone())
     }
 
     /// Uses `dir` as the EPLAN master data folder (none: no folder).
     pub(super) fn set_master_data(&mut self, dir: Option<std::path::PathBuf>) {
-        self.master_data = dir.map(|d| std::sync::Arc::new(std::sync::Mutex::new(MasterData::new(d))));
+        self.master_data = dir.map(|d| (d.clone(), std::sync::Arc::new(std::sync::Mutex::new(MasterData::new(d)))));
     }
 
     /// Asks for the EPLAN master data folder (`choose`), or stops using one.
@@ -37,7 +37,7 @@ impl App {
         if wanted.is_empty() {
             return None;
         }
-        let mut master = self.master_data.as_ref()?.lock().ok()?;
+        let mut master = self.master_data.as_ref()?.1.lock().ok()?;
         Some(master.definitions(&wanted).unwrap_or_else(|error| Found { error: Some(error), ..Found::default() }))
     }
 
@@ -68,7 +68,8 @@ impl App {
         let (window, esc) = self.dialogs.window(ctx, tr("Parts import"), "parts_import", None);
         let mut open = true;
         let mut chosen = Chosen::Nothing;
-        let dir = self.master_data.as_ref().and_then(|m| m.lock().ok().map(|m| m.dir().to_path_buf()));
+        // The field, not `master_data_dir`: `import` borrows `self.parts_import`.
+        let dir = self.master_data.as_ref().map(|(dir, _)| dir.clone());
         let folder = openecraft_ui::io::has_file_system().then_some(dir.as_deref());
         window.open(&mut open).default_width(520.0).show(ctx, |ui| chosen = form(ui, import, folder));
         match chosen {

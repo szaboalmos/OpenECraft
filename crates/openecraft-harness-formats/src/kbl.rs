@@ -720,7 +720,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         hx = hx.k(num("Mass_information", mass, GRAM));
     }
     hx = hx.k(t("External_references", "ER1"));
-    for (i, r) in prj.revisions.iter().enumerate() {
+    for (i, r) in prj.revisions.iter().filter(|r| r.is_revision()).enumerate() {
         hx = hx.k(cid("Change", format!("CHG{}", i + 1)).k(t("Id", r.name.as_str())).opt("Description", &r.description).opt("Change_date", &r.date).k(t("Responsible_designer", r.author.as_str())).k(t("Designer_department", prj.info.company.as_str())));
     }
     hx = hx

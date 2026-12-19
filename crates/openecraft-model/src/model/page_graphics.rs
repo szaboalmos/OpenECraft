@@ -980,10 +980,10 @@ impl RecentPages {
 impl super::Project {
     /// For a project an external plugin answered with, `sent` the project it was sent as:
     /// [`Page::keep_drawing_of`] of every page, those parked by model options and those of
-    /// revisions and baselines too, matched with the page sent by id (pages and parked pages
-    /// across both, in their order where ids repeat; the pages of a revision or baseline with
+    /// revisions and their projects too, matched with the page sent by id (pages and parked pages
+    /// across both, in their order where ids repeat; the pages of a revision or its project with
     /// those of the one sent it is paired with ([`pairs`]), only those, and the pages of a new
-    /// one with the pages sent). Revisions and baselines that
+    /// one with the pages sent). Revisions and projects that
     /// stay as sent share theirs again. Loads nothing. In the engineering form an answered page
     /// with a drawing of its own whose page was sent without one is an error: the name of the page.
     pub fn keep_drawings_of(&mut self, sent: &super::Project, engineering: bool) -> Result<(), String> {
@@ -1059,9 +1059,10 @@ fn keep_in(prj: &mut super::Project, sent: &super::Project, outer: &Pool<'_>, en
         }
     }
     let both = Pool::of(live(sent).chain(outer.0.values().flatten().copied()));
-    let paired = pairs(prj.baselines.iter().map(|b| b.name.as_str()), sent.baselines.iter().map(|b| b.name.as_str()));
-    for (b, was) in prj.baselines.iter_mut().zip(paired) {
-        let was = was.map(|i| &sent.baselines[i]);
+    // The project of a revision (#1178) is matched like a project of its own.
+    let paired = pairs(prj.revisions.iter().map(|r| r.name.as_str()), sent.revisions.iter().map(|r| r.name.as_str()));
+    for (b, was) in prj.revisions.iter_mut().zip(paired).filter(|(r, _)| !r.project.is_default()) {
+        let was = was.map(|i| &sent.revisions[i]);
         let empty;
         let (from, around) = match was {
             Some(w) => (&*w.project.0, &Pool::default()),
@@ -1078,7 +1079,7 @@ fn keep_in(prj: &mut super::Project, sent: &super::Project, outer: &Pool<'_>, en
     Ok(())
 }
 
-/// For every revision or baseline answered, the index of the one sent it stands for: the next
+/// For every revision answered, the index of the one sent it stands for: the next
 /// one sent of its name not yet taken, else (renamed) the next one sent not taken by name; none
 /// for one the plugin added. Names repeat, so a name alone does not say which one it is.
 fn pairs<'a>(answered: impl Iterator<Item = &'a str>, sent: impl Iterator<Item = &'a str>) -> Vec<Option<usize>> {

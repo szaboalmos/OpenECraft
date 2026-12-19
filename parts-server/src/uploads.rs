@@ -235,6 +235,39 @@ impl Uploads {
     }
 }
 
+/// The file of an upload while it arrives. Dropped before [`Arriving::keep`] (the upload
+/// failed, or the request was dropped because its client went away), it removes the file
+/// and fails the job that is still uploading.
+pub struct Arriving {
+    uploads: Arc<Uploads>,
+    id: u64,
+    path: PathBuf,
+    kept: bool,
+}
+
+impl Arriving {
+    pub fn new(uploads: Arc<Uploads>, id: u64, path: PathBuf) -> Arriving {
+        Arriving { uploads, id, path, kept: false }
+    }
+
+    /// The file arrived whole: it stays for its import.
+    pub fn keep(mut self) {
+        self.kept = true;
+    }
+}
+
+impl Drop for Arriving {
+    fn drop(&mut self) {
+        if self.kept {
+            return;
+        }
+        let _ = std::fs::remove_file(&self.path);
+        if self.uploads.job(self.id).is_some_and(|j| j.state == JobState::Uploading) {
+            self.uploads.failed(self.id, "the upload broke off");
+        }
+    }
+}
+
 /// The command that imports `path` into the server of `config` with `token` and the symbol
 /// library exports `libraries`: the token in the environment, where other users of the
 /// machine do not see it.

@@ -30,8 +30,10 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// read without their pages and projects; 12 those of the revision styles (folder layout 17), which
 /// version 11 would read without them; 13 the released revisions naming the snapshot of the
 /// whole project at release (folder layout 18), whose pages version 12 would read without their
-/// property rows.
-pub const ARCHIVE_VERSION: u32 = 13;
+/// property rows; 14 the
+/// revisions keeping the whole project, the baselines gone (folder layout 19, #1178), which
+/// version 13 would read without their projects and checkpoints.
+pub const ARCHIVE_VERSION: u32 = 14;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -53,7 +55,7 @@ pub struct ArchiveOptions {
     /// Adds a PDF of all pages, written by this function (`openecraft_pdf::pdf::document_with`;
     /// core draws no PDF itself).
     pub pdf: Option<PdfWriter>,
-    /// Leaves out stored baselines and wiring marks.
+    /// Leaves out the checkpoints, the projects the releases keep and the wiring marks.
     pub compact: bool,
 }
 
@@ -307,7 +309,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
     prj.sync_device_ids();
     prj.format = prj.file_format();
     if opts.compact {
-        prj.baselines.clear();
+        prj.leave_out_kept_states();
         prj.wiring_marks.clear();
     }
     let mut zip = ZipWriter::new(&opts.date);

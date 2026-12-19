@@ -1,8 +1,8 @@
-//! Compare window: the changes of the project from a baseline, a revision or another
+//! Compare window: the changes of the project from a revision, a checkpoint or another
 //! project file, one row per object with its changed properties (`compare::changes`,
 //! objects paired by id, so a renamed device is changed); selected rows are taken over.
 //! The comparison runs as a job beside the window, one kind of object after the other,
-//! and can be stopped. Baselines are created and deleted here.
+//! and can be stopped. Checkpoints are created and deleted here.
 
 use openecraft_ui::icons::{self, Icon};
 use super::edit_copy;
@@ -42,8 +42,8 @@ pub struct CompareUi {
     layout: Option<Vec<(At, Vec<Item>)>>,
     /// The differences ticked, by the element: a tick follows its difference when the differences are found again.
     pub checked: BTreeSet<Item>,
-    pub baseline_name: String,
-    pub baseline_description: String,
+    pub checkpoint_name: String,
+    pub checkpoint_description: String,
 }
 
 impl CompareUi {
@@ -306,7 +306,7 @@ pub fn take_text(k: ChangeKind) -> &'static str {
 /// What the pane asks of the app after drawing.
 #[derive(Default, Debug, PartialEq)]
 pub struct CompareOut {
-    /// Message about a baseline or a take-over.
+    /// Message about a checkpoint or a take-over.
     pub notice: Option<String>,
     /// Ask for a project file to compare with.
     pub open_file: bool,
@@ -319,15 +319,15 @@ pub struct CompareOut {
 /// A click of the pane: one undo step each.
 #[derive(Debug, PartialEq)]
 pub enum Step {
-    /// A baseline of the name, the date, the author and the description.
-    AddBaseline { name: String, date: String, author: String, description: String },
-    /// Deletes the baseline of the row, the name and the date.
-    DeleteBaseline(usize, String, String),
+    /// A checkpoint of the name, the date, the author and the description.
+    AddCheckpoint { name: String, date: String, author: String, description: String },
+    /// Deletes the checkpoint of the revision index, the name and the date.
+    DeleteCheckpoint(usize, String, String),
     /// Takes the items over from the source; the number is the revision of the history the differences were found at.
     TakeOver(u64, Vec<Item>),
 }
 
-/// Draws the pane; `user` is the author of a new baseline.
+/// Draws the pane; `user` is the author of a new checkpoint.
 #[allow(clippy::too_many_lines)]
 pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &mut egui::Ui) -> CompareOut {
     st.update(&session.prj, session.history.rev);
@@ -343,16 +343,14 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                 let shown = current_name.clone().unwrap_or_else(|| tr("(choose)").to_string());
                 let combo_w = (ui.available_width() - 180.0).clamp(140.0, 260.0);
                 egui::ComboBox::from_id_salt("compare_source").selected_text(shown).width(combo_w).show_ui(ui, |ui| {
-                    for (i, b) in session.prj.baselines.iter().enumerate() {
-                        let label = tr_fmt!("Baseline {}", b.name);
-                        if ui.selectable_label(current_name.as_deref() == Some(label.as_str()), tr_fmt!("Baseline {} {}", b.name, b.date)).clicked() {
-                            source = Some((label, Some(i), None));
-                        }
-                    }
                     for (i, r) in session.prj.revisions.iter().enumerate() {
-                        let label = tr_fmt!("Pages of revision {}", r.name);
-                        if ui.selectable_label(current_name.as_deref() == Some(label.as_str()), &label).clicked() {
-                            source = Some((label, None, Some(i)));
+                        let label = match (r.is_revision(), r.project.is_default()) {
+                            (false, _) => tr_fmt!("Checkpoint {}", r.name),
+                            (true, false) => tr_fmt!("Revision {}", r.name),
+                            (true, true) => tr_fmt!("Pages of revision {}", r.name),
+                        };
+                        if ui.selectable_label(current_name.as_deref() == Some(label.as_str()), format!("{label} {}", r.date)).clicked() {
+                            source = Some((label, i));
                         }
                     }
                 });
@@ -362,39 +360,40 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             });
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
-            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Baselines ({})", session.prj.baselines.len())).strong()).id_salt("baselines").show(ui, |ui| {
-                ui.weak(tr("A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one."));
-                egui::ScrollArea::horizontal().id_salt("baseline_list_scroll").auto_shrink([false, true]).show(ui, |ui| {
-                    egui::Grid::new("baseline_list").striped(true).num_columns(5).spacing([10.0, 4.0]).show(ui, |ui| {
+            let checkpoints: Vec<(usize, &openecraft_core::revision::Revision)> = session.prj.revisions.iter().enumerate().filter(|(_, r)| !r.is_revision()).collect();
+            egui::CollapsingHeader::new(RichText::new(tr_fmt!("Checkpoints ({})", checkpoints.len())).strong()).id_salt("checkpoints").show(ui, |ui| {
+                ui.weak(tr("A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too."));
+                egui::ScrollArea::horizontal().id_salt("checkpoint_list_scroll").auto_shrink([false, true]).show(ui, |ui| {
+                    egui::Grid::new("checkpoint_list").striped(true).num_columns(5).spacing([10.0, 4.0]).show(ui, |ui| {
                         for h in [tr("Name"), tr("Date"), tr("Author"), tr("Description"), ""] {
                             ui.label(RichText::new(h).strong());
                         }
                         ui.end_row();
-                        for (i, b) in session.prj.baselines.iter().enumerate() {
-                            ui.label(&b.name);
-                            ui.label(&b.date);
-                            ui.label(&b.author);
-                            ui.label(&b.description);
+                        for (i, r) in &checkpoints {
+                            ui.label(&r.name);
+                            ui.label(&r.date);
+                            ui.label(&r.author);
+                            ui.label(&r.description);
                             if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                                steps.push(Step::DeleteBaseline(i, b.name.clone(), b.date.clone()));
+                                steps.push(Step::DeleteCheckpoint(*i, r.name.clone(), r.date.clone()));
                             }
                             ui.end_row();
                         }
                     });
                 });
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut st.baseline_name).hint_text(tr("Name")).desired_width(120.0));
-                    ui.add(egui::TextEdit::singleline(&mut st.baseline_description).hint_text(tr("Description")).desired_width(200.0));
-                    if ui.add_enabled(!st.baseline_name.trim().is_empty(), egui::Button::new(tr("Create baseline"))).clicked() {
-                        let (name, description) = (st.baseline_name.trim().to_string(), st.baseline_description.trim().to_string());
-                        steps.push(Step::AddBaseline { name, date: openecraft_ui::io::today(), author: user.to_string(), description });
+                    ui.add(egui::TextEdit::singleline(&mut st.checkpoint_name).hint_text(tr("Name")).desired_width(120.0));
+                    ui.add(egui::TextEdit::singleline(&mut st.checkpoint_description).hint_text(tr("Description")).desired_width(200.0));
+                    if ui.add_enabled(!st.checkpoint_name.trim().is_empty(), egui::Button::new(tr("Create checkpoint"))).clicked() {
+                        let (name, description) = (st.checkpoint_name.trim().to_string(), st.checkpoint_description.trim().to_string());
+                        steps.push(Step::AddCheckpoint { name, date: openecraft_ui::io::today(), author: user.to_string(), description });
                     }
                 });
             });
         });
         ui.add_space(6.0);
         let Some((name, _)) = &st.source else {
-            ui.weak(tr("Choose a baseline, a revision or a project file to compare the project with."));
+            ui.weak(tr("Choose a revision, a checkpoint or a project file to compare the project with."));
             return;
         };
         let name = name.clone();
@@ -501,13 +500,9 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             }
         }
     });
-    if let Some((name, baseline, rev)) = source {
-        let prj = match (baseline, rev) {
-            (Some(i), _) => session.prj.baselines[i].project.0.as_ref().clone(),
-            // The project of its release when that stored one, otherwise its pages in the project of now.
-            (_, Some(i)) => compare::at_revision(&session.prj, i).map(|p| (*p).clone()).unwrap_or_default(),
-            _ => return CompareOut::default(),
-        };
+    if let Some((name, i)) = source {
+        // The project the revision keeps, otherwise its pages in the project of now.
+        let prj = compare::at_revision(&session.prj, i).map(|p| (*p).clone()).unwrap_or_default();
         st.set_source(name, prj);
     }
     let mut out = CompareOut { open_file, jump, ..Default::default() };
@@ -520,28 +515,22 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
     out
 }
 
-/// Runs the click `step` as one undo step named like the click did before (`add_baseline`, `delete_baseline`,
-/// `take_over_differences`); gives the message of a baseline created or of a take-over. A step whose row changed
+/// Runs the click `step` as one undo step (`add_checkpoint`, `delete_checkpoint`,
+/// `take_over_differences`); gives the message of a checkpoint created or of a take-over. A step whose row changed
 /// meanwhile is refused with the reason and changes nothing; the pane keeps its fields and ticks then.
 pub fn compare_step(session: &mut Session, st: &mut CompareUi, step: Step) -> Result<Option<String>, String> {
     match step {
-        Step::AddBaseline { name, date, author, description } => {
-            if name.trim().is_empty() {
-                return Err(tr("A baseline needs a name").to_string());
-            }
-            edit_copy(session, "add_baseline", |prj| {
-                compare::add_baseline(prj, &name, &date, &author, &description);
-                Ok(())
-            })?;
-            st.baseline_name.clear();
-            st.baseline_description.clear();
-            Ok(Some(tr_fmt!("Baseline {} created", name)))
+        Step::AddCheckpoint { name, date, author, description } => {
+            edit_copy(session, "add_checkpoint", |prj| openecraft_core::revision::add_checkpoint(prj, &name, &date, &author, &description))?;
+            st.checkpoint_name.clear();
+            st.checkpoint_description.clear();
+            Ok(Some(tr_fmt!("Checkpoint {} created", name.trim())))
         }
-        Step::DeleteBaseline(i, name, date) => edit_copy(session, "delete_baseline", |prj| {
-            if !prj.baselines.get(i).is_some_and(|b| b.name == name && b.date == date) {
-                return Err(tr("The baselines changed meanwhile").to_string());
+        Step::DeleteCheckpoint(i, name, date) => edit_copy(session, "delete_checkpoint", |prj| {
+            if !prj.revisions.get(i).is_some_and(|r| !r.is_revision() && r.name == name && r.date == date) {
+                return Err(tr("The checkpoints changed meanwhile").to_string());
             }
-            prj.baselines.remove(i);
+            openecraft_core::revision::discard(prj, i);
             Ok(())
         })
         .map(|()| None),

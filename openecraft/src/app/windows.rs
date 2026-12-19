@@ -607,6 +607,7 @@ impl App {
         }
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
+        self.replace_symbol_window(ctx);
         self.format_window(ctx);
         self.released_window(ctx);
         self.parts_import_window(ctx);

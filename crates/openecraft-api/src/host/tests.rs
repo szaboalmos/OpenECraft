@@ -619,13 +619,12 @@ mod released_pages {
     fn a_page_locked_without_a_revision_gets_its_snapshot_first() {
         let (p, mut prj, tag, on) = released();
         prj.revisions.clear();
-        prj.baselines.clear();
         prj.info.revision.clear();
         let before = prj.clone();
         let mut h = History::new(&prj);
         rename(&p, &mut h, &mut prj, &tag, true).unwrap();
         assert_eq!(prj.revisions.iter().map(|r| (r.name.as_str(), r.state)).collect::<Vec<_>>(), [("A", revision::State::Released), ("B", revision::State::Draft)]);
-        assert_eq!(prj.baselines.len(), 1);
+        assert!(!prj.revisions[0].project.is_default());
         assert!(prj.revisions[0].pages.0.iter().any(|pg| on.contains(&pg.name) && pg.symbols.iter().any(|s| s.tag == tag)));
         let after = prj.clone();
         h.undo(&mut prj);
@@ -641,7 +640,8 @@ mod released_pages {
         rename(&p, &mut h, &mut prj, &tag, true).unwrap();
         let open = revision::open_revision(&prj).unwrap();
         revision::release(&mut prj, open, true).unwrap();
-        assert_eq!((prj.info.revision.as_str(), prj.baselines.len()), ("B", 2));
+        assert_eq!(prj.info.revision, "B");
+        assert!(prj.revisions.iter().all(|r| !r.project.is_default()));
         assert!(prj.pages.iter().all(|pg| pg.locked));
         assert!(revision::pending(&prj).is_empty());
     }
@@ -700,11 +700,10 @@ mod released_pages {
         // A project without any revision: the revision released first has the date too.
         let mut prj = before.clone();
         prj.revisions.clear();
-        prj.baselines.clear();
         // The history starts with the project as it is: a front end commits a change before a command.
         let mut h = History::new(&prj);
         dated(&p, &mut prj, &mut h);
-        assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03") && prj.baselines.iter().all(|b| b.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
+        assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
     }
 
     #[test]

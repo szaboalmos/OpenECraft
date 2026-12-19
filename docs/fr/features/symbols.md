@@ -68,6 +68,10 @@ bibliothèque.
 sélectionné, sous *Données de base › Symboles* ouvre l'éditeur de
 symboles sur sa définition ; une modification de celui-ci vaut pour chaque placement du
 symbole dans le projet.
+Un symbole intégré se modifie sur une copie : **Copier le symbole dans le projet et le modifier** dans le menu contextuel le copie dans les
+symboles du projet, dessine les symboles sélectionnés avec la copie et l'ouvre dans l'éditeur de symboles
+(`copy_symbol_to_project`) ; ils gardent la définition de fonction du symbole intégré, de sorte que les vérifications, les rapports et
+la simulation les traitent comme avant.
 **Depuis une image…** fait un symbole d'une image (PNG, JPEG) ou d'un dessin SVG, nommé
 d'après le fichier : une image devient une image de 40 mm de large selon ses proportions,
 un dessin SVG ses lignes, formes et textes ; le coin supérieur gauche est le point
@@ -99,9 +103,14 @@ peut être dessiné plus grand ou plus petit : **Échelle** dans ses propriété
 `update_symbol` avec `scale`, 0,1 à 10) met à l'échelle ses graphiques et ses points de
 connexion, tandis que ses textes gardent leur taille, afin que les symboles importés
 s'accordent au dessin ; les fils à ses points de connexion suivent.
-Un symbole placé peut être **remplacé** par un autre symbole de la bibliothèque
-(`update_symbol` avec `symbol` ; dans l'éditeur depuis le volet *Commandes de plugin*) :
-son repère d'appareil, sa désignation (adresse API, numéro de borne), son texte de
+Un symbole placé peut être **remplacé** par un autre symbole de la bibliothèque :
+**Remplacer le symbole…** dans le menu contextuel des symboles sélectionnés, ou le bouton
+à côté du nom dans leurs propriétés, ouvre un sélecteur avec un aperçu de chaque symbole
+qui convient, ceux de la même catégorie en premier et, sauf désactivation, ceux ayant
+autant de points de connexion ; une recherche avec `*` et `?` le restreint, un double-clic
+ou Entrée remplace, tous les symboles sélectionnés en une seule étape d'annulation
+(`update_symbol` avec `symbol`, `list_symbol_replacements` liste les symboles qui
+conviennent). Son repère d'appareil, sa désignation (adresse API, numéro de borne), son texte de
 fonction, les désignations de ses points de connexion, les propriétés placées et les
 articles restent, et les fils à ses points de connexion suivent ceux du nouveau symbole
 dans leur ordre. Un symbole de la bibliothèque prend l'échelle de l'ancien, sauf si sa

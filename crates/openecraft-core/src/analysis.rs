@@ -284,6 +284,32 @@ impl Analysis {
     }
 
 
+    /// This analysis with the revision marks `changes` of a copy of its project that marks them otherwise (an export
+    /// with a revision marking of its own): the rest as it is, the report tables made again from the copy.
+    pub fn with_changes(&self, changes: Vec<crate::revision::PageChanges>) -> Analysis {
+        Analysis {
+            id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+            index: self.index.clone(),
+            netlist: self.netlist.clone(),
+            open: self.open.clone(),
+            issues: self.issues.clone(),
+            wiring: self.wiring.clone(),
+            open_wires: self.open_wires.clone(),
+            changes,
+            connections: self.connections.clone(),
+            ends: self.ends.clone(),
+            duct_fill: self.duct_fill.clone(),
+            weights: self.weights.clone(),
+            routing: self.routing.clone(),
+            routes_pending: self.routes_pending,
+            field: self.field.clone(),
+            reports: self.reports.clone(),
+            report_db: ReportDb::default(),
+            made: Vec::new(),
+            layout: Mutex::default(),
+        }
+    }
+
     /// The reports the tables come from.
     pub fn reports(&self) -> &[Report] {
         &self.reports

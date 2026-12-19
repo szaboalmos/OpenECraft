@@ -48,7 +48,7 @@ zoom, language, check results and the messages of the session.
 | Terminal strips / PLC | *Devices › Terminal strips* / *Devices › PLC overview* |
 | Plugs | place pins from the symbol group *Plugs*; *Devices › Plugs* for pin order and both sides |
 | Revisions | *Project data › Revisions*: create (and release) revisions, approval workflow, lock / unlock pages, see changes |
-| Compare | *Project data › Compare and baselines*: create baselines, compare, take differences over |
+| Compare | *Project data › Compare and checkpoints*: create checkpoints, compare, take differences over |
 | Review | *Review* workspace or navigator, *Insert › Comment* and *Insert › Markup* (redline / greenline) |
 | Settings | *File › Settings*: project settings (wire numbering, cross references, checks, marking, settings scheme) and user settings (general: name written as creator and editor, number of undo steps, entries in the list of recent projects; appearance, UI scale, density (compact, comfortable or touch, the tablet mode), text contrast, language, 3D view drawn by the graphics card, wall opacity, door opening angle, orbit direction and button row of the 3D view, frame time and frames per second in the title bar, what opens on startup, keys and gestures, ribbon, servers) in one dialog; *Appearance › Schematic crosshair* extends the placement crosshair to the canvas edges |
 | Settings scheme | *Project data › Export settings… / Import settings…*: the project's wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references, check scheme and layers as one file for other projects (tools `export_settings`, `import_settings`); the Layers pane exports and imports the layers alone |

@@ -246,7 +246,7 @@ pub fn request_details(session: &Session, st: &mut RequestsUi, user: &str, out: 
                 let shown = if e.revision.is_empty() { tr("(none)").to_string() } else { e.revision.clone() };
                 egui::ComboBox::from_id_salt(("request_revision", r.id)).selected_text(shown).show_ui(ui, |ui| {
                     ui.selectable_value(&mut e.revision, String::new(), tr("(none)"));
-                    let mut names: Vec<String> = session.prj.revisions.iter().map(|r| r.name.clone()).collect();
+                    let mut names: Vec<String> = session.prj.revisions.iter().filter(|r| r.is_revision()).map(|r| r.name.clone()).collect();
                     let next = openecraft_core::revision::next_name(&session.prj);
                     if !names.contains(&next) {
                         names.push(next);

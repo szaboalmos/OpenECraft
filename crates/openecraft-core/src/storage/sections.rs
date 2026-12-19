@@ -46,8 +46,8 @@ pub enum Codec {
     /// JSON without spaces.
     Json,
     /// MessagePack with structs as maps by field name (`rmp_serde::to_vec_named`), measured
-    /// against JSON.
-    #[cfg(test)]
+    /// against JSON; only with the feature `msgpack`.
+    #[cfg(feature = "msgpack")]
     MessagePack,
 }
 
@@ -55,7 +55,7 @@ impl Codec {
     pub fn encode<T: Serialize + ?Sized>(self, value: &T) -> Result<Vec<u8>, String> {
         match self {
             Codec::Json => serde_json::to_vec(value).map_err(|e| e.to_string()),
-            #[cfg(test)]
+            #[cfg(feature = "msgpack")]
             Codec::MessagePack => rmp_serde::to_vec_named(value).map_err(|e| e.to_string()),
         }
     }
@@ -63,7 +63,7 @@ impl Codec {
     pub fn decode<T: DeserializeOwned>(self, bytes: &[u8]) -> Result<T, String> {
         match self {
             Codec::Json => serde_json::from_slice(bytes).map_err(|e| e.to_string()),
-            #[cfg(test)]
+            #[cfg(feature = "msgpack")]
             Codec::MessagePack => rmp_serde::from_slice(bytes).map_err(|e| e.to_string()),
         }
     }

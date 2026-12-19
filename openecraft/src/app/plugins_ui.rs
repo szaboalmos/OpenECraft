@@ -22,7 +22,13 @@ impl App {
             return;
         }
         self.plugin_cmds.used(&c.name);
-        let texts = vec![String::new(); c.params.len()];
+        // Opened beside the page editor (from its ribbon or a tool pane such as Plugin commands):
+        // its page and selection fill in the parameters naming them.
+        let beside_page = matches!(self.active_doc, crate::dock::Pane::Page | crate::dock::Pane::PageView(_) | crate::dock::Pane::Tool(_));
+        let pg = self.session.prj.pages.get(self.session.page).filter(|_| beside_page);
+        let page = pg.map(openecraft_core::structure::page_full_name);
+        let selection: Vec<u64> = pg.map(|_| self.editor.selection.iter().copied().collect()).unwrap_or_default();
+        let texts = prefill(&c.params, page.as_deref(), &selection);
         self.plugins_ui.result = None;
         if c.params.is_empty() {
             self.run_plugin_command(&c, &[]);

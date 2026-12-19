@@ -425,7 +425,6 @@ fn a_copy_starts_without_the_records_of_the_source() {
     source.info.name = "Source".into();
     source.workflow.approvers = vec!["anna".into()];
     source.revisions.push(crate::model::revision::Revision { name: "A".into(), ..Default::default() });
-    source.baselines.push(Default::default());
     source.review.comments.push(crate::model::review::Comment { id: 9, text: "check".into(), ..Default::default() });
     crate::inspection::set(&mut source, "-F1", crate::inspection::Field::Insulation, "250").unwrap();
 
@@ -434,7 +433,7 @@ fn a_copy_starts_without_the_records_of_the_source() {
     let copy = copy_of(&source, Some(info), false);
     assert_eq!(copy.info.name, "Copy");
     assert_eq!(copy.pages, source.pages);
-    assert!(copy.review.is_empty() && copy.inspection.is_empty() && copy.revisions.is_empty() && copy.baselines.is_empty());
+    assert!(copy.review.is_empty() && copy.inspection.is_empty() && copy.revisions.is_empty());
     assert_eq!(copy.workflow, source.workflow, "settings stay");
     // The same but for the info and the records.
     let mut same = copy.clone();
@@ -442,7 +441,6 @@ fn a_copy_starts_without_the_records_of_the_source() {
     same.review = source.review.clone();
     same.inspection = source.inspection.clone();
     same.revisions = source.revisions.clone();
-    same.baselines = source.baselines.clone();
     assert_eq!(same, source);
 
     assert_eq!(copy_of(&source, None, true), source);

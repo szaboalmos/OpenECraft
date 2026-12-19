@@ -781,6 +781,7 @@ Name (default F1, F2, …)	Ad (varsayılan F1, F2, …)
 Name at least one page	En az bir sayfa verin
 Name both the building and the roof, or neither for a freestanding PV array	Hem binayı hem çatıyı belirtin ya da arazi tipi bir PV dizisi için hiçbirini
 Name in the list of templates	Şablon listesindeki ad
+Name of a revision or checkpoint of the project to compare with instead	Bunun yerine karşılaştırılacak, projenin bir revizyonunun veya kontrol noktasının adı
 Name of a scenario of the project to play	Oynatılacak proje senaryosunun adı
 Name of the assembly	Montaj grubunun adı
 Name of the bar, e.g. L1 -Q1	Baranın adı, ör. L1 -Q1
@@ -861,7 +862,6 @@ No project function definition {}	{} proje fonksiyon tanımı yok
 No reference drawing {}	{} referans çizimi yok
 No region with id {}	{} kimlikli bölge yok
 No report definition named {}	{} adlı rapor tanımı yok
-No revision style {}	Revizyon stili yok: {}
 No routed item {}	{} yönlendirilmiş öğesi yok
 No routing path or reservation {}	{} yönlendirme yolu veya ayrılmış alanı yok
 No rule for {} and {}	{} ve {} için kural yok

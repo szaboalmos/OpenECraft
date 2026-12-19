@@ -1,5 +1,6 @@
 //! Comparing two states of a project and taking differences over: another project
-//! file, a baseline (stored state of the whole project) or a revision (pages only).
+//! file or a revision: a release or a checkpoint keeps the whole project, a revision released
+//! before #1178 its pages only.
 //! Elements are matched by id (pages, cables, enclosures) or by name (devices,
 //! parts, potentials, strips, plugs, PLC cards); everything else is compared per
 //! section.
@@ -10,11 +11,11 @@ use crate::revision::{ChangeKind, Snapshot};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
-pub use crate::model::compare::{Baseline, Stored};
+pub use crate::model::compare::Stored;
 
 pub mod changes;
 
-/// The project as stored in a baseline: without revisions, baselines and review.
+/// The project as a revision keeps it: without revisions and review.
 pub fn stored_copy(prj: &Project) -> Project {
     let mut copy = prj.clone();
     copy.revisions.clear();
@@ -24,37 +25,27 @@ pub fn stored_copy(prj: &Project) -> Project {
     copy
 }
 
-pub fn add_baseline(prj: &mut Project, name: &str, date: &str, author: &str, description: &str) {
-    let project = Stored(Arc::new(stored_copy(prj)));
-    prj.baselines.push(Baseline { name: name.into(), date: date.into(), author: author.into(), description: description.into(), project, snapshot: String::new(), revision: String::new() });
+/// The project revision `i` keeps ([`crate::revision::Revision::project`]): of its release or of
+/// the checkpoint; none for a revision released before #1178, a draft and one in review.
+pub fn kept_project(prj: &Project, i: usize) -> Option<Arc<Project>> {
+    prj.revisions.get(i).filter(|r| !r.project.is_default()).map(|r| r.project.0.clone())
 }
 
-/// The baseline the release of revision `i` stored ([`Baseline::revision`]), while it holds the
-/// pages of the revision: none for a revision released before (plan 3.19 PR 2), or whose
-/// baseline was deleted.
-pub fn release_baseline(prj: &Project, i: usize) -> Option<&Baseline> {
-    let r = prj.revisions.get(i).filter(|r| r.state == crate::revision::State::Released)?;
-    prj.baselines.iter().find(|b| b.revision == r.name)
-}
-
-/// The project as it was at revision `i`: the project its release stored, otherwise the
+/// The project as it was at revision `i`: the project it keeps ([`kept_project`]), otherwise the
 /// project with the pages of the revision (its devices, parts and settings are then the ones of
 /// now).
 pub fn at_revision(prj: &Project, i: usize) -> Option<Arc<Project>> {
     let r = prj.revisions.get(i)?;
-    Some(match release_baseline(prj, i) {
-        Some(b) => b.project.0.clone(),
-        None => Arc::new(with_revision_pages(prj, &r.pages)),
-    })
+    Some(kept_project(prj, i).unwrap_or_else(|| Arc::new(with_revision_pages(prj, &r.pages))))
 }
 
 /// The changes of the project since revision `i` that are not on its pages: devices, terminal
 /// strips, plugs, PLC cards, cables, harnesses, enclosures, parts, potentials, connection
 /// classes and settings (steps 1 to 5 of [`changes::changes`]; the pages are
-/// [`crate::revision::pending_since`]). None for a revision without the project of its release
-/// ([`at_revision`]).
+/// [`crate::revision::pending_since`]). None for a revision without a project of its own
+/// ([`kept_project`]).
 pub fn since_revision(prj: &Project, i: usize) -> Vec<changes::ObjectChange> {
-    let Some(old) = release_baseline(prj, i).map(|b| b.project.0.clone()) else { return Vec::new() };
+    let Some(old) = kept_project(prj, i) else { return Vec::new() };
     (1..changes::STEPS.len()).flat_map(|k| changes::step(&old, prj, k)).collect()
 }
 

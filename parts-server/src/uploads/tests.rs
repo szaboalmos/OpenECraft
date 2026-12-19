@@ -79,6 +79,25 @@ fn an_upload_whose_import_cannot_start_fails_and_its_file_is_removed() {
 }
 
 #[test]
+fn an_upload_that_ends_before_it_is_queued_is_removed_and_failed() {
+    let dir = temp("broken");
+    let uploads = Uploads::new(config(&dir), crate::master_data::Libraries::new(None, &dir.join("parts-db.sqlite")).unwrap()).unwrap();
+    // The client went away: the request and its file are dropped.
+    let (job, path) = uploads.begin("a.edz", "admin");
+    std::fs::write(&path, b"7z").unwrap();
+    drop(Arriving::new(uploads.clone(), job.id, path.clone()));
+    assert!(!path.exists());
+    assert_eq!(uploads.job(job.id).unwrap().state, JobState::Failed);
+    // One that arrived whole stays for its import.
+    let (job, path) = uploads.begin("b.edz", "admin");
+    std::fs::write(&path, b"7z").unwrap();
+    Arriving::new(uploads.clone(), job.id, path.clone()).keep();
+    assert!(path.exists());
+    assert_eq!(uploads.job(job.id).unwrap().state, JobState::Uploading);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn the_newest_jobs_are_kept() {
     let dir = temp("kept");
     let uploads = Uploads::new(config(&dir), crate::master_data::Libraries::new(None, &dir.join("parts-db.sqlite")).unwrap()).unwrap();

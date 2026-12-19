@@ -31,6 +31,7 @@ pub fn status_color(s: Status) -> Color32 {
         Status::Approved => crate::style::ok(),
         Status::Rejected => crate::style::error(),
         Status::Released => crate::style::lock(),
+        Status::Checkpoint => crate::style::neutral(),
     }
 }
 

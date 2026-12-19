@@ -982,3 +982,20 @@ fn discard_changes_takes_them_out_of_the_journal() {
     app.discard_changes(&ctx, false);
     assert!(app.discard.pending().is_none() && segments() == 0);
 }
+
+#[test]
+fn the_export_form_gives_the_revision_marking_chosen_in_it() {
+    let (mut app, ctx) = app();
+    let e = app.plugins.exporter("pdf").cloned().unwrap();
+    app.run_exporter(&ctx, &e, None);
+    let (e, lang, mut texts) = app.export_form.take().expect("the form of the PDF export");
+    let field = |name: &str| e.params.iter().position(|p| p.name == name).unwrap();
+    let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
+    assert!(!args.contains_key("style") && !args.contains_key("since"), "as in the project: {args:?}");
+    texts[field("style")] = CHOSEN.into();
+    texts[field("since")] = format!("{CHOSEN}A");
+    texts[field("pages")] = "=A1+CAB1".into();
+    let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
+    assert_eq!((args["style"].as_str(), args["since"].as_str()), (Some(""), Some("A")), "the built-in style, revision A");
+    assert_eq!(args["pages"].as_str(), Some("=A1+CAB1"), "a designation keeps its =");
+}

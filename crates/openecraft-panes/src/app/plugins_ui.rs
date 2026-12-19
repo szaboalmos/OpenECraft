@@ -63,6 +63,21 @@ impl PluginsUi {
     }
 }
 
+/// The first texts of the form of a command opened from the page `page` (its name) with the items `selection` selected:
+/// the required parameters `page`, `id` (one item selected) and `ids` are filled in with them, the others left empty.
+pub fn prefill(params: &[Param], page: Option<&str>, selection: &[u64]) -> Vec<String> {
+    use openecraft_api::params::Kind;
+    params
+        .iter()
+        .map(|p| match (p.required, &*p.name, &p.kind, page, selection) {
+            (true, "page", Kind::Str, Some(page), _) => page.to_string(),
+            (true, "id", Kind::Int, _, [id]) => id.to_string(),
+            (true, "ids", Kind::Ids, _, ids) => ids.iter().map(u64::to_string).collect::<Vec<_>>().join(","),
+            _ => String::new(),
+        })
+        .collect()
+}
+
 /// Arguments from the texts of the form; empty fields are left out.
 pub fn form_args(params: &[Param], texts: &[String]) -> Result<Map<String, Value>, String> {
     let mut out = Map::new();

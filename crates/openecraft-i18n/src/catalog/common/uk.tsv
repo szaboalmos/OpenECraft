@@ -126,6 +126,7 @@ Connection class {} already exists	Клас з’єднання {} уже існ
 Connection point	Точка підключення
 Connection point {}	Точка підключення {}
 Connection points	Точки підключення
+Connection points: {}	Точки підключення: {}
 Connections	З’єднання
 Connector	Роз’єм
 Contact voltage UB (V)	Напруга дотику UB (В)
@@ -336,7 +337,7 @@ Last changed	Остання зміна
 Last changed by	Останню зміну вніс
 Layer	Шар
 Layers	Шари
-Leave out stored baselines and wiring marks	Не включати базові версії та позначки монтажу проводів
+Leave out checkpoints, release projects and wiring marks	Не включати контрольні точки, проєкти затверджень та позначки монтажу проводів
 Left	Ліворуч
 Left side	Ліва сторона
 Legal and privacy	Правова інформація та конфіденційність
@@ -460,6 +461,7 @@ No protection {}	Немає захисту {}
 No protective measure of its own	Без власного заходу захисту
 No report block named {}	Немає блоку звітів з назвою {}
 No report block {}	Немає блоку звітів {}
+No revision {}	Немає ревізії {}
 No room named {}	Немає приміщення з назвою {}
 No routed wire {} – {}	Немає прокладеного проводу {} – {}
 No rule {}	Немає правила {}

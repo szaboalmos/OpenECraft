@@ -424,4 +424,7 @@ fn a_circuit_breaker_of_contacts_without_a_function_is_a_breaker_of_its_poles() 
     // Not pairs of contacts: left as they are.
     assert_eq!(part("1&#10;2&#10;3").0, FnKind::Generic);
     assert_eq!(part("1&#10;1&#10;1&#10;1").0, FnKind::Generic);
+    // A pin 0 written twice has no odd number before it.
+    assert_eq!(part("0&#10;0").0, FnKind::Generic);
+    assert_eq!(part("1&#10;0&#10;1&#10;2").0, FnKind::Generic);
 }

@@ -1,0 +1,1 @@
+- **Library files edited elsewhere:** a library item file of an open project folder changed, added or removed by another program (a text editor, a copy, git) is read back into the project within a few seconds as one undo step, and the editor names the items; a file that is no valid item is reported and left as it is.

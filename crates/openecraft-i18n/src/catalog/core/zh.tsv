@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 电气室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
+A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
@@ -1245,6 +1246,7 @@ No plugs	没有插头
 No reference drawing {} on the page	页上没有参考图纸 {}
 No report block at or below {}	{} 及其下层没有报表块
 No revision style with the ID {}	没有 ID 为 {} 的修订样式
+No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板
@@ -1729,10 +1731,12 @@ Response time	响应时间
 Results	结果
 Return / exhaust line	回流 / 排气管路
 Revision overview (changes)	修订概览（更改）
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	此导出中标记更改所用的修订样式，按名称；空：内置样式（默认：项目的选择）
 Revision table: author of the last revision (2: the one before …)	修订表：最近一次修订的作者（2：再前一次 …）
 Revision table: date of the last revision (2: the one before …)	修订表：最近一次修订的日期（2：再前一次 …）
 Revision table: description of the last revision (2: the one before …)	修订表：最近一次修订的说明（2：再前一次 …）
 Revision table: index of the last revision (2: the one before …)	修订表：最近一次修订的索引（2：再前一次 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	此导出中标记更改所依据的修订，按名称；空：最后发布的修订（默认：项目的选择）
 Right door leaf	右门扇
 Right door leaf (front view)	右门扇（正视图）
 Right side panel	右侧板

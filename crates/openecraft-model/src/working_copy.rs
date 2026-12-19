@@ -699,8 +699,8 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     for r in prj.revisions.iter_mut().filter(|r| plans(&r.pages.0)) {
         in_pages(std::sync::Arc::make_mut(&mut r.pages.0).as_mut_slice());
     }
-    for b in prj.baselines.iter_mut().filter(|b| plans(&b.project.0.pages)) {
-        in_pages(&mut std::sync::Arc::make_mut(&mut b.project.0).pages);
+    for r in prj.revisions.iter_mut().filter(|r| plans(&r.project.0.pages)) {
+        in_pages(&mut std::sync::Arc::make_mut(&mut r.project.0).pages);
     }
 }
 

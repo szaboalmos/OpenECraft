@@ -62,6 +62,10 @@ Bibliotheksdateien ausgetauscht.
 **Symbol bearbeiten** im Kontextmenü eines platzierten Symbols oder, für das ausgewählte,
 unter *Stammdaten › Symbole* öffnet den Symboleditor mit seiner Definition: eine Änderung dort gilt für jede Platzierung des Symbols im
 Projekt.
+Ein eingebautes Symbol wird an einer Kopie geändert: **Symbol ins Projekt kopieren und bearbeiten** im Kontextmenü kopiert es in die
+Symbole des Projekts, zeichnet die ausgewählten Symbole mit der Kopie und öffnet sie im Symboleditor
+(`copy_symbol_to_project`); sie behalten die Funktionsdefinition des eingebauten Symbols, sodass Prüfungen, Auswertungen und
+die Simulation sie wie zuvor behandeln.
 **Aus Bild…** macht aus einem Bild (PNG, JPEG) oder einer SVG-Zeichnung ein Symbol, das
 nach der Datei benannt ist: ein Bild wird zu einem Bild von 40 mm Breite in seinem
 Seitenverhältnis, eine SVG-Zeichnung zu ihren Linien, Formen und Texten; die linke obere
@@ -94,8 +98,13 @@ lässt sich größer oder kleiner zeichnen: **Maßstab** in seinen Eigenschaften
 skaliert seine Grafik und seine Anschlusspunkte, während seine Texte ihre Größe behalten,
 sodass importierte Symbole zur Zeichnung passen; die Leitungen an seinen Anschlusspunkten
 folgen.
-Ein platziertes Symbol lässt sich durch ein anderes Symbol der Bibliothek **ersetzen**
-(`update_symbol` mit `symbol`; im Editor über den Bereich *Plugin-Befehle*): sein
+Ein platziertes Symbol lässt sich durch ein anderes Symbol der Bibliothek **ersetzen**:
+**Symbol ersetzen…** im Kontextmenü der ausgewählten Symbole oder die Schaltfläche neben
+dem Namen in ihren Eigenschaften öffnet eine Auswahl mit einer Vorschau jedes passenden
+Symbols, die der gleichen Kategorie zuerst und, sofern nicht abgeschaltet, die mit gleich
+vielen Anschlüssen; eine Suche mit `*` und `?` grenzt sie ein, ein Doppelklick oder die
+Eingabetaste ersetzt, alle ausgewählten Symbole in einem Rückgängig-Schritt
+(`update_symbol` mit `symbol`, `list_symbol_replacements` listet die passenden Symbole). Sein
 Betriebsmittelkennzeichen, seine Bezeichnung (SPS-Adresse, Klemmennummer), sein
 Funktionstext, seine Anschlussbezeichnungen, die platzierten Eigenschaften und die
 Artikel bleiben, und die Leitungen an seinen Anschlusspunkten folgen denen des neuen

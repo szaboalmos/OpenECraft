@@ -313,6 +313,7 @@ fn a_cache_of_another_version_build_layout_or_folder_is_written_anew() {
 }
 
 #[test]
+#[cfg(feature = "msgpack")]
 fn the_codec_is_read_from_the_header() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &with_document());

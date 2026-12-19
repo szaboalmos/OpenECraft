@@ -122,6 +122,7 @@ Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니�
 Connection point	연결 지점
 Connection point {}	연결 지점 {}
 Connection points	연결 지점
+Connection points: {}	연결 지점: {}
 Connections	연결
 Connector	커넥터
 Contact voltage UB (V)	접촉 전압 UB (V)
@@ -330,7 +331,7 @@ Last changed	마지막 변경
 Last changed by	마지막 변경자
 Layer	레이어
 Layers	레이어
-Leave out stored baselines and wiring marks	저장된 기준선과 배선 표시 제외
+Leave out checkpoints, release projects and wiring marks	체크포인트, 릴리스 프로젝트 및 배선 표시 제외
 Left	왼쪽
 Left side	왼쪽 측면
 Legal and privacy	법적 고지 및 개인정보 보호
@@ -454,6 +455,7 @@ No protection {}	보호 {} 없음
 No protective measure of its own	자체 보호 조치 없음
 No report block named {}	이름이 {}인 보고서 블록 없음
 No report block {}	보고서 블록 {} 없음
+No revision {}	리비전 {} 없음
 No room named {}	이름이 {}인 방이 없습니다
 No routed wire {} – {}	배선 경로가 지정된 전선 {} – {} 없음
 No rule {}	규칙 {} 없음

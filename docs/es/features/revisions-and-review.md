@@ -1,6 +1,6 @@
 # Revisiones, comentarios y gestión de cambios
 
-Revisiones con páginas bloqueadas y cambios marcados, el flujo de aprobación, líneas base con comparación y fusión, comentarios y marcado en rojo, y solicitudes de cambio.
+Revisiones con páginas bloqueadas y cambios marcados, el flujo de aprobación, puntos de control con comparación y fusión, comentarios y marcado en rojo, y solicitudes de cambio.
 
 ## Revisiones
 
@@ -13,17 +13,20 @@ elementos modificados indican las propiedades modificadas con el valor antiguo y
 (`Device tag: -K1 › -K2; Position`).
 
 El comando `revision_changes` (línea de comandos, MCP, la pestaña Plugins) enumera los
-cambios desde cualquier revisión, elegida por su nombre, no solo desde la última liberada: los
-elementos modificados de cada página y, para una revisión liberada por esta versión o una
-posterior, los dispositivos, regletas, conectores, cables, artículos y ajustes modificados,
-comparados con el proyecto que guardó su liberación.
+cambios desde cualquier revisión o punto de control, elegido por su nombre, no solo desde la
+última revisión liberada: los elementos modificados de cada página y, para una revisión que
+guarda todo el proyecto (liberada por esta versión o una posterior) y para un punto de control,
+los dispositivos, regletas, conectores, cables, artículos y ajustes modificados, comparados con
+ese proyecto.
 
 El panel *Revisiones* elige cómo se marcan los cambios: *Estilo de revisión* elige uno de los
 estilos de revisión del proyecto (*Estilo integrado*: solo el triángulo de revisión) y *Marcas
 desde* la revisión desde la que se marcan los cambios, de la lista de revisiones (por defecto
 *Última revisión liberada*). Las páginas en pantalla, el resumen de revisiones y cada
 exportación siguen la elección; el comando `set_revision_marking` ajusta ambos en la línea de
-comandos y en MCP.
+comandos y en MCP. Una exportación puede marcar los cambios de otro modo sin cambiar el proyecto:
+las exportaciones PDF, SVG, HTML, DXF y DWG toman un *Estilo de revisión* y unas *Marcas desde*
+propios (parámetros `style` y `since`; por defecto *Como en el proyecto*).
 
 Un cambio que modificaría páginas liberadas (renombrar un dispositivo o un cable, un
 identificador de la estructura, una celda de una tabla, un símbolo en una página, los códigos
@@ -45,21 +48,25 @@ rechazan (queda registrado con usuario, fecha y nota) y se libera una vez aproba
 páginas modificadas de cualquier modo después del envío bloquean la liberación hasta que
 la revisión se envía de nuevo (las aprobaciones anteriores quedan sin efecto).
 
-## Líneas base y comparación / fusión
+## Puntos de control y comparación / fusión
 
-Una línea base guarda el proyecto completo (páginas, dispositivos,
-artículos, cables, diseño del armario, ajustes); al liberar una revisión se guarda una
-automáticamente. *Datos de proyecto › Comparar y líneas base…* compara el proyecto con
-una línea base, con las páginas de una revisión o con otro archivo de proyecto: páginas
-añadidas / eliminadas / modificadas (con los elementos modificados), dispositivos,
-artículos, potenciales, cables, mazos, envolventes, regleteros, conectores, tarjetas de
-PLC y secciones de ajustes. Las diferencias seleccionadas se adoptan.
+Una revisión liberada guarda el proyecto completo tal como estaba al liberarla (páginas,
+dispositivos, artículos, cables, diseño del armario, ajustes). Un punto de control también lo
+guarda sin liberar nada: figura con las revisiones, pero no bloquea páginas ni toma un índice de
+revisión. *Datos de proyecto › Comparar y puntos de control…* crea y elimina puntos de control y
+compara el proyecto con una revisión, con un punto de control o con otro archivo de proyecto:
+páginas añadidas / eliminadas / modificadas (con los elementos modificados), dispositivos,
+artículos, potenciales, cables, mazos, envolventes, regleteros, conectores, tarjetas de PLC y
+secciones de ajustes. Las diferencias seleccionadas se adoptan. Un proyecto de una versión
+anterior se convierte al abrirlo: la línea base que guardó una liberación pasa a ser el proyecto
+de su revisión, una línea base guardada a mano un punto de control.
 
 Los comandos `compare_projects` y `verify_incoming` (línea de comandos, MCP, la pestaña
-Plugins) enumeran los cambios objeto por objeto, por el ID de cada objeto: añadidos,
+Plugins; el parámetro `revision` nombra una revisión o un punto de control, `baseline` es su
+nombre anterior) enumeran los cambios objeto por objeto, por el ID de cada objeto: añadidos,
 eliminados, cambiados y movidos, con cada propiedad cambiada y su valor antiguo y nuevo; un
 dispositivo renombrado está cambiado, no eliminado y añadido. `verify_incoming` verifica un
-proyecto entrante frente a una referencia (una línea base u otro proyecto) sin cambiar
+proyecto entrante frente a una referencia (una revisión, un punto de control u otro proyecto) sin cambiar
 ninguno de los dos: sus cambios, la comprobación de datos, los hallazgos de las
 comprobaciones que la referencia no tiene y las reglas de planificación incumplidas.
 

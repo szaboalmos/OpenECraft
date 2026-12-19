@@ -1016,7 +1016,7 @@ fn drawn_with_snapshots(source: Option<Arc<dyn openecraft_core::model::page_grap
         }
     }
     openecraft_core::revision::create(&mut prj, "A", "", "", "", false);
-    openecraft_core::compare::add_baseline(&mut prj, "B", "", "", "");
+    openecraft_core::revision::add_checkpoint(&mut prj, "B", "", "", "").unwrap();
     prj
 }
 
@@ -1027,19 +1027,19 @@ fn parked_pages(options: &mut openecraft_core::model::options::ModelOptions) -> 
     })
 }
 
-/// The shapes of every page of the project: its pages, the parked ones, those of its revisions and baselines.
+/// The shapes of every page of the project: its pages, the parked ones, those of its revisions and their projects.
 fn all_shapes(prj: &Project) -> Vec<usize> {
     let mut prj = prj.clone();
     let mut n: Vec<usize> = prj.pages.iter_mut().chain(parked_pages(&mut prj.model_options)).map(|pg| pg.graphics().shapes().len()).collect();
     n.extend(prj.revisions.iter().flat_map(|r| r.pages.0.iter()).map(|pg| pg.graphics().shapes().len()));
-    n.extend(prj.baselines.iter().flat_map(|b| b.project.0.pages.iter()).map(|pg| pg.graphics().shapes().len()));
+    n.extend(prj.revisions.iter().flat_map(|r| r.project.0.pages.iter()).map(|pg| pg.graphics().shapes().len()));
     n
 }
 
-/// Review of PR 10: the pages of revisions and baselines made in the session share the disk cells
+/// Review of PR 10: the pages of revisions and their projects made in the session share the disk cells
 /// of the pages, and pages parked by an option keep theirs: the engineering form loads none.
 #[test]
-fn the_engineering_form_loads_no_drawing_of_revisions_baselines_or_parked_pages() {
+fn the_engineering_form_loads_no_drawing_of_revisions_or_parked_pages() {
     let log = Arc::new(Mutex::new(Vec::new()));
     let mut p = Plugins::new(Vec::<String>::new());
     p.add(&drawing_plugin(Some(false), log.clone()), Origin::External("drawn".into())).unwrap();
@@ -1052,11 +1052,13 @@ fn the_engineering_form_loads_no_drawing_of_revisions_baselines_or_parked_pages(
     expected.pages[1].description = "Second".into();
     assert!(edited == expected, "the drawings on disk stay there");
     let sent = &log.lock().unwrap()[1]["project"];
-    assert!(sent["revisions"][0]["pages"][0].get("shapes").is_none() && sent["baselines"][0]["project"]["pages"][0].get("shapes").is_none());
+    let revisions = sent["revisions"].as_array().unwrap();
+    assert_eq!(revisions.len(), 2);
+    assert!(revisions.iter().all(|r| r["pages"][0].get("shapes").is_none() && r["project"]["pages"][0].get("shapes").is_none()));
 }
 
 /// Review of PR 10: a command without graphics keeps the drawings of the pages parked by an option
-/// and of those of revisions and baselines, which it was sent without.
+/// and of those of revisions and their projects, which it was sent without.
 #[test]
 fn a_command_without_graphics_keeps_the_drawings_of_parked_and_snapshot_pages() {
     let mut p = Plugins::new(Vec::<String>::new());
@@ -1068,7 +1070,7 @@ fn a_command_without_graphics_keeps_the_drawings_of_parked_and_snapshot_pages() 
     p.run(p.command("describe_second").unwrap(), &mut edited, &Map::new()).unwrap();
     assert_eq!(edited.pages[1].description, "Second");
     assert_eq!(all_shapes(&edited), shapes);
-    assert!(edited.model_options == prj.model_options && edited.revisions == prj.revisions && edited.baselines == prj.baselines);
+    assert!(edited.model_options == prj.model_options && edited.revisions == prj.revisions);
 }
 
 /// Review of PR 10: a command without graphics that answers a drawing for a page it was sent

@@ -1,6 +1,7 @@
 //! Data of `crate::revision` that the project file holds (see `docs/architecture.md`).
 
 
+use super::compare::Stored;
 use super::Page;
 use super::is_zero;
 use serde::{Deserialize, Serialize};
@@ -33,13 +34,29 @@ pub struct Revision {
     #[serde(skip_serializing_if = "is_zero")]
     pub round: u32,
     /// The snapshot of a project folder that holds the pages (`revisions/<snapshot>.json`, plan 3.19):
-    /// its record on disk has no pages then. Empty until a save of a folder takes it.
+    /// its record on disk has no pages then. Empty until a save of a folder takes it, and while
+    /// the pages are those of [`Revision::project`] (#1178).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub snapshot: String,
+    /// The whole project as it was at the release or the checkpoint, without revisions and review
+    /// (#1178); the default project for a revision released before, a draft and one in review.
+    #[serde(skip_serializing_if = "Stored::is_default")]
+    pub project: Stored,
+    /// The snapshot of a project folder that holds [`Revision::project`]; its record on disk has no
+    /// project then.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub project_snapshot: String,
 }
 
 pub(crate) fn is_released(s: &State) -> bool {
     *s == State::Released
+}
+
+impl Revision {
+    /// Whether it is a revision of the release workflow, not a [`State::Checkpoint`].
+    pub fn is_revision(&self) -> bool {
+        self.state != State::Checkpoint
+    }
 }
 
 /// Pages of a revision. Shared, so that undo snapshots of the project stay cheap.
@@ -56,6 +73,9 @@ pub enum State {
     InReview,
     #[default]
     Released,
+    /// A state of the project kept by hand (#1178): listed and compared with the revisions, it
+    /// locks no pages and takes no revision index.
+    Checkpoint,
 }
 
 impl Workflow {

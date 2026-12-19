@@ -51,7 +51,7 @@ pub struct Plan {
 
 /// What [`compress`] would remove, without changing the project.
 pub fn plan(prj: &Project, opts: &Opts) -> Plan {
-    // The pages of the revisions as a project of their own: what they use stays. Baselines hold a whole project of their own.
+    // The pages of the revisions as a project of their own: what they use stays. The projects the revisions keep are their own.
     let shown = Project { pages: prj.revisions.iter().flat_map(|r| r.pages.0.iter().cloned()).collect(), ..Default::default() };
     let mut p = Plan::default();
     if opts.parts {

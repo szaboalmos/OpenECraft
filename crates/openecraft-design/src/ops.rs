@@ -573,15 +573,7 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
     let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
-    if s.is_placement() && !crate::placements::can_be_placement(prj, page, &key) {
-        return Err(crate::placements::no_placement(&s.tag));
-    }
-    if crate::device_boxes::is_box(s) || key == crate::symbols::DEVICE_BOX {
-        return Err(tr("A device box is not exchanged for another symbol, nor a symbol for a device box").to_string());
-    }
-    if (!old.func.has_tag() || !new.func.has_tag()) && old.func != new.func {
-        return Err(tr("Potentials, interruption points, junctions and graphics are only exchanged with symbols of their own kind").to_string());
-    }
+    refuse_replace(prj, page, s, &old, &key, &new)?;
     let moves: Vec<(P, P)> = (0..old.pins.len().min(new.pins.len()))
         .map(|i| (old.pin_world(i, s.pos, s.rot, s.mirror), new.pin_world(i, s.pos, s.rot, s.mirror)))
         .filter(|(a, b)| !a.same(*b))
@@ -604,6 +596,103 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
     s.pin_ends.retain(|pin, _| *pin < new.pins.len());
     drop_misfits(prj, page, id);
     Ok(dropped)
+}
+
+/// Why the placed symbol `s` of page `page`, drawn with `old`, is not exchanged for `new` (key `key`) ([`replace_symbol`]).
+fn refuse_replace(prj: &Project, page: usize, s: &SymbolInst, old: &SymbolDef, key: &str, new: &SymbolDef) -> Result<(), String> {
+    if s.is_placement() && !crate::placements::can_be_placement(prj, page, key) {
+        return Err(crate::placements::no_placement(&s.tag));
+    }
+    if crate::device_boxes::is_box(s) || key == crate::symbols::DEVICE_BOX {
+        return Err(tr("A device box is not exchanged for another symbol, nor a symbol for a device box").to_string());
+    }
+    if (!old.func.has_tag() || !new.func.has_tag()) && old.func != new.func {
+        return Err(tr("Potentials, interruption points, junctions and graphics are only exchanged with symbols of their own kind").to_string());
+    }
+    Ok(())
+}
+
+/// A symbol placed symbols can be exchanged for ([`replacements`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Replacement {
+    pub key: String,
+    /// The number of its connection points.
+    pub pins: usize,
+}
+
+/// The symbols every one of the placed symbols `ids` of page `page` can be exchanged for ([`replace_symbol`]): the
+/// built-in ones and the user symbols of the project, the one they are all drawn with left out. Ids that are not
+/// symbols of the page are passed over; with none left there are none.
+pub fn replacements(prj: &Project, page: usize, ids: &[u64]) -> Vec<Replacement> {
+    let symbols = prj.symbol_table();
+    let Some(pg) = prj.pages.get(page) else { return Vec::new() };
+    let placed: Vec<(&SymbolInst, crate::symbols::SymbolRef)> = pg.symbols.iter().filter(|s| ids.contains(&s.id)).filter_map(|s| symbols.get(&s.sym).map(|d| (s, d))).collect();
+    let Some((first, _)) = placed.first() else { return Vec::new() };
+    let base = crate::symlib::scale_of(&first.sym).0;
+    let same = placed.iter().all(|(s, _)| crate::symlib::scale_of(&s.sym).0 == base);
+    let keys = crate::symbols::library().iter().map(|d| d.key.to_string()).chain(prj.symbols.iter().map(|u| u.key.clone()));
+    keys.filter(|key| !(same && key == base))
+        .filter_map(|key| symbols.get(&key).map(|new| (key, new)))
+        .filter(|(key, new)| placed.iter().all(|(s, old)| refuse_replace(prj, page, s, old, key, new).is_ok()))
+        .map(|(key, new)| Replacement { pins: new.pins.len(), key })
+        .collect()
+}
+
+/// Copies the symbol the placed symbols `ids` of page `page` are drawn with into the user symbols of the project and
+/// draws them with the copy, at their scale ([`replace_symbol`]); gives the key of the copy. They must share one symbol.
+/// A built-in symbol is copied as the symbol editor's Copy built-in copies it, a user symbol as a copy of its own; the
+/// functions drawn with a built-in one get the function definition it stood for, so that they stay what they were.
+pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Result<String, String> {
+    let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
+    let mut keys: Vec<&str> = Vec::new();
+    for id in ids {
+        let s = pg.symbols.iter().find(|s| s.id == *id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+        let base = crate::symlib::scale_of(&s.sym).0;
+        if !keys.contains(&base) {
+            keys.push(base);
+        }
+    }
+    let key = match keys[..] {
+        [key] => key.to_string(),
+        [] => return Err(tr("Select a placed symbol").to_string()),
+        _ => return Err(tr("The selected symbols are drawn with different symbols").to_string()),
+    };
+    // The functions keep what they are: the built-in definition the symbol stood for is assigned to them, the copy
+    // stands for none.
+    let builtin = !prj.symbols.iter().any(|u| u.key == key);
+    let own: Vec<(u64, String)> = pg
+        .symbols
+        .iter()
+        .filter(|s| builtin && ids.contains(&s.id) && prj.function_of(s).id == s.id && prj.function_of(s).function_def.is_empty())
+        .map(|s| (s.id, crate::functions::default_for_symbol(prj, &key).key.clone()))
+        .filter(|(_, d)| d != "fn.generic")
+        .collect();
+    let copy = match prj.symbols.iter().find(|u| u.key == key) {
+        Some(u) => {
+            let mut copy = u.clone();
+            copy.name = format!("{} (copy)", u.name);
+            copy.key = crate::symlib::new_key(&prj.symbols, &copy.name);
+            copy.sort_key.clear();
+            copy
+        }
+        None => {
+            let def = crate::symbols::builtin(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
+            let mut copy = crate::symlib::from_def(def, &prj.symbols);
+            if copy.class.is_empty() {
+                copy.class = crate::letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
+            }
+            copy
+        }
+    };
+    let new = copy.key.clone();
+    prj.symbols.push(copy);
+    for id in ids {
+        replace_symbol(prj, page, *id, &new)?;
+    }
+    for (id, d) in own {
+        crate::functions::assign(prj, id, &d)?;
+    }
+    Ok(new)
 }
 
 /// Drops what the symbol `id` of page `page` cannot hold of the data of the function it took: PLC channels it lacks, the

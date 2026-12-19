@@ -443,6 +443,8 @@ pub struct Session {
     pub refused: Vec<String>,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
+    /// What the last look at the library folder saw ([`Session::poll_library`]).
+    library_watch: openecraft_core::store::library_watch::Watch,
 }
 
 /// When the transactions of the journal are folded into the files of the project folder
@@ -696,6 +698,7 @@ impl Session {
             structure_kept: Vec::new(),
             refused: Vec::new(),
             probe: Default::default(),
+            library_watch: Default::default(),
         }
     }
 
@@ -3104,6 +3107,9 @@ fn moves_symbols(op: &Op) -> bool {
     use openecraft_core::engine::PropRef;
     matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
 }
+
+mod library_files;
+pub use library_files::{LibraryFiles, LIBRARY_FILES};
 
 #[cfg(any(test, feature = "test-support"))]
 mod test_support;

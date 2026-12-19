@@ -126,6 +126,7 @@ Connection class {} already exists	Класс соединения {} уже с�
 Connection point	Точка подключения
 Connection point {}	Точка подключения {}
 Connection points	Точки подключения
+Connection points: {}	Точки подключения: {}
 Connections	Соединения
 Connector	Разъём
 Contact voltage UB (V)	Напряжение прикосновения UB (В)
@@ -336,7 +337,7 @@ Last changed	Последнее изменение
 Last changed by	Последнее изменение внёс
 Layer	Слой
 Layers	Слои
-Leave out stored baselines and wiring marks	Не включать сохранённые базовые версии и отметки проводки
+Leave out checkpoints, release projects and wiring marks	Не включать контрольные точки, проекты выпусков и отметки проводки
 Left	Слева
 Left side	Левая сторона
 Legal and privacy	Правовая информация и конфиденциальность
@@ -460,6 +461,7 @@ No protection {}	Нет защиты {}
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
 No report block {}	Нет блока отчёта {}
+No revision {}	Нет ревизии {}
 No room named {}	Нет помещения с именем {}
 No routed wire {} – {}	Нет проложенного провода {} – {}
 No rule {}	Нет правила {}
